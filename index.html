@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Jet Duel</title>
+<meta name="claude:search" content="Jet Duel is a 3D jet-fighter dogfight game played in the browser with touch controls or a keyboard. Fly real-world fighter jets in team deathmatch, zone control, last-squadron rounds or VIP hunts against bots, or split-screen for two players, with carrier catapult launches, warships to sink, missiles, flares and afterburner. Arcade flight combat game.">
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0b1220; color: #e8eef6; font-family: 'Rajdhani', 'Segoe UI', Roboto, system-ui, sans-serif; touch-action: none; }
+  canvas#gl { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+  .vp { position: fixed; overflow: hidden; pointer-events: none; }
+  .vp > * { pointer-events: auto; }
+  .hudcv { position: absolute; left: 0; top: 0; pointer-events: none !important; }
+  .split-line { position: fixed; background: #0b1220; z-index: 5; }
+  button { font-family: inherit; }
+
+  /* ---------- touch controls ---------- */
+  .touch { position: absolute; inset: 0; pointer-events: none; }
+  .touch > *, .touch .btns > * { pointer-events: auto; }
+  .stickzone { position: absolute; left: 0; bottom: 0; width: 44%; height: 72%; }
+  .stick-base { position: absolute; width: 128px; height: 128px; margin: -64px 0 0 -64px; border-radius: 50%; border: 2px solid rgba(160,240,220,.4); background: rgba(120,255,220,.06); left: 110px; top: calc(100% - 120px); opacity: .55; }
+  .stick-base.on { opacity: 1; }
+  .stick-knob { position: absolute; left: 34px; top: 34px; width: 56px; height: 56px; border-radius: 50%; background: rgba(160,240,220,.45); }
+  .btns { position: absolute; right: 0; bottom: 0; width: 330px; height: 300px; pointer-events: none; }
+  .tb { position: absolute; border: 2px solid rgba(140,240,215,.55); background: rgba(40,110,100,.35); color: #fff; font-weight: 800; border-radius: 50%; touch-action: none; padding: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1; }
+  .tb.down { background: rgba(255,210,63,.55); border-color: #ffd23f; }
+  .tb.gun { width: 100px; height: 100px; right: 70px; bottom: 22px; font-size: 17px; background: rgba(60,140,125,.45); }
+  .tb.msl { width: 62px; height: 62px; font-size: 13px; background: conic-gradient(rgba(120,255,220,.35) var(--rel, 360deg), rgba(10,30,30,.45) 0); }
+  .tb.msl i, .tb.flare i { font-style: normal; font-size: 11px; color: #cfeee6; margin-top: 2px; }
+  .tb.msl.ready { border-color: #ff4040; box-shadow: 0 0 12px rgba(255,60,60,.8); }
+  .tb.msl.empty { opacity: .45; }
+  .tb.sr { right: 176px; bottom: 16px; }
+  .tb.mr { right: 192px; bottom: 88px; }
+  .tb.hv { right: 152px; bottom: 156px; }
+  .tb.flare { width: 58px; height: 58px; right: 78px; bottom: 140px; font-size: 18px; }
+  .tb.boost { width: 60px; height: 60px; right: 6px; bottom: 222px; font-size: 26px; background: conic-gradient(rgba(255,170,60,.45) var(--rel, 360deg), rgba(30,20,10,.45) 0); }
+  .thr { position: absolute; right: 16px; bottom: 26px; width: 40px; height: 180px; border: 2px solid rgba(140,240,215,.45); border-radius: 8px; background: rgba(10,30,30,.4); touch-action: none; overflow: visible; }
+  .thr-fill { position: absolute; left: 0; right: 0; bottom: 0; background: linear-gradient(0deg, rgba(120,255,220,.15), rgba(120,255,220,.45)); border-radius: 6px; }
+  .thr-knob { position: absolute; left: -6px; right: -6px; height: 20px; background: #dff; border-radius: 5px; box-shadow: 0 0 6px rgba(0,0,0,.5); }
+  .thr-max, .thr-min { position: absolute; right: 46px; font-size: 11px; font-weight: 800; color: #cfeee6; }
+  .thr-max { top: 0; } .thr-min { bottom: 0; }
+  .tb.cam { width: 46px; height: 46px; right: 14px; top: 44%; font-size: 10px; border-radius: 12px; }
+  .tb.pause { width: 44px; height: 44px; left: 150px; top: 12px; border-radius: 10px; font-size: 18px; }
+  .tb.squad { width: 58px; height: 34px; left: 202px; top: 16px; border-radius: 9px; font-size: 11px; }
+  .radial { position: absolute; left: 150px; top: 58px; display: none; flex-direction: column; gap: 6px; pointer-events: auto; z-index: 3; }
+  .radial.show { display: flex; }
+  .radial button { display: flex; align-items: center; gap: 8px; min-width: 190px; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(140,240,215,.55); background: rgba(10,30,30,.82); color: #fff; font-weight: 800; font-size: 14px; text-align: left; }
+  .radial button b { font-size: 18px; width: 22px; text-align: center; }
+
+  /* ---------- generic screens ---------- */
+  .screen { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; z-index: 20; padding: max(14px, env(safe-area-inset-top)) 14px 14px; }
+  .screen.show { display: flex; }
+  .panel { background: rgba(10,18,30,.86); border: 1px solid rgba(255,255,255,.12); border-radius: 16px; padding: 20px; width: min(600px, 100%); max-height: 100%; overflow: auto; backdrop-filter: blur(6px); }
+  h1 { margin: 0; font-size: 30px; letter-spacing: 4px; font-weight: 900; background: linear-gradient(90deg,#ffd23f,#ff7a3d); -webkit-background-clip: text; color: transparent; }
+  h2 { margin: 0 0 12px; font-size: 22px; letter-spacing: 1px; }
+  .sub { color: #9fb3c8; margin: 0 0 14px; font-size: 14px; }
+  .mbtn { display: block; width: 100%; margin: 7px 0; padding: 13px; font-size: 17px; font-weight: 800; letter-spacing: 1px; color: #fff; background: linear-gradient(180deg,#22416b,#172d4b); border: 1px solid rgba(255,255,255,.18); border-radius: 10px; }
+  .mbtn:active { transform: scale(.98); }
+  .mbtn.primary { background: linear-gradient(180deg,#ffd54a,#e8b31e); color: #1a1a1a; }
+  .mbtn.ghost { background: transparent; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 9px 0; flex-wrap: wrap; }
+  .row label { color: #b9c9da; font-size: 15px; font-weight: 600; }
+  .seg { display: flex; gap: 6px; flex-wrap: wrap; }
+  .seg button { padding: 8px 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,.2); background: #14243b; color: #dfe8f2; font-weight: 700; font-size: 14px; }
+  .seg button.on { background: #ffd23f; color: #111; border-color: #ffd23f; }
+  input[type=range] { width: 170px; }
+  input[type=text] { background: #0f1c2f; color: #fff; border: 1px solid rgba(255,255,255,.25); border-radius: 9px; padding: 9px 10px; font-size: 15px; width: 210px; user-select: text; -webkit-user-select: text; font-family: inherit; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .note { font-size: 13px; color: #8ea3b8; }
+  .list .it { padding: 10px; border-radius: 10px; background: #12223a; margin: 6px 0; display: flex; justify-content: space-between; align-items: center; }
+  .ip { font-size: 26px; font-weight: 900; color: #ffd23f; letter-spacing: 1px; }
+  #toast { position: fixed; left: 50%; top: 16px; transform: translateX(-50%); background: rgba(0,0,0,.75); padding: 10px 16px; border-radius: 10px; z-index: 60; display: none; font-weight: 700; }
+  .maps { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin: 6px 0 10px; }
+  .mapcard { text-align: left; padding: 10px; border-radius: 10px; border: 2px solid rgba(255,255,255,.15); color: #fff; min-height: 70px; display: flex; flex-direction: column; justify-content: flex-end; }
+  .mapcard b { font-size: 16px; } .mapcard span { font-size: 11px; opacity: .85; }
+  .mapcard.on { border-color: #ffd23f; box-shadow: 0 0 0 2px rgba(255,210,63,.35); }
+  .map-archipelago { background: linear-gradient(160deg,#2a7fc4,#1d5a3a); }
+  .map-canyon { background: linear-gradient(160deg,#d58a4a,#8a3f22); }
+  .map-fortress { background: linear-gradient(160deg,#6d7f92,#3b4d36); }
+  .map-carrier { background: linear-gradient(160deg,#1f6fb8,#0c3157); }
+  .map-highlands { background: linear-gradient(160deg,#9cc0e0,#4a6a4a); }
+
+  /* ---------- main menu ---------- */
+  #s-main { display: none; padding: 0; }
+  #s-main.show { display: block; }
+  .pilot { position: absolute; left: max(16px, env(safe-area-inset-left)); top: 14px; display: flex; gap: 12px; align-items: center; background: rgba(10,18,30,.7); padding: 10px 14px; border-radius: 12px; border: 1px solid rgba(255,255,255,.1); }
+  .avatar { width: 52px; height: 52px; border-radius: 10px; background: linear-gradient(135deg,#ffb13f,#c2410c); display: flex; align-items: center; justify-content: center; font-size: 28px; }
+  .pilot b { font-size: 20px; display: block; }
+  .lvlbox { display: inline-block; background: #2b6f8f; color: #fff; padding: 2px 8px; border-radius: 5px; font-weight: 900; margin-right: 6px; }
+  .xpbar { width: 170px; height: 6px; background: rgba(255,255,255,.15); border-radius: 3px; overflow: hidden; margin-top: 4px; }
+  .xpbar i { display: block; height: 100%; background: #ffd23f; }
+  .tasks { position: absolute; left: max(16px, env(safe-area-inset-left)); top: 112px; width: 290px; background: rgba(10,18,30,.72); border: 1px solid rgba(255,255,255,.1); border-radius: 12px; padding: 10px 12px; font-size: 13px; }
+  .tasks > b { letter-spacing: 2px; font-size: 12px; color: #ffd23f; }
+  .task { margin-top: 7px; } .task span { display: block; font-weight: 700; } .task > i { font-style: normal; font-size: 11px; color: #9fb3c8; }
+  .task .bar { margin-top: 3px; } .task.done span { color: #7cf06a; }
+  .modes button { font-size: 13px; }
+  @media (max-height: 430px) { .tasks { display: none; } }
+  .title-c { position: absolute; top: 18px; left: 50%; transform: translateX(-50%); text-align: center; }
+  .title-c .tag { display: inline-block; font-size: 11px; padding: 3px 8px; border-radius: 6px; background: #1d6b3a; color: #bff5cf; font-weight: 800; letter-spacing: 1px; }
+  .main-left { position: absolute; left: max(16px, env(safe-area-inset-left)); bottom: 16px; display: flex; gap: 10px; }
+  .main-left .mbtn { width: 150px; margin: 0; }
+  .main-right { position: absolute; right: max(16px, env(safe-area-inset-right)); bottom: 16px; width: min(330px, 46vw); }
+  .battle { width: 100%; display: flex; flex-direction: column; align-items: flex-start; padding: 14px 18px; border: 0; border-radius: 10px; background: linear-gradient(180deg,#ffd54a,#e8b31e); color: #161616; text-align: left; box-shadow: 0 0 0 3px rgba(255,210,63,.35); }
+  .battle b { font-size: 28px; font-weight: 900; letter-spacing: 1px; }
+  .battle span { font-size: 13px; font-weight: 800; }
+  .jetbadge { position: absolute; right: max(16px, env(safe-area-inset-right)); top: 14px; text-align: right; background: rgba(10,18,30,.7); padding: 10px 14px; border-radius: 12px; }
+  .jetbadge b { font-size: 18px; display: block; }
+
+  /* ---------- hangar ---------- */
+  #s-hangar { display: none; padding: 0; }
+  #s-hangar.show { display: block; }
+  .hg-top { position: absolute; left: 14px; top: 10px; display: flex; align-items: center; gap: 10px; }
+  .back { background: rgba(10,18,30,.7); border: 1px solid rgba(255,255,255,.15); color: #fff; font-weight: 800; padding: 8px 14px; border-radius: 9px; font-size: 16px; }
+  .hg-left { position: absolute; left: 14px; top: 58px; width: min(330px, 40vw); max-height: calc(100% - 170px); overflow: auto; background: rgba(10,18,30,.72); border-radius: 12px; padding: 14px; }
+  .hg-left h2 { font-size: 24px; margin: 0; }
+  .hg-class { color: #ffd23f; font-size: 12px; font-weight: 800; letter-spacing: 1px; }
+  .lvlrow { display: flex; align-items: center; gap: 10px; margin: 10px 0; }
+  .biglvl { border: 3px solid #fff; border-radius: 8px; padding: 2px 12px; text-align: center; }
+  .biglvl small { display: block; font-size: 10px; font-weight: 800; letter-spacing: 1px; }
+  .biglvl b { font-size: 28px; }
+  .hstat { display: grid; grid-template-columns: 22px 1fr auto; gap: 2px 8px; align-items: center; margin: 7px 0; font-size: 15px; }
+  .hstat .hi { opacity: .8; } .hstat .hv { font-weight: 800; }
+  .hstat .bar { grid-column: 2 / 4; }
+  .bar { height: 6px; background: rgba(255,255,255,.12); border-radius: 3px; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: #ffd23f; }
+  .hg-right { position: absolute; right: 14px; top: 10px; width: min(280px, 34vw); max-height: calc(100% - 130px); overflow: auto; background: rgba(10,18,30,.72); border-radius: 12px; padding: 12px; }
+  .hg-right h3 { margin: 4px 0 8px; font-size: 15px; letter-spacing: 2px; color: #cfe2f5; }
+  .ars { display: flex; gap: 10px; align-items: center; padding: 7px; background: rgba(255,255,255,.05); border-radius: 8px; margin-bottom: 6px; }
+  .ars b { display: block; font-size: 14px; } .ars span { display: block; font-size: 11px; color: #9fb3c8; }
+  .ars-ico { width: 38px; height: 38px; border-radius: 8px; background: #26405e; flex: none; position: relative; }
+  .ars-ico::after { content: ''; position: absolute; left: 6px; right: 6px; top: 16px; height: 6px; border-radius: 3px; background: #eee; box-shadow: 18px 0 0 -1px #d9b23a; }
+  .ars-ico.mr::after { box-shadow: 18px 0 0 -1px #3a78d9; } .ars-ico.hv::after { background: #555; height: 8px; top: 15px; box-shadow: 18px 0 0 -1px #ffd23f; }
+  .ars-ico.gun::after { background: #999; height: 3px; top: 18px; box-shadow: none; }
+  .mods { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .modslot { border: 1px dashed rgba(255,255,255,.35); background: rgba(255,255,255,.05); color: #fff; border-radius: 8px; padding: 8px 4px; min-height: 64px; }
+  .modslot.has { border-style: solid; border-color: #ffd23f; background: rgba(255,210,63,.12); }
+  .modslot b { display: block; font-size: 20px; } .modslot span { font-size: 10px; }
+  .hg-bottom { position: absolute; left: 0; right: 0; bottom: 8px; padding: 0 14px; }
+  .jets { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+  .jetchip { flex: none; min-width: 112px; text-align: left; background: rgba(10,18,30,.8); border: 1px solid rgba(255,255,255,.15); color: #fff; border-radius: 9px; padding: 7px 9px; position: relative; }
+  .jetchip.on { border-color: #ffd23f; background: rgba(60,50,10,.85); }
+  .jetchip b { display: block; font-size: 13px; } .jetchip i { font-style: normal; font-size: 11px; color: #ffd23f; }
+  .jc-cls { position: absolute; right: 6px; top: 5px; font-size: 10px; font-weight: 900; color: #9fb3c8; }
+  .paintrow { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  #paintbox { display: none; } #paintbox.show { display: flex; }
+  .swatches { display: flex; flex-wrap: wrap; gap: 7px; background: rgba(10,18,30,.8); padding: 8px; border-radius: 10px; }
+  .sw { width: 34px; height: 34px; border-radius: 8px; border: 2px solid transparent; }
+  .sw.on { border-color: #fff; box-shadow: 0 0 0 2px #ffd23f; }
+  .sw.model { width: auto; min-width: 64px; padding: 0 8px; background: linear-gradient(135deg,#26405e,#16263d); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1; }
+  .sw.model b { font-size: 12px; color: #ffd23f; } .sw.model span { font-size: 10px; }
+  #modpick { position: fixed; inset: 0; background: rgba(0,0,0,.55); z-index: 40; display: none; align-items: center; justify-content: center; }
+  #modpick.show { display: flex; }
+  #modlist { width: min(460px, 92vw); max-height: 86vh; overflow: auto; background: #0f1b2c; border-radius: 14px; padding: 12px; }
+  .moditem { display: flex; gap: 12px; width: 100%; align-items: center; text-align: left; background: #16263d; color: #fff; border: 1px solid transparent; border-radius: 9px; padding: 9px; margin: 5px 0; font-size: 13px; }
+  .moditem b { font-size: 22px; width: 30px; text-align: center; } .moditem em { display: block; font-style: normal; font-weight: 800; font-size: 15px; }
+  .moditem.on { border-color: #ffd23f; } .moditem:disabled { opacity: .4; }
+
+  /* ---------- victory ---------- */
+  #s-victory { flex-direction: column; background: radial-gradient(ellipse at center, rgba(14,40,60,.92), rgba(6,14,24,.97)); }
+  .v-title { font-size: 54px; font-weight: 900; letter-spacing: 6px; margin: 0; }
+  .v-title.win { color: #6fe3ff; text-shadow: 0 0 24px rgba(80,200,255,.5); } .v-title.lose { color: #ff6a5e; } .v-title.draw { color: #ffd23f; }
+  .v-score { font-size: 26px; font-weight: 800; margin-bottom: 14px; }
+  .medals { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; margin: 6px 0 18px; }
+  .medal { width: 92px; text-align: center; animation: pop .45s both; }
+  .m-ico { height: 104px; display: flex; align-items: center; justify-content: center; font-size: 34px; color: #fff; clip-path: polygon(0 0,100% 0,100% 78%,50% 100%,0 78%); border-top: 4px solid rgba(255,255,255,.6); }
+  .medal.red .m-ico { background: linear-gradient(180deg,#e04a3f,#9b1d1d); } .medal.green .m-ico { background: linear-gradient(180deg,#4fbf5a,#1d6b2a); }
+  .medal.blue .m-ico { background: linear-gradient(180deg,#4aa8e0,#1d4f8a); } .medal.gold .m-ico { background: linear-gradient(180deg,#f2c44a,#a8740f); }
+  .m-name { font-size: 12px; font-weight: 800; margin-top: 4px; }
+  @keyframes pop { from { transform: scale(.3) translateY(20px); opacity: 0; } to { transform: none; opacity: 1; } }
+  .v-xp { width: min(640px, 90vw); display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; }
+  .v-xp .lv { font-size: 40px; font-weight: 900; color: #ffd23f; }
+  .v-xp .track { height: 12px; background: rgba(255,255,255,.15); border-radius: 6px; overflow: hidden; }
+  .v-xp .track i { display: block; height: 100%; background: #ffd23f; }
+  .v-xp small { display: block; font-size: 12px; font-weight: 800; letter-spacing: 1px; margin-bottom: 4px; }
+  .rewards { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; justify-content: center; }
+  .rw { width: 110px; height: 96px; background: rgba(255,255,255,.06); border-radius: 8px; display: flex; flex-direction: column; justify-content: space-between; padding: 8px; text-align: right; }
+  .rw b { font-size: 30px; text-align: center; } .rw span { font-size: 14px; font-weight: 800; }
+  .lvlup { margin-top: 10px; color: #7cf06a; font-weight: 800; font-size: 16px; animation: pop .5s .6s both; }
+  .tapc { margin-top: 18px; color: #9fb3c8; letter-spacing: 3px; font-size: 13px; }
+
+  /* ---------- scoreboard ---------- */
+  #s-results { flex-direction: column; background: rgba(6,14,24,.93); justify-content: flex-start; overflow: auto; }
+  .sb-head { width: 100%; display: flex; justify-content: space-between; align-items: flex-start; }
+  .sb-head h2 { color: #6fe3ff; font-size: 34px; margin: 0; }
+  .sb-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; width: 100%; }
+  .sb h3 { margin: 6px 0; letter-spacing: 2px; }
+  .sb.allies h3 { color: #6fe3ff; } .sb.enemies h3 { color: #ff6a5e; text-align: right; }
+  .sb table { width: 100%; border-collapse: separate; border-spacing: 0 5px; font-size: 15px; }
+  .sb td, .sb th { padding: 7px 6px; text-align: center; }
+  .sb th { color: #9fb3c8; font-size: 13px; }
+  .sb.allies td { background: rgba(30,70,110,.55); } .sb.enemies td { background: rgba(120,30,30,.55); }
+  .sb tr.me td { background: rgba(170,140,30,.6); }
+  .sb td.pn { text-align: left; font-weight: 800; } .sb td.pn small { display: block; font-weight: 600; font-size: 11px; opacity: .8; } .sb td.pn i { font-style: normal; font-size: 10px; opacity: .7; }
+  .sb td.md { font-size: 12px; white-space: nowrap; }
+  .sb-btns { display: flex; justify-content: space-between; width: 100%; margin-top: 14px; gap: 10px; }
+  .sb-btns .mbtn { width: auto; min-width: 180px; }
+  .sb-btns small { display: block; font-size: 11px; }
+  @media (max-width: 760px) { .sb-cols { grid-template-columns: 1fr; } .v-title { font-size: 40px; } .hg-left { width: 48vw; } .hg-right { width: 40vw; } }
+.seg.wx{flex-wrap:wrap}.seg.wx button{padding-left:8px;padding-right:8px}
+  #model-loading { position: fixed; left: 50%; top: 58%; transform: translate(-50%,-50%); z-index: 25; pointer-events: none; display: none; background: rgba(0,0,0,.55); color: #cfe6ff; padding: 10px 18px; border-radius: 999px; font-weight: 700; letter-spacing: .04em; }
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="vps"></div>
+<div id="model-loading">Loading 3D model…</div>
+<div id="toast"></div>
+
+<div class="screen show" id="s-main">
+  <div class="pilot"><div class="avatar">✈</div><div><b id="pilot-name">Pilot</b><span class="lvlbox" id="pilot-lvl">1</span><span id="pilot-xp" class="note"></span><div class="xpbar"><i id="pilot-bar"></i></div><div class="note" id="pilot-stats"></div></div></div>
+  <div class="tasks" id="tasks"></div>
+  <div class="title-c"><h1>JET DUEL</h1><span class="tag">OFFLINE · ALL JETS UNLOCKED</span></div>
+  <div class="jetbadge"><b id="main-jet"></b><span class="lvlbox" id="main-jet-lvl"></span></div>
+  <div class="main-left"><button class="mbtn" data-go="hangar">✈ HANGAR</button><button class="mbtn" data-go="settings">⚙ SETTINGS</button></div>
+  <div class="main-right">
+    <div class="grid2"><button class="mbtn" data-go="split">SPLIT 2P</button><button class="mbtn" data-go="host">HOST LAN</button></div>
+    <button class="mbtn" data-go="join">JOIN LAN GAME</button>
+    <button class="battle" data-go="solo"><b>BATTLE</b><span id="main-mode"></span></button>
+  </div>
+</div>
+
+<div class="screen" id="s-setup"><div class="panel">
+  <h2 id="setup-title">Match setup</h2>
+  <label class="note">Mode</label>
+  <div class="seg modes" id="modes"></div>
+  <p class="note" id="mode-desc" style="margin:6px 0 10px"></p>
+  <label class="note">Map</label>
+  <div class="maps" id="maps"></div>
+  <div class="row"><label>Weather</label><div class="seg wx" data-k="weather"><button data-v="auto">Auto</button><button data-v="clear">Clear</button><button data-v="cloudy">Cloudy</button><button data-v="overcast">Overcast</button><button data-v="rain">Rain</button><button data-v="storm">Storm</button><button data-v="fog">Fog</button></div></div>
+  <div class="row"><label>Weather changes</label><div class="seg" data-k="wxChange"><button data-v="true">On</button><button data-v="false">Off</button></div></div>
+  <div class="row"><label>Bots: <b id="bots-n"></b></label><input type="range" id="bots" min="0" max="15" step="1"></div>
+  <div class="row"><label>Bot skill</label><div class="seg" data-k="diff"><button data-v="easy">Easy</button><button data-v="normal">Normal</button><button data-v="ace">Ace</button></div></div>
+  <div class="row"><label>Time limit</label><div class="seg" data-k="time"><button data-v="3">3m</button><button data-v="5">5m</button><button data-v="8">8m</button><button data-v="12">12m</button></div></div>
+  <div class="row"><label>Kill limit</label><div class="seg" data-k="kills"><button data-v="10">10</button><button data-v="15">15</button><button data-v="25">25</button><button data-v="40">40</button></div></div>
+  <button class="mbtn primary" id="setup-go">TAKE OFF</button>
+  <button class="mbtn ghost" data-go="main">BACK</button>
+</div></div>
+
+<div class="screen" id="s-hangar">
+  <div class="hg-top"><button class="back" data-go="main">‹ HANGAR</button><div class="seg" id="hg-player"><button data-v="0" class="on">P1</button><button data-v="1">P2</button></div></div>
+  <div class="hg-left">
+    <h2 id="hg-name"></h2><div class="hg-class" id="hg-class"></div>
+    <div class="lvlrow"><div class="biglvl"><small>LEVEL</small><b id="hg-lvl">1</b></div><div style="flex:1"><div class="bar"><i id="hg-xpbar"></i></div><div class="note" id="hg-xp"></div></div></div>
+    <div id="hg-stats"></div>
+  </div>
+  <div class="hg-right">
+    <h3>ARSENAL</h3><div id="hg-arsenal"></div>
+    <h3>MODULES</h3><div class="mods" id="hg-mods"></div>
+    <p class="note">Jets level up as you fly them (+stats up to level 25).</p>
+  </div>
+  <div class="hg-bottom">
+    <div class="paintrow"><button class="back" id="paint-toggle">🎨 PAINT</button><span class="note">Livery: <b id="paint-name"></b></span></div>
+    <div id="paintbox" class="show"><div class="swatches" id="swatches"></div></div>
+    <div class="jets" id="hg-jets"></div>
+  </div>
+</div>
+<div id="modpick"><div id="modlist"></div></div>
+
+<div class="screen" id="s-settings"><div class="panel">
+  <h2>Settings</h2>
+  <div class="row"><label>Pilot name</label><input type="text" id="pname" maxlength="14"></div>
+  <div class="row"><label>Pitch control</label><div class="seg" data-p="invert"><button data-v="false">Push up = climb</button><button data-v="true">Pull back = climb</button></div></div>
+  <div class="row"><label>Auto-level wings</label><div class="seg" data-p="assist"><button data-v="true">On</button><button data-v="false">Off</button></div></div>
+  <div class="row"><label>Stick sensitivity</label><input type="range" id="sens" min="0.5" max="1.6" step="0.05"></div>
+  <div class="row"><label>Graphics</label><div class="seg" data-p="quality"><button data-v="0">Fast</button><button data-v="1">HD</button></div></div>
+  <div class="row"><label>Sound</label><div class="seg" data-p="sound"><button data-v="true">On</button><button data-v="false">Off</button></div></div>
+  <div class="row"><label>Vibration</label><div class="seg" data-p="vibe"><button data-v="true">On</button><button data-v="false">Off</button></div></div>
+  <div class="row"><label>Speed blur</label><div class="seg" data-p="blur"><button data-v="true">On</button><button data-v="false">Off</button></div></div>
+  <p class="note">Keyboard: P1 W/S pitch, A/D roll, Q/E yaw, Space gun, 1/2/3 missiles, R flare, Shift afterburner, X/Z throttle, C camera. P2: arrows, Enter, 8/9/0, ', Right-Shift, PgUp/PgDn. Bluetooth controllers work too.</p>
+  <p class="note">Graphics changes apply to the next match.</p>
+  <div class="note" id="credits"></div>
+  <button class="mbtn primary" data-go="main">DONE</button>
+</div></div>
+
+<div class="screen" id="s-join"><div class="panel">
+  <h2>Join LAN game</h2>
+  <p class="sub">Both devices must be on the same Wi-Fi (or one phone's hotspot).</p>
+  <div class="list" id="hosts"><div class="note">Searching for games…</div></div>
+  <div class="row"><input type="text" id="joinip" placeholder="Host IP e.g. 192.168.1.20" inputmode="decimal"><button class="mbtn" style="width:auto;padding:10px 16px" id="join-go">CONNECT</button></div>
+  <button class="mbtn ghost" data-go="main">BACK</button>
+</div></div>
+
+<div class="screen" id="s-lobby"><div class="panel">
+  <h2 id="lobby-title">Lobby</h2>
+  <div id="lobby-info"></div>
+  <div class="list" id="lobby-list"></div>
+  <button class="mbtn primary" id="lobby-start">START MATCH</button>
+  <button class="mbtn ghost" id="lobby-leave">LEAVE</button>
+</div></div>
+
+<div class="screen" id="s-pause"><div class="panel">
+  <h2>Paused</h2>
+  <button class="mbtn primary" id="p-resume">RESUME</button>
+  <button class="mbtn" id="p-quit">QUIT TO MENU</button>
+</div></div>
+
+<div class="screen" id="s-victory">
+  <h1 class="v-title" id="v-title">VICTORY</h1>
+  <div class="v-score" id="v-score"></div>
+  <div class="medals" id="v-medals"></div>
+  <div class="v-xp"><div class="lv" id="v-lvl0">1</div><div><small><span id="v-xptext"></span> &nbsp; <span id="v-xpgain" style="color:#ffd23f"></span></small><div class="track"><i id="v-xpbar"></i></div></div><div class="lv" id="v-lvl1">2</div></div>
+  <div class="rewards" id="v-rewards"></div>
+  <div id="v-ups"></div>
+  <div class="tapc">TAP TO CONTINUE</div>
+</div>
+
+<div class="screen" id="s-results">
+  <div class="sb-head"><div></div><div style="text-align:center"><h2 id="sb-title"></h2></div><div class="note" id="sb-map" style="text-align:right;font-weight:800;font-size:15px"></div></div>
+  <div id="sb-body" style="width:100%"></div>
+  <div class="sb-btns"><button class="mbtn" id="res-menu">MENU</button><button class="mbtn primary" id="res-again">BATTLE</button></div>
+</div>
+
+<script>window.JD_ENV_ZIP = "/_blob/f3d762607bace0889d0cb13ca70c1764";</script>
+<script src="game.js"></script>
+</body>
+</html>

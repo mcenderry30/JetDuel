@@ -1,0 +1,344 @@
+{
+ "fa18": {
+  "jet": "fa18",
+  "file": "models/fa18.glb",
+  "rot": [
+   0,
+   -90,
+   0
+  ],
+  "name": "US Navy",
+  "credit": "\"Boeing F/A-18E/F Super Hornet\" by andertan, CC BY 4.0, sketchfab.com/3d-models/f71e9fea01e24fea9b1b380161d21d38"
+ },
+ "f35_andertan": {
+  "jet": "f35",
+  "file": "models/f35_andertan.glb",
+  "rot": [
+   0,
+   0,
+   0
+  ],
+  "name": "Lightning II (detailed)",
+  "credit": "\"Lockheed Martin F35 Lightning II\" by andertan, CC BY 4.0, sketchfab.com/3d-models/lockheed-martin-f35-lightning-ii-db911de503c74285a8d506951df786d6, via the Sky Thunder repo (github.com/salmonashimi3/skythunder-cc-by); textures reduced to 1024 px and compressed",
+  "cutGear": 0.2
+ },
+ "f35": {
+  "jet": "f35",
+  "file": "models/f35.glb",
+  "rot": [
+   0,
+   -90,
+   0
+  ],
+  "name": "Low-poly",
+  "credit": "\"F-35 Lightning II (Low Poly)\" by S1Priv, CC BY 4.0, sketchfab.com/3d-models/561b5c56fbf94636a465f998e9af1224",
+  "cutGear": 0.2,
+  "paint": "radar"
+ },
+ "su35": {
+  "jet": "su35",
+  "file": "models/su35.glb",
+  "rot": [
+   0,
+   -90,
+   0
+  ],
+  "name": "Flanker-E",
+  "credit": "\"Sukhoi Su-35 Flanker-E\" by andertan, CC BY 4.0, sketchfab.com/3d-models/c98cf9b3b3e04017a04732798a31888a"
+ },
+ "gripen": {
+  "jet": "gripen",
+  "file": "models/gripen.glb",
+  "rot": [
+   0,
+   90,
+   0
+  ],
+  "name": "Swedish",
+  "credit": "\"JAS39 Gripen\" by helijah, CC BY 4.0, sketchfab.com/3d-models/a2b70c2f92af45d18d95f02b60621dbf",
+  "cutGear": 0.2
+ },
+ "gripen_ukraine": {
+  "jet": "gripen",
+  "file": "models/gripen_ukraine.glb",
+  "rot": [
+   0,
+   180,
+   0
+  ],
+  "name": "Ukraine",
+  "credit": "\"Ukrainian JAS 39 Gripen\" by 42manako, CC BY 4.0, sketchfab.com/3d-models/f2e45df51c4043f99c41403959e589f3"
+ },
+ "j10": {
+  "jet": "j10",
+  "file": "models/j10.glb",
+  "rot": [
+   0,
+   -90,
+   0
+  ],
+  "name": "PLAAF",
+  "credit": "\"Chengdu J-10\" by andertan, CC BY 4.0, sketchfab.com/3d-models/3a1a1863e9ba44e88d35da0d5f23caeb",
+  "paint": "lowvis"
+ },
+ "j15": {
+  "jet": "j15",
+  "file": "models/j15.glb",
+  "rot": [
+   0,
+   180,
+   0
+  ],
+  "name": "PLA Navy",
+  "credit": "\"PLA Navy Shenyang J-15\" by 42manako, CC BY 4.0, sketchfab.com/3d-models/f2bf5c1e2e654ee6819b696b6095a552",
+  "cutGear": 0.17
+ },
+ "j35": {
+  "jet": "j35",
+  "file": "models/j35.glb",
+  "rot": [
+   0,
+   0,
+   0
+  ],
+  "name": "Prototype",
+  "credit": "\"Shenyang J-35\" by hrd4588, CC BY 4.0, sketchfab.com/3d-models/37085f458d7943cd8314372af76e0f67",
+  "cutGear": 0.2
+ },
+ "mig25": {
+  "jet": "mig25",
+  "file": "models/mig25.glb",
+  "rot": [
+   0,
+   -90,
+   0
+  ],
+  "name": "Foxbat",
+  "credit": "\"MiG-25 Foxbat\" by ammardhamiri1, CC BY 4.0, sketchfab.com/3d-models/08678839600a425cb4f5bb80a4074ffd",
+  "paint": "lowvis"
+ },
+ "mig31": {
+  "jet": "mig31",
+  "file": "models/mig31.glb",
+  "rot": [
+   0,
+   0,
+   0
+  ],
+  "name": "Foxhound",
+  "credit": "\"MiG-31 Soviet Interceptor Jet\" by SavyTheCreator, CC BY 4.0, sketchfab.com/3d-models/066545c4eddb49fc923ebe160396af38"
+ },
+ "b2": {
+  "jet": "b2",
+  "file": "models/b2.glb",
+  "rot": [
+   0,
+   -90,
+   0
+  ],
+  "name": "Spirit",
+  "credit": "\"B-2 Spirit\" by Carlos.Maciel, CC BY 4.0, sketchfab.com/3d-models/12244128967f4d93b9cac52b275c3d51",
+  "paint": "radar"
+ },
+ "f22_raptor": {
+  "jet": "f22",
+  "file": "models/f22_raptor.glb",
+  "rot": [
+   0,
+   -90,
+   0
+  ],
+  "name": "USAF",
+  "credit": "\"F-22A Raptor\" by andertan, CC BY 4.0, via the Flight Combat Simulator repo (github.com/matheusantunes-dev/Flight-combat-simulator), reoriented and simplified"
+ },
+ "su27_j11": {
+  "jet": "su27",
+  "file": "models/su27_j11.glb",
+  "rot": [
+   0,
+   -90,
+   0
+  ],
+  "name": "J-11B airframe",
+  "credit": "\"J-11B\" (licence-built Su-27 airframe) by Rhine_Lab_Muelsyse, CC BY 4.0, via the Flight Combat Simulator repo (github.com/matheusantunes-dev/Flight-combat-simulator), reoriented and simplified"
+ },
+ "f14_navy": {
+  "jet": "f14",
+  "file": "models/f14_navy.glb",
+  "rot": [
+   0,
+   -90,
+   0
+  ],
+  "name": "US Navy",
+  "credit": "\"F-14 Tomcat - Fighter Jet\" by bohmerang, CC BY-NC-SA 4.0 (non-commercial), via the Flight Combat Simulator repo (github.com/matheusantunes-dev/Flight-combat-simulator), reoriented and simplified"
+ },
+ "f15_strike": {
+  "jet": "f15",
+  "file": "models/f15_strike.glb",
+  "rot": [
+   0,
+   -90,
+   0
+  ],
+  "name": "F-15E Strike Eagle",
+  "credit": "\"F-15E Strike Eagle - Fighter Jet\" by bohmerang, CC BY-NC-SA 4.0 (non-commercial), via the Flight Combat Simulator repo (github.com/matheusantunes-dev/Flight-combat-simulator), reoriented and simplified"
+ },
+ "su57_felon": {
+  "jet": "su57",
+  "file": "models/su57_felon.glb",
+  "rot": [
+   0,
+   -90,
+   0
+  ],
+  "name": "Felon",
+  "credit": "\"Sukhoi Su-57 Felon - Fighter Jet\" by bohmerang, CC BY-NC-SA 4.0 (non-commercial), via the Flight Combat Simulator repo (github.com/matheusantunes-dev/Flight-combat-simulator), reoriented and simplified"
+ },
+ "mig29_hd": {
+  "jet": "mig29",
+  "file": "models/mig29_hd.glb",
+  "rot": [
+   0,
+   -90,
+   0
+  ],
+  "name": "Fulcrum",
+  "credit": "\"MiG-29 - Fighter Jet\" by bohmerang, CC BY-NC-SA 4.0 (non-commercial), via the Flight Combat Simulator repo (github.com/matheusantunes-dev/Flight-combat-simulator), reoriented and simplified"
+ },
+ "rafale_m": {
+  "jet": "rafale",
+  "file": "models/rafale_m.glb",
+  "rot": [
+   0,
+   -90,
+   0
+  ],
+  "name": "Rafale M",
+  "credit": "\"Dassault Rafale (M) - Fighter Jet\" by bohmerang, CC BY-NC-SA 4.0 (non-commercial), via the Flight Combat Simulator repo (github.com/matheusantunes-dev/Flight-combat-simulator), reoriented and simplified"
+ },
+ "m2000_fr": {
+  "jet": "m2000",
+  "file": "models/m2000_fr.glb",
+  "rot": [
+   0,
+   -90,
+   0
+  ],
+  "name": "Arm\u00e9e de l'Air",
+  "credit": "\"Dassault Mirage 2000 - Fighter Jet\" by bohmerang, CC BY-NC-SA 4.0 (non-commercial), via the Flight Combat Simulator repo (github.com/matheusantunes-dev/Flight-combat-simulator), reoriented and simplified"
+ },
+ "f16_block60": {
+  "jet": "f16",
+  "file": "models/f16_block60.glb",
+  "rot": [
+   0,
+   -90,
+   0
+  ],
+  "name": "F-16F Block 60",
+  "credit": "\"F-16F Block 60\" by MirzaArrafiERV_45, CC BY 4.0, via the Flight Combat Simulator repo (github.com/matheusantunes-dev/Flight-combat-simulator), reoriented and simplified"
+ },
+ "fa18_jeyhun": {
+  "jet": "fa18",
+  "file": "models/fa18_jeyhun.glb",
+  "rot": [
+   0,
+   -90,
+   0
+  ],
+  "name": "Super Hornet II",
+  "credit": "\"F/A-18E Super Hornet\" by Jeyhun1985, CC BY 4.0, via the Flight Combat Simulator repo (github.com/matheusantunes-dev/Flight-combat-simulator), reoriented and simplified"
+ },
+ "gripen_bm": {
+  "jet": "gripen",
+  "file": "models/gripen_bm.glb",
+  "rot": [
+   0,
+   -90,
+   0
+  ],
+  "name": "Gripen E",
+  "credit": "\"Saab Gripen - Fighter Jet\" by bohmerang, CC BY-NC-SA 4.0 (non-commercial), via the Flight Combat Simulator repo (github.com/matheusantunes-dev/Flight-combat-simulator), reoriented and simplified"
+ },
+ "su35_bm": {
+  "jet": "su35",
+  "file": "models/su35_bm.glb",
+  "rot": [
+   0,
+   -90,
+   0
+  ],
+  "name": "Flanker-E II",
+  "credit": "\"Sukhoi Su-35 - Fighter Jet\" by bohmerang, CC BY-NC-SA 4.0 (non-commercial), via the Flight Combat Simulator repo (github.com/matheusantunes-dev/Flight-combat-simulator), reoriented and simplified"
+ },
+ "a10": {
+  "jet": "a10",
+  "file": "models/a10.glb",
+  "rot": [
+   0,
+   -90,
+   0
+  ],
+  "name": "Warthog",
+  "credit": "\"A-10C Thunderbolt II\" by blarg, CC BY 4.0 (bombs removed), via the Flight Combat Simulator repo (github.com/matheusantunes-dev/Flight-combat-simulator), reoriented and simplified",
+  "noFlame": true
+ },
+ "f117": {
+  "jet": "f117",
+  "file": "models/f117.glb",
+  "rot": [
+   0,
+   -90,
+   0
+  ],
+  "name": "Nighthawk",
+  "credit": "\"F-117A Nighthawk\" by andertan, CC BY 4.0, via the Flight Combat Simulator repo (github.com/matheusantunes-dev/Flight-combat-simulator), reoriented and simplified",
+  "noFlame": true
+ },
+ "su30": {
+  "jet": "su30",
+  "file": "models/su30.glb",
+  "rot": [
+   0,
+   -90,
+   0
+  ],
+  "name": "Su-30MKK",
+  "credit": "\"Su-30MKK\" by Jeyhun1985, CC BY 4.0, via the Flight Combat Simulator repo (github.com/matheusantunes-dev/Flight-combat-simulator), reoriented and simplified"
+ },
+ "su25": {
+  "jet": "su25",
+  "file": "models/su25.glb",
+  "rot": [
+   0,
+   -90,
+   0
+  ],
+  "name": "Frogfoot",
+  "credit": "\"Su-25\" by Alexios_Apokaukos, CC BY 4.0, via the Flight Combat Simulator repo (github.com/matheusantunes-dev/Flight-combat-simulator), reoriented and simplified",
+  "noFlame": true
+ },
+ "f4e": {
+  "jet": "f4e",
+  "file": "models/f4e.glb",
+  "rot": [
+   0,
+   -90,
+   0
+  ],
+  "name": "Phantom II",
+  "credit": "\"F-4E Phantom II\" by Kenny3D89, CC BY 4.0 (open canopies removed), via the Flight Combat Simulator repo (github.com/matheusantunes-dev/Flight-combat-simulator), reoriented and simplified"
+ },
+ "su34": {
+  "jet": "su34",
+  "file": "models/su34.glb",
+  "rot": [
+   0,
+   -90,
+   0
+  ],
+  "name": "Fullback",
+  "credit": "\"Sukhoi Su-34 - Fighter Jet\" by bohmerang, CC BY-NC-SA 4.0 (non-commercial), via the Flight Combat Simulator repo (github.com/matheusantunes-dev/Flight-combat-simulator), reoriented and simplified"
+ }
+}
