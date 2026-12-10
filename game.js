@@ -5749,7 +5749,7 @@ return{update};
    the over-wing clouds and cone are 3 soft sprites per jet. Bundle aliases: O=Vector3, Oe=Mesh, jt=BufferGeometry,
    Pt=BufferAttribute, An=MeshBasicMaterial, oo=Sprite, oa=SpriteMaterial, Rn=CanvasTexture. ===== */
 var JDVAPOR=(()=>{
-const LIFE=2.4,MAXP=3200,st=new Map(),geo={};let mesh=null,pos=null,col=null,idx=null,tex=null,lastT=-1,scene=null;
+const LIFE=3.6,MAXP=3200,st=new Map(),geo={};let mesh=null,pos=null,col=null,idx=null,tex=null,lastT=-1,scene=null;
 const A=new O,B=new O,C=new O,D=new O,E=new O,T=new O;
 const ss=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)};
 function softTex(){
@@ -5802,14 +5802,16 @@ function update(g,cam,dtReal){
       const w=s.vp.angleTo(q.vd)/dt,gl=w*(q.speed||0)/9.81;s.vp.copy(q.vd);
       s.g+=(gl-s.g)*Math.min(1,dt*6);
       const S=q.S&&q.S.speed||300,fast=ss(.3,.55,(q.speed||0)/S),low=1+.35*ss(2500,300,q.pos.y);
-      I=Math.min(1,ss(14,26,s.g)*fast*wet*low);   // game turn rates are arcade-scale: a full pull is ~35 G here
-      q.braking&&(I=Math.max(I,.8*(q.brk||1)*fast));
-      V=Math.min(1,ss(22,34,s.g)*fast*wet*low+(q.braking?.35*fast:0));
+      I=Math.min(1,ss(9,19,s.g)*fast*wet*low*1.4);   // game turn rates are arcade-scale: a full pull is ~35 G here
+      q.braking&&(I=Math.max(I,.9*(q.brk||1)*fast));
+      // speed boost: the afterburner sprint pulls vapour off the wings too (strongest on the double-tap dash)
+      const bo=q.dash?1:q.boosting?.75:0;bo&&(I=Math.max(I,bo*ss(.45,.8,(q.speed||0)/S)));
+      V=Math.min(1,ss(15,28,s.g)*fast*wet*low*1.3+(q.braking?.45*fast:0)+bo*.55*ss(.5,.85,(q.speed||0)/S));
       const M=(q.speed||0)/340;cone=Math.max(0,1-Math.abs(M-1)/.06)*(1+.5*V);
     }
     // over-wing vapour flickers like the real thing; the cone is a brief ring of mist at the sound barrier
     const fl=.75+.25*Math.sin(now*29+q.id*1.7)*Math.sin(now*17.3);
-    for(let k=0;k<2;k++){const p=s.sp[k],o=Math.min(.95,V*1.1*fl);p.visible=o>.01;p.material.opacity=o;const z=s.sh.span*(.8+.35*V);p.scale.set(z,z*.6,1)}
+    for(let k=0;k<2;k++){const p=s.sp[k],o=Math.min(1,V*1.4*fl);p.visible=o>.01;p.material.opacity=o;const z=s.sh.span*(1+.55*V);p.scale.set(z,z*.62,1)}
     {const p=s.sp[2],o=Math.min(.7,cone*.6);p.visible=o>.01;p.material.opacity=o;const z=s.sh.span*2.1;p.scale.set(z,z,1)}
     // wingtip trails: add points while pulling; a pause starts a new streak
     for(let k=0;k<2;k++){
@@ -5835,8 +5837,10 @@ function build(cam,now){
       B.copy(pts[Math.min(pts.length-1,i+1)].p).sub(pts[Math.max(0,i-1)].p);C.copy(cp).sub(P.p);D.crossVectors(B,C);
       const l=D.length();l>1e-6?D.multiplyScalar(1/l):D.set(0,1,0);
       // the vortex core starts thin and spreads as it ages; the newest bit fades in at the wingtip
-      const w=.32+age*1.5,head=Math.min(1,(pts.length-1-i)/3+.3);
-      const a=Math.min(1,P.a)*Math.pow(f,1.6)*head*.95;
+      const w=.45+age*1.9,head=Math.min(1,(pts.length-1-i)/3+.3);
+      // fade out near the camera: the chase camera flies right through its own jet's wake, and up close a
+      // trail would fill the screen as a flat white sheet
+      const dc=Math.sqrt(C.x*C.x+C.y*C.y+C.z*C.z),a=Math.min(1,P.a)*Math.pow(f,1.3)*head*ss(7,30,dc);
       const j=n*3;E.copy(P.p).addScaledVector(D,w);pos[j]=E.x;pos[j+1]=E.y;pos[j+2]=E.z;E.copy(P.p).addScaledVector(D,-w);pos[j+3]=E.x;pos[j+4]=E.y;pos[j+5]=E.z;
       const c=n*4;col[c]=col[c+4]=.93;col[c+1]=col[c+5]=.95;col[c+2]=col[c+6]=.98;col[c+3]=col[c+7]=a;
       n+=2;
