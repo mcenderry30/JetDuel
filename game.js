@@ -5555,8 +5555,10 @@ function dispose(gr){gr.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.materia
 return{J,panel,canopy,hud,
  sync(views,a,l,on,scene){
   for(const b of views)b.ck&&(b.ck.visible=!1);
-  if(!on||!scene)return;
+  if(!scene||!l||!l.J)return;
+  // build (and start loading) the player's cockpit at match start, hidden, so switching to cockpit view never hitches
   if(!a.ck||a.ck.userData.jet!==l.J.id||a.ck.parent!==scene){a.ck&&(a.ck.parent&&a.ck.parent.remove(a.ck),dispose(a.ck));a.ck=build(l.J.id);scene.add(a.ck)}
+  if(!on)return;
   a.ck.visible=!0;a.ck.position.copy(a.cam.position);a.ck.quaternion.copy(a.cam.quaternion);a.ck.updateMatrixWorld(!0);
  }};
 })();
