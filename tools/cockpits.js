@@ -206,11 +206,13 @@ const F14=["f14_scan","f14_parts"],GRI=["gripen"];
 const realFor=id=>id==="f14"?F14:id==="gripen"?GRI:(Math.max(0,Bt.findIndex(j=>j.id===id))%2?GRI:F14);
 const CREDIT={f14:'"F-14 Front Cockpit Photogrammetry" by VTX (sketchfab.com/VTX_car), CC BY-NC-SA 4.0, simplified and repositioned; used for alternate jets',
  gripen:'"SAAB Jas 39A Gripen (Detailed Cockpit)" by ngkoret (sketchfab.com/ngkoret), CC BY 4.0, cockpit section only, simplified; used for alternate jets'};
+// seat/eye adjustment per cockpit (x,y,z): eye raised and moved closer to the windscreen for a bigger, clearer view
+const VIEW={f14_scan:[0,-.2,.3],gripen:[0,-.12,.25]};
 let creditsAdded=!1;
 function addCredits(){if(creditsAdded)return;creditsAdded=!0;try{for(const k in CREDIT)Eh.push("Cockpit ("+k+"): "+CREDIT[k])}catch(e){}}
 function addReal(id,gr){
   const files=realFor(id);if(!files||!(Ie.quality>=.5))return;
-  addCredits();const inner=new Jt;inner.scale.setScalar(4);inner.visible=!1;gr.add(inner);let left=files.length;
+  addCredits();const inner=new Jt;inner.scale.setScalar(4);const ov=(window.__CKOFF&&window.__CKOFF[files[0]])||VIEW[files[0]]||[0,0,0];inner.position.set(ov[0],ov[1],ov[2]);inner.visible=!1;gr.add(inner);let left=files.length;
   const L=new Mh;L.setMeshoptDecoder(H0);
   for(const f of files)$0("models/cockpits/"+f+".glb","arraybuffer").then(buf=>new Promise((res,rej)=>L.parse(buf,"models/cockpits/",res,rej))).then(g=>{
     g.scene.traverse(o=>{if(!o.isMesh)return;o.frustumCulled=!1;const scan=f.endsWith("_scan");o.material=(Array.isArray(o.material)?o.material:[o.material]).map(m=>{m.map&&(m.map.anisotropy=8);if(scan&&m.map){const b=new An({map:m.map,fog:!1});m.dispose();return b}if(m.name==="dynamic_mfd"){const b=new An({color:1386014,fog:!1});m.dispose();return b}m.name==="dynamic_mirror"&&m.color&&(m.color.setHex(9345443),m.metalness=1,m.roughness=.12);m.fog=!1;"envMapIntensity"in m&&(m.envMapIntensity=.6);return m});o.material.length===1&&(o.material=o.material[0])});

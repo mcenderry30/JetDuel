@@ -108,6 +108,29 @@
     box-shadow: inset 0 0 0 1px #2e3a33, inset 0 6px 8px rgba(255,255,255,.05), 0 1px 0 rgba(255,255,255,.12); text-shadow: 0 0 5px rgba(90,255,140,.85); }
   .mvgrid .tb.mv.down, .mvgrid .tb.mv.on { background: linear-gradient(180deg, #ffcf4a, #f0a800); color: #1a1200; text-shadow: none; transform: none;
     box-shadow: inset 0 0 0 1px #fff2b0, 0 0 12px rgba(255,190,40,.9); }
+
+  /* bottom-right weapon keys: same backlit annunciator style as the manoeuvre panel */
+  .tb.gun, .tb.msl, .tb.flare, .tb.boost, .tb.brk { border-radius: 9px; isolation: isolate; font-family: "Arial Narrow", "Roboto Condensed", Arial, sans-serif;
+    border: 3px solid transparent; background-origin: border-box;
+    background: linear-gradient(180deg, #0c1210 0%, #121a16 55%, #0a0f0d 100%) padding-box, linear-gradient(180deg, #3a4147, #1a1e21) border-box;
+    box-shadow: 0 0 0 1px #000, 0 0 0 3px #4d555c, 0 4px 10px rgba(0,0,0,.55), inset 0 0 0 1px #2e3a33, inset 0 8px 10px rgba(255,255,255,.05); }
+  .tb.msl { color: #ffcf6a; text-shadow: 0 0 6px rgba(255,190,60,.85);
+    background: linear-gradient(180deg, #0c1210 0%, #121a16 55%, #0a0f0d 100%) padding-box, conic-gradient(#ffb02e var(--rel, 360deg), #262b2f 0) border-box; }
+  .tb.msl.ready { box-shadow: 0 0 0 1px #000, 0 0 0 3px #ff3b30, 0 0 14px rgba(255,60,48,.9), inset 0 0 0 1px #2e3a33; color: #ff8a80; }
+  .tb.flare { color: #fff3c4; text-shadow: 0 0 6px rgba(255,240,180,.8); }
+  .tb.boost { color: #ffb347; text-shadow: 0 0 8px rgba(255,150,40,.95);
+    background: linear-gradient(180deg, #120e0a 0%, #1a140e 55%, #0f0b08 100%) padding-box, conic-gradient(#ff8a1c var(--rel, 360deg), #2a2018 0) border-box; }
+  .tb.brk { color: #9fd8ff; text-shadow: 0 0 6px rgba(100,190,255,.9); }
+  .tb.gun { border-radius: 12px; color: #ff6a5a; font-size: 20px; letter-spacing: 2px; text-shadow: 0 0 8px rgba(255,70,50,.95), 0 1px 0 #000;
+    background: linear-gradient(180deg, #1a0c0b 0%, #240f0d 55%, #140807 100%) padding-box, linear-gradient(180deg, #5a2a26, #2a1210) border-box; }
+  .tb.gun::before { inset: -10px; border-radius: 15px; padding: 6px; background: repeating-linear-gradient(45deg, #f2c230 0 7px, #151515 7px 14px);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+  .tb.gun.down, .tb.msl.down, .tb.flare.down, .tb.boost.down, .tb.brk.down { transform: translateY(1px) scale(.97); filter: none; color: #1a1200; text-shadow: none;
+    background: linear-gradient(180deg, #ffcf4a, #f0a800) padding-box, linear-gradient(180deg, #fff2b0, #c98a00) border-box;
+    box-shadow: 0 0 0 1px #000, 0 0 0 3px #4d555c, 0 0 14px rgba(255,190,40,.9); }
+  .tb.gun.down { background: linear-gradient(180deg, #ff7a5a, #e0301f) padding-box, linear-gradient(180deg, #ffd0c0, #8a140d) border-box; color: #fff; box-shadow: 0 0 0 1px #000, 0 0 22px rgba(255,80,40,.9); }
+  .tb.msl i, .tb.flare i, .tb.brk i { color: inherit; opacity: .85; }
+  .tb.gun.down i, .tb.msl.down i, .tb.flare.down i, .tb.boost.down i, .tb.brk.down i { color: #1a1200; }
   .tb.cam, .tb.pause, .tb.squad { border-radius: 5px; background: linear-gradient(180deg, #3a4147, #1f2428); color: #8dffa8; }
   @media (max-height: 460px) { .mvgrid { top: 34px; right: auto; left: calc(50% + 30px); transform: translateX(-50%); gap: 3px; padding: 4px; grid-template-columns: repeat(7, 54px); } .mvgrid .tb.mv { width: 54px; height: 26px; font-size: 9px; } .tb.cam { top: 12px; right: auto; left: 202px; width: 44px; height: 44px; } }
   @media (max-width: 760px) { .mvgrid { grid-template-columns: repeat(7, 50px); } .mvgrid .tb.mv { width: 50px; font-size: 8.5px; } }
