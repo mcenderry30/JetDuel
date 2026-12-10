@@ -201,20 +201,19 @@ function hud(cf){
 function tex(cv){const t=new Rn(cv);t.colorSpace="srgb";t.anisotropy=4;return t}
 function quad(cv,w,h,x,y,z,ro){const m=new Oe(new Cn(w,h),new An({map:tex(cv),transparent:!0,depthTest:!1,depthWrite:!1,fog:!1,toneMapped:!1}));m.position.set(x,y,z);m.renderOrder=ro;m.frustumCulled=!1;return m}
 // real 3D cockpit models (pilot eye at origin, metres, facing -Z); drawn cockpit shows until they load
-const REAL={f16:["f16_scan","f16_parts"],fa18:["fa18_scan","fa18_parts"],f14:["f14_scan","f14_parts"],gripen:["gripen"]};
-const TILT={fa18:-20};  // per-model view adjustment in degrees (negative lowers the panel)
-const CREDIT={f16:'"F-16C Cockpit Photogrammetry" by VTX (sketchfab.com/VTX_car), CC BY-NC-SA 4.0, simplified and repositioned',
- fa18:'"F/A-18C Hornet Cockpit Photogrammetry" by VTX (sketchfab.com/VTX_car), CC BY-NC-SA 4.0, simplified and repositioned',
- f14:'"F-14 Front Cockpit Photogrammetry" by VTX (sketchfab.com/VTX_car), CC BY-NC-SA 4.0, simplified and repositioned',
- gripen:'"SAAB Jas 39A Gripen (Detailed Cockpit)" by ngkoret (sketchfab.com/ngkoret), CC BY 4.0, cockpit section only, simplified'};
+// real 3D cockpits: only the two clean ones are kept (F-14 scan, Gripen); every jet alternates between them
+const F14=["f14_scan","f14_parts"],GRI=["gripen"];
+const realFor=id=>id==="f14"?F14:id==="gripen"?GRI:(Math.max(0,Bt.findIndex(j=>j.id===id))%2?GRI:F14);
+const CREDIT={f14:'"F-14 Front Cockpit Photogrammetry" by VTX (sketchfab.com/VTX_car), CC BY-NC-SA 4.0, simplified and repositioned; used for alternate jets',
+ gripen:'"SAAB Jas 39A Gripen (Detailed Cockpit)" by ngkoret (sketchfab.com/ngkoret), CC BY 4.0, cockpit section only, simplified; used for alternate jets'};
 let creditsAdded=!1;
 function addCredits(){if(creditsAdded)return;creditsAdded=!0;try{for(const k in CREDIT)Eh.push("Cockpit ("+k+"): "+CREDIT[k])}catch(e){}}
 function addReal(id,gr){
-  const files=REAL[id];if(!files||!(Ie.quality>=.5))return;
-  addCredits();const inner=new Jt;inner.scale.setScalar(4);inner.rotation.x=(TILT[id]||0)*Math.PI/180;inner.visible=!1;gr.add(inner);let left=files.length;
+  const files=realFor(id);if(!files||!(Ie.quality>=.5))return;
+  addCredits();const inner=new Jt;inner.scale.setScalar(4);inner.visible=!1;gr.add(inner);let left=files.length;
   const L=new Mh;L.setMeshoptDecoder(H0);
   for(const f of files)$0("models/cockpits/"+f+".glb","arraybuffer").then(buf=>new Promise((res,rej)=>L.parse(buf,"models/cockpits/",res,rej))).then(g=>{
-    g.scene.traverse(o=>{if(!o.isMesh)return;o.frustumCulled=!1;const scan=f.endsWith("_scan");o.material=(Array.isArray(o.material)?o.material:[o.material]).map(m=>{m.map&&(m.map.anisotropy=8);if(scan&&m.map){const b=new An({map:m.map,fog:!1});m.dispose();return b}m.fog=!1;"envMapIntensity"in m&&(m.envMapIntensity=.6);return m});o.material.length===1&&(o.material=o.material[0])});
+    g.scene.traverse(o=>{if(!o.isMesh)return;o.frustumCulled=!1;const scan=f.endsWith("_scan");o.material=(Array.isArray(o.material)?o.material:[o.material]).map(m=>{m.map&&(m.map.anisotropy=8);if(scan&&m.map){const b=new An({map:m.map,fog:!1});m.dispose();return b}if(m.name==="dynamic_mfd"){const b=new An({color:1386014,fog:!1});m.dispose();return b}m.name==="dynamic_mirror"&&m.color&&(m.color.setHex(9345443),m.metalness=1,m.roughness=.12);m.fog=!1;"envMapIntensity"in m&&(m.envMapIntensity=.6);return m});o.material.length===1&&(o.material=o.material[0])});
     inner.add(g.scene);
     if(--left===0){inner.visible=!0;for(const c of gr.children)c!==inner&&(c.visible=!1)}
   }).catch(e=>console.warn("cockpit model failed",f,e));

@@ -12,7 +12,8 @@ A 3D jet-fighter dogfight game that runs in the browser on phones, tablets and P
 - **Split-screen** for two players on one device, plus LAN play in the Android build
 - **Carrier operations:** catapult launches, a carrier group and warships you can sink
 - Missiles, flares, afterburner and animated control surfaces
-- Real 3D cockpit scans for the F-16, F/A-18, F-14 and Gripen, and a unique cockpit for every other jet
+- Real 3D cockpits (F-14 scan and Gripen) in cockpit view for every jet
+- 13 auto-manoeuvres including Cobra, Kulbit, Herbst, Tailslide, Hammerhead, Cuban Eight, Immelmann, Unrestricted Climb, flat and inverted spins
 - Cinematic camera when you fly through an explosion, with blast turbulence
 - Hangar, levels and medals, with progress saved on the device
 - Touch controls on phones, keyboard on PC

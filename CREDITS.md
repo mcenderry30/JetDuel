@@ -45,12 +45,10 @@ Jet Duel's code is original work by Leigh McEnderry. The 3D models, cockpit scan
 
 | Jet | Model, author and licence |
 |---|---|
-| F-16C | "F-16C Cockpit Photogrammetry" by VTX (sketchfab.com/VTX_car), CC BY-NC-SA 4.0 (non-commercial), sketchfab.com/3d-models/f-16c-cockpit-photogrammetry-41cdec4eac10453c8a272579d0e2c9fa; simplified, repositioned, textures upscaled, HUD glass removed |
-| F/A-18 | "F/A-18C Hornet Cockpit Photogrammetry" by VTX (sketchfab.com/VTX_car), CC BY-NC-SA 4.0 (non-commercial), sketchfab.com/3d-models/fa18c-hornet-cockpit-photogrammetry-ae1106f58d354c7fb752bd2f513b94f5; simplified, repositioned, textures upscaled |
 | F-14 | "F-14 Front Cockpit Photogrammetry" by VTX (sketchfab.com/VTX_car), CC BY-NC-SA 4.0 (non-commercial), sketchfab.com/3d-models/f-14-front-cockpit-photogrammetry-bcb18df28d38432f9b6838eae4a5f056; simplified, repositioned, textures upscaled |
 | Gripen | "SAAB Jas 39A Gripen (Detailed Cockpit)" by ngkoret (sketchfab.com/ngkoret), CC BY 4.0, sketchfab.com/3d-models/saab-jas-39a-gripen-detailed-cockpit-f4646ccf489341c28c4118de38feface; cockpit section only, afterburner mesh and stray geometry removed, simplified, textures upscaled |
 
-Cockpits for the other jets are drawn in code (original work).
+In cockpit view every jet uses one of these two cockpits, alternating down the jet list. A drawn cockpit (original work) shows while they load and on Low graphics.
 
 ## Nature
 
