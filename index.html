@@ -22,31 +22,115 @@
   .stick-base { position: absolute; width: 128px; height: 128px; margin: -64px 0 0 -64px; border-radius: 50%; border: 2px solid rgba(160,240,220,.4); background: rgba(120,255,220,.06); left: 110px; top: calc(100% - 120px); opacity: .55; }
   .stick-base.on { opacity: 1; }
   .stick-knob { position: absolute; left: 34px; top: 34px; width: 56px; height: 56px; border-radius: 50%; background: rgba(160,240,220,.45); }
-  .btns { position: absolute; right: 0; bottom: 0; width: 330px; height: 300px; pointer-events: none; }
+  .btns { position: absolute; right: 0; bottom: 0; width: 340px; height: 300px; pointer-events: none; }
   .tb { position: absolute; border: 2px solid rgba(140,240,215,.55); background: rgba(40,110,100,.35); color: #fff; font-weight: 800; border-radius: 50%; touch-action: none; padding: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1; }
   .tb.down { background: rgba(255,210,63,.55); border-color: #ffd23f; }
-  .tb.gun { width: 100px; height: 100px; right: 70px; bottom: 22px; font-size: 17px; background: rgba(60,140,125,.45); }
+  .tb.gun { width: 96px; height: 96px; right: 74px; bottom: 20px; font-size: 17px; background: rgba(60,140,125,.45); }
   .tb.msl { width: 62px; height: 62px; font-size: 13px; background: conic-gradient(rgba(120,255,220,.35) var(--rel, 360deg), rgba(10,30,30,.45) 0); }
   .tb.msl i, .tb.flare i { font-style: normal; font-size: 11px; color: #cfeee6; margin-top: 2px; }
   .tb.msl.ready { border-color: #ff4040; box-shadow: 0 0 12px rgba(255,60,60,.8); }
   .tb.msl.empty { opacity: .45; }
-  .tb.sr { right: 176px; bottom: 16px; }
-  .tb.mr { right: 192px; bottom: 88px; }
-  .tb.hv { right: 152px; bottom: 156px; }
-  .tb.flare { width: 58px; height: 58px; right: 78px; bottom: 140px; font-size: 18px; }
-  .tb.boost { width: 60px; height: 60px; right: 6px; bottom: 222px; font-size: 26px; background: conic-gradient(rgba(255,170,60,.45) var(--rel, 360deg), rgba(30,20,10,.45) 0); }
-  .thr { position: absolute; right: 16px; bottom: 26px; width: 40px; height: 180px; border: 2px solid rgba(140,240,215,.45); border-radius: 8px; background: rgba(10,30,30,.4); touch-action: none; overflow: visible; }
+  .tb.sr { right: 182px; bottom: 8px; }
+  .tb.mr { right: 202px; bottom: 86px; }
+  .tb.hv { right: 176px; bottom: 162px; }
+  .tb.flare { width: 56px; height: 56px; right: 100px; bottom: 132px; font-size: 18px; }
+  .tb.boost { width: 60px; height: 60px; right: 14px; bottom: 216px; font-size: 26px; background: conic-gradient(rgba(255,170,60,.45) var(--rel, 360deg), rgba(30,20,10,.45) 0); }
+  .tb.brk { width: 56px; height: 56px; right: 96px; bottom: 204px; font-size: 13px; background: rgba(40,80,120,.45); border-color: rgba(120,200,255,.6); }
+  .tb.brk i { font-style: normal; font-size: 9px; color: #cfe6ff; margin-top: 2px; }
+  .tb.brk.down { background: rgba(80,180,255,.6); border-color: #6fe3ff; }
+  .thr { position: absolute; right: 16px; bottom: 22px; width: 40px; height: 176px; border: 2px solid rgba(140,240,215,.45); border-radius: 8px; background: rgba(10,30,30,.4); touch-action: none; overflow: visible; }
   .thr-fill { position: absolute; left: 0; right: 0; bottom: 0; background: linear-gradient(0deg, rgba(120,255,220,.15), rgba(120,255,220,.45)); border-radius: 6px; }
   .thr-knob { position: absolute; left: -6px; right: -6px; height: 20px; background: #dff; border-radius: 5px; box-shadow: 0 0 6px rgba(0,0,0,.5); }
   .thr-max, .thr-min { position: absolute; right: 46px; font-size: 11px; font-weight: 800; color: #cfeee6; }
   .thr-max { top: 0; } .thr-min { bottom: 0; }
-  .tb.cam { width: 46px; height: 46px; right: 14px; top: 44%; font-size: 10px; border-radius: 12px; }
+  .tb.cam { width: 46px; height: 46px; right: 14px; top: 46px; font-size: 10px; border-radius: 12px; }
+  .mvgrid { position: absolute; right: 72px; top: 46px; display: grid; grid-template-columns: repeat(3, 64px); gap: 8px; pointer-events: none; }
+  .mvgrid .tb.mv { position: relative; width: 64px; height: 36px; border-radius: 10px; font-size: 11px; letter-spacing: .5px; background: rgba(60,40,110,.45); border-color: rgba(200,170,255,.55); pointer-events: auto; }
+  .mvgrid .tb.mv.on { background: rgba(255,210,63,.6); border-color: #ffd23f; color: #111; }
+  @media (max-height: 400px) { .mvgrid { top: 40px; gap: 6px; } .mvgrid .tb.mv { height: 32px; } .tb.cam { top: 40px; } }
   .tb.pause { width: 44px; height: 44px; left: 150px; top: 12px; border-radius: 10px; font-size: 18px; }
-  .tb.squad { width: 58px; height: 34px; left: 202px; top: 16px; border-radius: 9px; font-size: 11px; }
-  .radial { position: absolute; left: 150px; top: 58px; display: none; flex-direction: column; gap: 6px; pointer-events: auto; z-index: 3; }
+  .tb.squad { width: 58px; height: 30px; left: 150px; top: 62px; border-radius: 9px; font-size: 11px; }
+  .radial { position: absolute; left: 214px; top: 12px; display: none; flex-direction: column; gap: 6px; pointer-events: auto; z-index: 3; }
   .radial.show { display: flex; }
   .radial button { display: flex; align-items: center; gap: 8px; min-width: 190px; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(140,240,215,.55); background: rgba(10,30,30,.82); color: #fff; font-weight: 800; font-size: 14px; text-align: left; }
   .radial button b { font-size: 18px; width: 22px; text-align: center; }
+
+
+  /* ---------- cockpit-style touch controls ---------- */
+  .tb { --metal: radial-gradient(circle at 38% 30%, #5d656c 0%, #30363b 45%, #1a1e21 75%, #121518 100%);
+    background: var(--metal); border: 2px solid #0a0c0e; color: #8dffa8; font-family: "Arial Narrow", "Roboto Condensed", Arial, sans-serif; letter-spacing: .6px;
+    text-shadow: 0 0 6px rgba(80,255,140,.75), 0 1px 0 #000;
+    box-shadow: 0 0 0 2px #5a6269, 0 0 0 4px rgba(0,0,0,.55), inset 0 2px 2px rgba(255,255,255,.22), inset 0 -4px 6px rgba(0,0,0,.65), 0 4px 8px rgba(0,0,0,.55);
+    transition: transform .06s, filter .06s; isolation: isolate; }
+  .tb.down { background: radial-gradient(circle at 50% 55%, #3c4a40 0%, #1f2823 70%, #121714 100%); border-color: #0a0c0e; color: #eaffef;
+    transform: translateY(1px) scale(.96); filter: brightness(1.15);
+    box-shadow: 0 0 0 2px #8dffa8, 0 0 14px rgba(120,255,160,.7), inset 0 3px 6px rgba(0,0,0,.7); }
+  /* GUN: red trigger guard with hazard ring */
+  .tb.gun { background: radial-gradient(circle at 40% 32%, #ff6a5a 0%, #c8261b 38%, #7d120c 75%, #4a0906 100%); color: #fff; font-size: 18px; letter-spacing: 1.5px;
+    text-shadow: 0 1px 2px #000; }
+  .tb.gun::before { content: ""; position: absolute; inset: -11px; border-radius: 50%; z-index: -1;
+    background: repeating-conic-gradient(#f2c230 0 11deg, #151515 11deg 22deg);
+    -webkit-mask: radial-gradient(circle, transparent 58%, #000 60%); mask: radial-gradient(circle, transparent 58%, #000 60%); opacity: .9; }
+  .tb.gun.down { background: radial-gradient(circle at 50% 55%, #ff8a6a 0%, #e0301f 50%, #8a140d 100%); box-shadow: 0 0 0 2px #ffd23f, 0 0 22px rgba(255,80,40,.9), inset 0 3px 6px rgba(0,0,0,.6); }
+  /* missiles: knurled knob with amber reload ring */
+  .tb.msl { color: #ffcf6a; text-shadow: 0 0 6px rgba(255,190,60,.8), 0 1px 0 #000;
+    background: radial-gradient(circle at 38% 30%, #59616a 0%, #2c3237 48%, #171a1d 60%, transparent 61%),
+      conic-gradient(#ffb02e var(--rel, 360deg), #24292d 0); }
+  .tb.msl i, .tb.flare i { color: #ffe7b0; text-shadow: none; font-weight: 700; }
+  .tb.msl.ready { border-color: #0a0c0e; box-shadow: 0 0 0 2px #ff3b30, 0 0 16px rgba(255,60,48,.95), inset 0 2px 2px rgba(255,255,255,.2); color: #ff8a80; }
+  .tb.msl.empty { opacity: .4; filter: grayscale(.8); }
+  .tb.flare { color: #fff3c4; }
+  /* afterburner: orange-lit throttle switch */
+  .tb.boost { color: #ffb347; text-shadow: 0 0 8px rgba(255,150,40,.95);
+    background: radial-gradient(circle at 38% 30%, #5b4a3a 0%, #2e241b 50%, #18120d 62%, transparent 63%), conic-gradient(#ff8a1c var(--rel, 360deg), #2a2018 0); }
+  .tb.boost.down { color: #fff; box-shadow: 0 0 0 2px #ff8a1c, 0 0 20px rgba(255,140,30,.95), inset 0 3px 6px rgba(0,0,0,.6); }
+  /* airbrake: guarded blue switch */
+  .tb.brk { color: #9fd8ff; text-shadow: 0 0 6px rgba(100,190,255,.9); background: radial-gradient(circle at 38% 30%, #4f5f6e 0%, #26313b 50%, #141a20 100%); border-color: #0a0c0e; }
+  .tb.brk i { color: #cfe6ff; text-shadow: none; }
+  .tb.brk.down { background: radial-gradient(circle at 50% 55%, #3a6a94 0%, #1d3a55 70%, #10202f 100%); color: #fff; box-shadow: 0 0 0 2px #6fe3ff, 0 0 16px rgba(80,190,255,.9), inset 0 3px 6px rgba(0,0,0,.6); }
+  /* throttle quadrant */
+  .thr { border: 2px solid #0a0c0e; border-radius: 6px; background: linear-gradient(90deg, #15191c, #262c31 50%, #15191c);
+    box-shadow: 0 0 0 2px #5a6269, inset 0 0 8px rgba(0,0,0,.8); }
+  .thr::before { content: ""; position: absolute; left: 50%; top: 8px; bottom: 8px; width: 6px; margin-left: -3px; border-radius: 3px; background: #050607; box-shadow: inset 0 1px 2px rgba(255,255,255,.1); }
+  .thr::after { content: ""; position: absolute; left: 3px; right: 3px; top: 8px; bottom: 8px; pointer-events: none;
+    background: repeating-linear-gradient(180deg, rgba(141,255,168,.55) 0 1px, transparent 1px 17px); -webkit-mask: linear-gradient(90deg, #000 0 22%, transparent 22% 78%, #000 78%); mask: linear-gradient(90deg, #000 0 22%, transparent 22% 78%, #000 78%); }
+  .thr-fill { background: linear-gradient(0deg, rgba(255,140,30,.05), rgba(255,150,40,.35)); }
+  .thr-knob { left: -9px; right: -9px; height: 24px; border-radius: 5px; z-index: 2;
+    background: linear-gradient(180deg, #6a737b 0%, #3a4147 45%, #23282c 100%); border: 1px solid #0a0c0e;
+    box-shadow: 0 3px 6px rgba(0,0,0,.7), inset 0 1px 1px rgba(255,255,255,.3); }
+  .thr-knob::after { content: ""; position: absolute; left: 6px; right: 6px; top: 10px; height: 3px; border-radius: 2px; background: #ff3b30; box-shadow: 0 0 5px rgba(255,59,48,.9); }
+  .thr-max, .thr-min { color: #8dffa8; text-shadow: 0 0 5px rgba(80,255,140,.7); font-family: "Arial Narrow", Arial, sans-serif; letter-spacing: 1px; }
+  /* maneuver panel: backlit annunciator switches on a bolted panel */
+  .mvgrid { right: 70px; top: 40px; grid-template-columns: repeat(5, 60px); gap: 4px; padding: 5px; border-radius: 6px; pointer-events: none;
+    background: linear-gradient(180deg, #2a3035, #1a1e21); border: 1px solid #0a0c0e; box-shadow: 0 0 0 2px #4d555c, 0 4px 10px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.12); }
+  .mvgrid .tb.mv { width: 60px; height: 30px; border-radius: 3px; font-size: 10px; letter-spacing: .4px; color: #7dffa0; isolation: auto;
+    background: linear-gradient(180deg, #0c1210 0%, #121a16 55%, #0a0f0d 100%); border: 1px solid #000;
+    box-shadow: inset 0 0 0 1px #2e3a33, inset 0 6px 8px rgba(255,255,255,.05), 0 1px 0 rgba(255,255,255,.12); text-shadow: 0 0 5px rgba(90,255,140,.85); }
+  .mvgrid .tb.mv.down, .mvgrid .tb.mv.on { background: linear-gradient(180deg, #ffcf4a, #f0a800); color: #1a1200; text-shadow: none; transform: none;
+    box-shadow: inset 0 0 0 1px #fff2b0, 0 0 12px rgba(255,190,40,.9); }
+  .tb.cam, .tb.pause, .tb.squad { border-radius: 5px; background: linear-gradient(180deg, #3a4147, #1f2428); color: #8dffa8; }
+  @media (max-height: 460px) { .mvgrid { top: 34px; right: auto; left: calc(50% + 30px); transform: translateX(-50%); gap: 3px; padding: 4px; grid-template-columns: repeat(5, 54px); } .mvgrid .tb.mv { width: 54px; height: 26px; font-size: 9px; } .tb.cam { top: 12px; right: auto; left: 202px; width: 44px; height: 44px; } }
+  @media (max-width: 760px) { .mvgrid { grid-template-columns: repeat(5, 50px); } .mvgrid .tb.mv { width: 50px; font-size: 8.5px; } }
+  .thr-max, .thr-min { right: auto; left: -6px; width: 52px; text-align: center; font-size: 10px; }
+  .thr-max { top: 0; left: auto; right: 46px; width: auto; } .thr-min { bottom: -16px; top: auto; }
+  /* joystick: always-visible flight-stick base and grip */
+  .stick-base { width: 156px; height: 156px; margin: -78px 0 0 -78px; left: 124px; top: calc(100% - 134px); opacity: .92; box-sizing: border-box;
+    border: 3px solid #b9c3ca; border-radius: 50%;
+    background: radial-gradient(circle, rgba(15,18,21,.25) 0 30%, rgba(30,36,41,.55) 31% 62%, rgba(12,14,16,.7) 63% 100%);
+    box-shadow: 0 0 0 2px rgba(0,0,0,.6), 0 0 18px rgba(141,255,168,.25), inset 0 0 14px rgba(0,0,0,.8); }
+  .stick-base::before { content: ""; position: absolute; inset: 8px; border-radius: 50%; pointer-events: none;
+    background: linear-gradient(#8dffa8,#8dffa8) 50% 0/2px 14px no-repeat, linear-gradient(#8dffa8,#8dffa8) 50% 100%/2px 14px no-repeat,
+      linear-gradient(#8dffa8,#8dffa8) 0 50%/14px 2px no-repeat, linear-gradient(#8dffa8,#8dffa8) 100% 50%/14px 2px no-repeat;
+    border: 1px dashed rgba(141,255,168,.45); opacity: .9; }
+  .stick-base::after { content: "PITCH \2195  ROLL \2194"; position: absolute; left: 0; right: 0; bottom: -20px; text-align: center; font: 700 10px "Arial Narrow", Arial, sans-serif; letter-spacing: 1px; color: #8dffa8; text-shadow: 0 0 5px rgba(80,255,140,.8), 0 1px 0 #000; }
+  .stick-base.on { opacity: 1; border-color: #e6eef2; box-shadow: 0 0 0 2px rgba(0,0,0,.6), 0 0 24px rgba(141,255,168,.5), inset 0 0 14px rgba(0,0,0,.8); }
+  .stick-knob { left: 41px; top: 41px; width: 68px; height: 68px; box-sizing: border-box; border-radius: 50%;
+    background: radial-gradient(circle at 40% 32%, #6f7880 0%, #3a4147 40%, #1b1f22 75%, #0d0f11 100%); border: 3px solid #d7dfe4;
+    box-shadow: 0 6px 12px rgba(0,0,0,.7), inset 0 2px 3px rgba(255,255,255,.3), inset 0 -5px 8px rgba(0,0,0,.6); }
+  .stick-knob::before { content: ""; position: absolute; left: 50%; top: 9px; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%;
+    background: radial-gradient(circle at 40% 35%, #ff7a6e, #c41d12 70%); box-shadow: 0 0 6px rgba(255,59,48,.8), 0 1px 2px #000; }
+  .stick-knob::after { content: ""; position: absolute; left: 22%; right: 22%; bottom: 14px; height: 10px; border-radius: 3px;
+    background: repeating-linear-gradient(90deg, #0b0d0f 0 3px, #3d454b 3px 5px); opacity: .9; }
 
   /* ---------- generic screens ---------- */
   .screen { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; z-index: 20; padding: max(14px, env(safe-area-inset-top)) 14px 14px; }
@@ -263,12 +347,28 @@
   <div class="row"><label>Pitch control</label><div class="seg" data-p="invert"><button data-v="false">Push up = climb</button><button data-v="true">Pull back = climb</button></div></div>
   <div class="row"><label>Auto-level wings</label><div class="seg" data-p="assist"><button data-v="true">On</button><button data-v="false">Off</button></div></div>
   <div class="row"><label>Stick sensitivity</label><input type="range" id="sens" min="0.5" max="1.6" step="0.05"></div>
-  <div class="row"><label>Graphics</label><div class="seg" data-p="quality"><button data-v="0">Fast</button><button data-v="1">HD</button></div></div>
+  <div class="row"><label>Graphics preset</label><div class="seg" data-p="gfx"><button data-v="low">Low</button><button data-v="medium">Medium</button><button data-v="high">High</button><button data-v="ultra">Ultra</button><button data-v="custom">Custom</button></div></div>
+  <div class="row"><label>Resolution (max pixel density)</label><div class="seg" data-p="resCap"><button data-v="1">1×</button><button data-v="1.5">1.5×</button><button data-v="2">2×</button><button data-v="2.5">2.5×</button><button data-v="3">3× native</button></div></div>
+  <div class="row"><label>Anti-aliasing</label><div class="seg" data-p="aa"><button data-v="false">Off</button><button data-v="true">MSAA</button></div></div>
+  <div class="row" id="gfx-aa" style="display:none"><label></label><button class="mbtn" style="width:auto;padding:8px 14px" onclick="location.reload()">Restart to apply anti-aliasing</button></div>
+  <div class="row"><label>Shadows</label><div class="seg" data-p="shadows"><button data-v="0">Off</button><button data-v="1">Medium</button><button data-v="2">High</button></div></div>
+  <div class="row"><label>Texture quality</label><div class="seg" data-p="tex"><button data-v="0">Medium</button><button data-v="1">High</button></div></div>
+  <div class="row"><label>Anisotropic filtering</label><div class="seg" data-p="aniso"><button data-v="2">2×</button><button data-v="4">4×</button><button data-v="8">8×</button><button data-v="16">16×</button></div></div>
+  <div class="row"><label>View distance</label><div class="seg" data-p="view"><button data-v="0.7">Near</button><button data-v="0.85">Medium</button><button data-v="1">Far</button><button data-v="1.3">Very far</button></div></div>
+  <div class="row"><label>Orbit camera speed</label><div class="seg" data-p="orbitSpd"><button data-v="0">Slow</button><button data-v="1">Medium</button><button data-v="2">Fast</button></div></div>
+  <div class="row"><label>Explosion effects</label><div class="seg" data-p="fxq"><button data-v="0">Low</button><button data-v="1">Medium</button><button data-v="2">High</button><button data-v="3">Ultra</button></div></div>
+  <div class="row"><label>Particle density</label><div class="seg" data-p="parts"><button data-v="0.5">Low</button><button data-v="0.75">Medium</button><button data-v="1">High</button></div></div>
+  <div class="row"><label>Scenery detail (trees, clouds)</label><div class="seg" data-p="quality"><button data-v="0">Low</button><button data-v="1">High</button></div></div>
+  <div class="row"><label>Jet reflections</label><div class="seg" data-p="refl"><button data-v="false">Off</button><button data-v="true">On</button></div></div>
+  <div class="row"><label>Frame-rate limit</label><div class="seg" data-p="fpsCap"><button data-v="30">30</button><button data-v="60">60</button><button data-v="90">90</button><button data-v="120">120</button><button data-v="144">144</button><button data-v="0">Display max</button></div></div>
   <div class="row"><label>Sound</label><div class="seg" data-p="sound"><button data-v="true">On</button><button data-v="false">Off</button></div></div>
   <div class="row"><label>Vibration</label><div class="seg" data-p="vibe"><button data-v="true">On</button><button data-v="false">Off</button></div></div>
+  <div class="row"><label>Lens flare</label><div class="seg" data-p="flare"><button data-v="true">On</button><button data-v="false">Off</button></div></div>
   <div class="row"><label>Speed blur</label><div class="seg" data-p="blur"><button data-v="true">On</button><button data-v="false">Off</button></div></div>
-  <p class="note">Keyboard: P1 W/S pitch, A/D roll, Q/E yaw, Space gun, 1/2/3 missiles, R flare, Shift afterburner, X/Z throttle, C camera. P2: arrows, Enter, 8/9/0, ', Right-Shift, PgUp/PgDn. Bluetooth controllers work too.</p>
-  <p class="note">Graphics changes apply to the next match.</p>
+  <div class="row"><label>FPS counter</label><div class="seg" data-p="fps"><button data-v="true">On</button><button data-v="false">Off</button></div></div>
+  <p class="note">Keyboard: P1 W/S pitch, A/D roll, Q/E yaw, Space gun, 1/2/3 missiles, R flare, Shift afterburner, F airbrake (hold), X/Z throttle, C camera. P2: arrows, Enter, 8/9/0, ', Right-Shift, / airbrake, PgUp/PgDn. Auto-maneuvers: P1 4 Cobra, 5 Bell, 6 Hammerhead, 7 Immelmann, T Split-S, V Flat spin, B Barrel roll, N Cuban eight, K Kulbit, H Herbst J-turn; P2 Numpad 1-9 and 0; controller D-pad up Cobra, right Bell, left Immelmann, down Split-S. Move the stick hard to cancel one. Hold the airbrake to bleed speed for tight turns; go too slow and the jet stalls and drops its nose until it regains speed.</p>
+  <p class="note"><b>Xbox / XInput controller (USB or Bluetooth)</b> — connect it and press any button. Left stick: pitch and roll. Right stick: left/right rudder, up/down throttle. RT gun, LT or LB airbrake, RB afterburner (double-tap for the supersonic dash), A short-range missile, B medium-range, Y heavy, X flares. D-pad: up Cobra, right Bell, left Immelmann, down Split-S; hold View + D-pad: up Kulbit, right Hammerhead, left Herbst, down Spin; View + A Cuban eight; L3 barrel roll. R3 or a tap of View: camera. View + B: squad orders. Menu/Start: pause. In menus: D-pad or left stick to move, A to select, B to go back, LB/RB to page.</p>
+  <p class="note">The best preset for your device is picked automatically the first time the game runs. Resolution and frame-rate limit apply straight away; other graphics changes apply from the next match. The resolution you choose is fixed: the game never lowers it on its own to save frame rate. Frames are always synced to your display (V-Sync), so there is no tearing.</p>
   <div class="note" id="credits"></div>
   <button class="mbtn primary" data-go="main">DONE</button>
 </div></div>
@@ -311,7 +411,7 @@
   <div class="sb-btns"><button class="mbtn" id="res-menu">MENU</button><button class="mbtn primary" id="res-again">BATTLE</button></div>
 </div>
 
-<script>window.JD_ENV_ZIP = "/_blob/f3d762607bace0889d0cb13ca70c1764";</script>
+<script>window.JD_ENV_ZIP = "tex/env.zip";</script>
 <script src="game.js"></script>
 </body>
 </html>

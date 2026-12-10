@@ -1,12 +1,13 @@
 # Credits
 
-Jet Duel's code is original work by Leigh McEnderry. The 3D aircraft models are by other artists and are used under the Creative Commons licences listed below. They are not covered by the game's copyright.
+Jet Duel's code is original work by Leigh McEnderry. The 3D models, cockpit scans and nature assets listed below are by other artists and are used under the licences shown. They are not covered by the game's copyright.
+
+## Aircraft models
 
 | In game | Model, author and licence |
 |---|---|
 | fa18 (US Navy) | "Boeing F/A-18E/F Super Hornet" by andertan, CC BY 4.0, sketchfab.com/3d-models/f71e9fea01e24fea9b1b380161d21d38 |
 | f35_andertan (Lightning II (detailed)) | "Lockheed Martin F35 Lightning II" by andertan, CC BY 4.0, sketchfab.com/3d-models/lockheed-martin-f35-lightning-ii-db911de503c74285a8d506951df786d6, via the Sky Thunder repo (github.com/salmonashimi3/skythunder-cc-by); textures reduced to 1024 px and compressed |
-| f35 (Low-poly) | "F-35 Lightning II (Low Poly)" by S1Priv, CC BY 4.0, sketchfab.com/3d-models/561b5c56fbf94636a465f998e9af1224 |
 | su35 (Flanker-E) | "Sukhoi Su-35 Flanker-E" by andertan, CC BY 4.0, sketchfab.com/3d-models/c98cf9b3b3e04017a04732798a31888a |
 | gripen (Swedish) | "JAS39 Gripen" by helijah, CC BY 4.0, sketchfab.com/3d-models/a2b70c2f92af45d18d95f02b60621dbf |
 | gripen_ukraine (Ukraine) | "Ukrainian JAS 39 Gripen" by 42manako, CC BY 4.0, sketchfab.com/3d-models/f2e45df51c4043f99c41403959e589f3 |
@@ -34,7 +35,28 @@ Jet Duel's code is original work by Leigh McEnderry. The 3D aircraft models are 
 | su25 (Frogfoot) | "Su-25" by Alexios_Apokaukos, CC BY 4.0, via the Flight Combat Simulator repo (github.com/matheusantunes-dev/Flight-combat-simulator), reoriented and simplified |
 | f4e (Phantom II) | "F-4E Phantom II" by Kenny3D89, CC BY 4.0 (open canopies removed), via the Flight Combat Simulator repo (github.com/matheusantunes-dev/Flight-combat-simulator), reoriented and simplified |
 | su34 (Fullback) | "Sukhoi Su-34 - Fighter Jet" by bohmerang, CC BY-NC-SA 4.0 (non-commercial), via the Flight Combat Simulator repo (github.com/matheusantunes-dev/Flight-combat-simulator), reoriented and simplified |
+| f5 (Aggressor) | "F5" by manilov.ap, CC BY 4.0, sketchfab.com/3d-models/f5-8089d66a8a8748b2a4b049b3c06f6a02, via the Sky Thunder repo (github.com/salmonashimi3/skythunder-cc-by) |
+| mig21 (Fishbed) | MiG-21 low-poly model by Ahmet Yusuf Birinci, MIT licence, from the Dogfight repo (github.com/ahmetbir/dogfight) |
+| mig23 (Flogger) | MiG-23 low-poly model by Ahmet Yusuf Birinci, MIT licence, from the Dogfight repo (github.com/ahmetbir/dogfight) |
+| typhoon (Typhoon) | Eurofighter Typhoon low-poly model by Ahmet Yusuf Birinci, MIT licence, from the Dogfight repo (github.com/ahmetbir/dogfight) |
+| su57d_twin (Su-57D two-seat) | Original model by Leigh McEnderry, built in Blender for Jet Duel |
 
-Models marked **CC BY-NC-SA 4.0** may only be used non-commercially, and changed versions must keep the same licence. Remove or replace them before selling Jet Duel or showing ads in it.
+## Cockpit view models
+
+| Jet | Model, author and licence |
+|---|---|
+| F-16C | "F-16C Cockpit Photogrammetry" by VTX (sketchfab.com/VTX_car), CC BY-NC-SA 4.0 (non-commercial), sketchfab.com/3d-models/f-16c-cockpit-photogrammetry-41cdec4eac10453c8a272579d0e2c9fa; simplified, repositioned, textures upscaled, HUD glass removed |
+| F/A-18 | "F/A-18C Hornet Cockpit Photogrammetry" by VTX (sketchfab.com/VTX_car), CC BY-NC-SA 4.0 (non-commercial), sketchfab.com/3d-models/fa18c-hornet-cockpit-photogrammetry-ae1106f58d354c7fb752bd2f513b94f5; simplified, repositioned, textures upscaled |
+| F-14 | "F-14 Front Cockpit Photogrammetry" by VTX (sketchfab.com/VTX_car), CC BY-NC-SA 4.0 (non-commercial), sketchfab.com/3d-models/f-14-front-cockpit-photogrammetry-bcb18df28d38432f9b6838eae4a5f056; simplified, repositioned, textures upscaled |
+| Gripen | "SAAB Jas 39A Gripen (Detailed Cockpit)" by ngkoret (sketchfab.com/ngkoret), CC BY 4.0, sketchfab.com/3d-models/saab-jas-39a-gripen-detailed-cockpit-f4646ccf489341c28c4118de38feface; cockpit section only, afterburner mesh and stray geometry removed, simplified, textures upscaled |
+
+Cockpits for the other jets are drawn in code (original work).
+
+## Nature
+
+- Trees and bushes generated with EZ-Tree by Daniel Greenheck (MIT licence).
+- Animals, fish and whales: Quaternius Ultimate Animated Animals and Animated Fish packs (CC0).
 
 Ground, water and cloud textures in `tex/` were made for this project.
+
+Models marked **CC BY-NC-SA 4.0** may only be used non-commercially, and changed versions must keep the same licence. Remove or replace them before selling Jet Duel or showing ads in it.

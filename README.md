@@ -6,12 +6,14 @@ A 3D jet-fighter dogfight game that runs in the browser on phones, tablets and P
 
 ## Features
 
-- **30 detailed 3D aircraft models** of real-world jets: F-22, F-35, F/A-18, Su-35, Su-57, Rafale, Gripen, J-10, MiG-31, B-2 and more
+- **34 detailed 3D aircraft models** of real-world jets: F-22, F-35, F/A-18, Su-35, Su-57, Rafale, Gripen, J-10, MiG-31, B-2 and more
 - **Game modes:** team deathmatch, free-for-all, zone control, last squadron and VIP hunt
 - **AI bots** that fight on both teams
 - **Split-screen** for two players on one device, plus LAN play in the Android build
 - **Carrier operations:** catapult launches, a carrier group and warships you can sink
 - Missiles, flares, afterburner and animated control surfaces
+- Real 3D cockpit scans for the F-16, F/A-18, F-14 and Gripen, and a unique cockpit for every other jet
+- Cinematic camera when you fly through an explosion, with blast turbulence
 - Hangar, levels and medals, with progress saved on the device
 - Touch controls on phones, keyboard on PC
 

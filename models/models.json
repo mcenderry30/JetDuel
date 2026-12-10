@@ -1,7 +1,7 @@
 {
  "fa18": {
   "jet": "fa18",
-  "file": "models/fa18.glb",
+  "file": "fa18.glb",
   "rot": [
    0,
    -90,
@@ -12,7 +12,7 @@
  },
  "f35_andertan": {
   "jet": "f35",
-  "file": "models/f35_andertan.glb",
+  "file": "f35_andertan.glb",
   "rot": [
    0,
    0,
@@ -22,22 +22,9 @@
   "credit": "\"Lockheed Martin F35 Lightning II\" by andertan, CC BY 4.0, sketchfab.com/3d-models/lockheed-martin-f35-lightning-ii-db911de503c74285a8d506951df786d6, via the Sky Thunder repo (github.com/salmonashimi3/skythunder-cc-by); textures reduced to 1024 px and compressed",
   "cutGear": 0.2
  },
- "f35": {
-  "jet": "f35",
-  "file": "models/f35.glb",
-  "rot": [
-   0,
-   -90,
-   0
-  ],
-  "name": "Low-poly",
-  "credit": "\"F-35 Lightning II (Low Poly)\" by S1Priv, CC BY 4.0, sketchfab.com/3d-models/561b5c56fbf94636a465f998e9af1224",
-  "cutGear": 0.2,
-  "paint": "radar"
- },
  "su35": {
   "jet": "su35",
-  "file": "models/su35.glb",
+  "file": "su35.glb",
   "rot": [
    0,
    -90,
@@ -48,7 +35,7 @@
  },
  "gripen": {
   "jet": "gripen",
-  "file": "models/gripen.glb",
+  "file": "gripen.glb",
   "rot": [
    0,
    90,
@@ -60,7 +47,7 @@
  },
  "gripen_ukraine": {
   "jet": "gripen",
-  "file": "models/gripen_ukraine.glb",
+  "file": "gripen_ukraine.glb",
   "rot": [
    0,
    180,
@@ -71,7 +58,7 @@
  },
  "j10": {
   "jet": "j10",
-  "file": "models/j10.glb",
+  "file": "j10.glb",
   "rot": [
    0,
    -90,
@@ -83,7 +70,7 @@
  },
  "j15": {
   "jet": "j15",
-  "file": "models/j15.glb",
+  "file": "j15.glb",
   "rot": [
    0,
    180,
@@ -95,7 +82,7 @@
  },
  "j35": {
   "jet": "j35",
-  "file": "models/j35.glb",
+  "file": "j35.glb",
   "rot": [
    0,
    0,
@@ -107,7 +94,7 @@
  },
  "mig25": {
   "jet": "mig25",
-  "file": "models/mig25.glb",
+  "file": "mig25.glb",
   "rot": [
    0,
    -90,
@@ -119,7 +106,7 @@
  },
  "mig31": {
   "jet": "mig31",
-  "file": "models/mig31.glb",
+  "file": "mig31.glb",
   "rot": [
    0,
    0,
@@ -130,7 +117,7 @@
  },
  "b2": {
   "jet": "b2",
-  "file": "models/b2.glb",
+  "file": "b2.glb",
   "rot": [
    0,
    -90,
@@ -142,18 +129,34 @@
  },
  "f22_raptor": {
   "jet": "f22",
-  "file": "models/f22_raptor.glb",
+  "file": "f22_raptor.glb",
   "rot": [
    0,
    -90,
    0
   ],
   "name": "USAF",
-  "credit": "\"F-22A Raptor\" by andertan, CC BY 4.0, via the Flight Combat Simulator repo (github.com/matheusantunes-dev/Flight-combat-simulator), reoriented and simplified"
+  "credit": "\"F-22A Raptor\" by andertan, CC BY 4.0, via the Flight Combat Simulator repo (github.com/matheusantunes-dev/Flight-combat-simulator), reoriented and simplified",
+  "noz": [
+   [
+    0.69,
+    -0.72,
+    -6.95,
+    0.34,
+    1
+   ],
+   [
+    -0.69,
+    -0.72,
+    -6.95,
+    0.34,
+    1
+   ]
+  ]
  },
  "su27_j11": {
   "jet": "su27",
-  "file": "models/su27_j11.glb",
+  "file": "su27_j11.glb",
   "rot": [
    0,
    -90,
@@ -164,7 +167,7 @@
  },
  "f14_navy": {
   "jet": "f14",
-  "file": "models/f14_navy.glb",
+  "file": "f14_navy.glb",
   "rot": [
    0,
    -90,
@@ -175,7 +178,7 @@
  },
  "f15_strike": {
   "jet": "f15",
-  "file": "models/f15_strike.glb",
+  "file": "f15_strike.glb",
   "rot": [
    0,
    -90,
@@ -186,7 +189,7 @@
  },
  "su57_felon": {
   "jet": "su57",
-  "file": "models/su57_felon.glb",
+  "file": "su57_felon.glb",
   "rot": [
    0,
    -90,
@@ -197,7 +200,7 @@
  },
  "mig29_hd": {
   "jet": "mig29",
-  "file": "models/mig29_hd.glb",
+  "file": "mig29_hd.glb",
   "rot": [
    0,
    -90,
@@ -208,7 +211,7 @@
  },
  "rafale_m": {
   "jet": "rafale",
-  "file": "models/rafale_m.glb",
+  "file": "rafale_m.glb",
   "rot": [
    0,
    -90,
@@ -219,18 +222,18 @@
  },
  "m2000_fr": {
   "jet": "m2000",
-  "file": "models/m2000_fr.glb",
+  "file": "m2000_fr.glb",
   "rot": [
    0,
    -90,
    0
   ],
-  "name": "Arm\u00e9e de l'Air",
+  "name": "Armée de l'Air",
   "credit": "\"Dassault Mirage 2000 - Fighter Jet\" by bohmerang, CC BY-NC-SA 4.0 (non-commercial), via the Flight Combat Simulator repo (github.com/matheusantunes-dev/Flight-combat-simulator), reoriented and simplified"
  },
  "f16_block60": {
   "jet": "f16",
-  "file": "models/f16_block60.glb",
+  "file": "f16_block60.glb",
   "rot": [
    0,
    -90,
@@ -241,7 +244,7 @@
  },
  "fa18_jeyhun": {
   "jet": "fa18",
-  "file": "models/fa18_jeyhun.glb",
+  "file": "fa18_jeyhun.glb",
   "rot": [
    0,
    -90,
@@ -252,7 +255,7 @@
  },
  "gripen_bm": {
   "jet": "gripen",
-  "file": "models/gripen_bm.glb",
+  "file": "gripen_bm.glb",
   "rot": [
    0,
    -90,
@@ -263,7 +266,7 @@
  },
  "su35_bm": {
   "jet": "su35",
-  "file": "models/su35_bm.glb",
+  "file": "su35_bm.glb",
   "rot": [
    0,
    -90,
@@ -274,7 +277,7 @@
  },
  "a10": {
   "jet": "a10",
-  "file": "models/a10.glb",
+  "file": "a10.glb",
   "rot": [
    0,
    -90,
@@ -286,7 +289,7 @@
  },
  "f117": {
   "jet": "f117",
-  "file": "models/f117.glb",
+  "file": "f117.glb",
   "rot": [
    0,
    -90,
@@ -298,7 +301,7 @@
  },
  "su30": {
   "jet": "su30",
-  "file": "models/su30.glb",
+  "file": "su30.glb",
   "rot": [
    0,
    -90,
@@ -309,7 +312,7 @@
  },
  "su25": {
   "jet": "su25",
-  "file": "models/su25.glb",
+  "file": "su25.glb",
   "rot": [
    0,
    -90,
@@ -321,7 +324,7 @@
  },
  "f4e": {
   "jet": "f4e",
-  "file": "models/f4e.glb",
+  "file": "f4e.glb",
   "rot": [
    0,
    -90,
@@ -332,7 +335,7 @@
  },
  "su34": {
   "jet": "su34",
-  "file": "models/su34.glb",
+  "file": "su34.glb",
   "rot": [
    0,
    -90,
@@ -340,5 +343,64 @@
   ],
   "name": "Fullback",
   "credit": "\"Sukhoi Su-34 - Fighter Jet\" by bohmerang, CC BY-NC-SA 4.0 (non-commercial), via the Flight Combat Simulator repo (github.com/matheusantunes-dev/Flight-combat-simulator), reoriented and simplified"
+ },
+ "f5": {
+  "jet": "f5",
+  "file": "f5.glb",
+  "rot": [
+   0,
+   58.7,
+   0
+  ],
+  "name": "Aggressor",
+  "credit": "\"F5\" by manilov.ap, CC BY 4.0, sketchfab.com/3d-models/f5-8089d66a8a8748b2a4b049b3c06f6a02, via the Sky Thunder repo (github.com/salmonashimi3/skythunder-cc-by)",
+  "cutGear": 0.2
+ },
+ "mig21": {
+  "jet": "mig21",
+  "file": "mig21.glb",
+  "rot": [
+   0,
+   180,
+   0
+  ],
+  "name": "Fishbed",
+  "credit": "MiG-21 low-poly model by Ahmet Yusuf Birinci, MIT licence, from the Dogfight repo (github.com/ahmetbir/dogfight)",
+  "cutGear": 0.2
+ },
+ "mig23": {
+  "jet": "mig23",
+  "file": "mig23.glb",
+  "rot": [
+   0,
+   180,
+   0
+  ],
+  "name": "Flogger",
+  "credit": "MiG-23 low-poly model by Ahmet Yusuf Birinci, MIT licence, from the Dogfight repo (github.com/ahmetbir/dogfight)",
+  "cutGear": 0.2
+ },
+ "typhoon": {
+  "jet": "typhoon",
+  "file": "typhoon.glb",
+  "rot": [
+   0,
+   180,
+   0
+  ],
+  "name": "Typhoon",
+  "credit": "Eurofighter Typhoon low-poly model by Ahmet Yusuf Birinci, MIT licence, from the Dogfight repo (github.com/ahmetbir/dogfight)",
+  "cutGear": 0.2
+ },
+ "su57d_twin": {
+  "jet": "su57",
+  "file": "su57d_twin.glb",
+  "rot": [
+   0,
+   0,
+   0
+  ],
+  "name": "Su-57D two-seat",
+  "credit": "Original model by Leigh McEnderry, built in Blender for Jet Duel"
  }
 }
