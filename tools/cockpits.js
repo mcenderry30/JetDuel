@@ -215,7 +215,10 @@ function addReal(id,gr){
   addCredits();const inner=new Jt;inner.scale.setScalar(4);const ov=(window.__CKOFF&&window.__CKOFF[files[0]])||VIEW[files[0]]||[0,0,0];inner.position.set(ov[0],ov[1],ov[2]);inner.visible=!1;gr.add(inner);let left=files.length;
   const L=new Mh;L.setMeshoptDecoder(H0);
   for(const f of files)$0("models/cockpits/"+f+".glb","arraybuffer").then(buf=>new Promise((res,rej)=>L.parse(buf,"models/cockpits/",res,rej))).then(g=>{
-    g.scene.traverse(o=>{if(!o.isMesh)return;o.frustumCulled=!1;const scan=f.endsWith("_scan");o.material=(Array.isArray(o.material)?o.material:[o.material]).map(m=>{m.map&&(m.map.anisotropy=8);if(scan&&m.map){const b=new An({map:m.map,fog:!1});m.dispose();return b}if(m.name==="dynamic_mfd"){const b=new An({color:1386014,fog:!1});m.dispose();return b}m.name==="dynamic_mirror"&&m.color&&(m.color.setHex(9345443),m.metalness=1,m.roughness=.12);m.fog=!1;"envMapIntensity"in m&&(m.envMapIntensity=.6);return m});o.material.length===1&&(o.material=o.material[0])});
+    g.scene.traverse(o=>{if(!o.isMesh)return;o.frustumCulled=!1;const scan=f.endsWith("_scan");o.material=(Array.isArray(o.material)?o.material:[o.material]).map(m=>{m.map&&(m.map.anisotropy=8);if(scan&&m.map){const b=new An({map:m.map,fog:!1});m.dispose();return b}if(m.name==="dynamic_mfd"){const b=new An({color:1386014,fog:!1});m.dispose();return b}m.name==="dynamic_mirror"&&m.color&&(m.color.setHex(9345443),m.metalness=1,m.roughness=.12);m.fog=!1;"envMapIntensity"in m&&(m.envMapIntensity=.6);
+      // the cockpit fills the whole screen, so full PBR lighting on it is the most expensive pixel work in the frame; below Ultra use Lambert (same textures/colours, far cheaper per pixel)
+      if(Ie.gfx!=="ultra"&&m.isMeshStandardMaterial&&m.name!=="dynamic_mirror"){const b=new zs({map:m.map,color:m.color,emissive:m.emissive,emissiveMap:m.emissiveMap,transparent:m.transparent,opacity:m.opacity,alphaTest:m.alphaTest,side:m.side,depthWrite:m.depthWrite,vertexColors:m.vertexColors,fog:!1});b.name=m.name;b.color.multiplyScalar(1.15);m.dispose();return b}
+      return m});o.material.length===1&&(o.material=o.material[0])});
     inner.add(g.scene);
     if(--left===0){inner.visible=!0;for(const c of gr.children)c!==inner&&(c.visible=!1)}
   }).catch(e=>console.warn("cockpit model failed",f,e));
