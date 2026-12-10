@@ -5631,6 +5631,77 @@ function warm(g,cam){
 return{update,proxy,warm};
 })();
 
+/* ===== Jet Duel canopy rain: water on the OUTSIDE of the cockpit glass (cockpit view only).
+   The drops live on a transparent sheet placed just beyond the canopy frame, in the cockpit group,
+   so the frame, HUD posts and instrument panel (all nearer the eye) hide it naturally.
+   Drops bead up, then the slipstream drags them back across the glass leaving fading streaks;
+   the faster you fly the faster and longer they run. Uses three.js classes from the bundle:
+   Oe=Mesh, Cn=PlaneGeometry, An=MeshBasicMaterial, Rn=CanvasTexture. ===== */
+var JDRAIN=(()=>{
+const TW=448,TH=288,D=2.6; // texture size; sheet distance in metres (beyond the canopy bow)
+const views=[];
+function st(o){
+  let v=views[o];if(v)return v;
+  const cv=document.createElement("canvas");cv.width=TW;cv.height=TH;
+  const cx=cv.getContext("2d");const tex=new Rn(cv);tex.colorSpace="srgb";tex.generateMipmaps=!1;tex.minFilter=tex.magFilter=1006;
+  const mesh=new Oe(new Cn(1,1),new An({map:tex,transparent:!0,depthWrite:!1,fog:!1,toneMapped:!1}));
+  mesh.frustumCulled=!1;mesh.renderOrder=5;mesh.visible=!1;mesh.name="canopyRain";
+  return views[o]={cv,cx,tex,mesh,drops:[],acc:0};
+}
+function spawn(v,big){
+  v.drops.push({x:Math.random(),y:Math.random()*.95,r:big?3.2+Math.random()*4:1.4+Math.random()*2.4,a:0,life:0,max:1.8+Math.random()*2.8,stuck:.2+Math.random()*.6});
+}
+function hide(v){if(v.mesh.visible){v.mesh.visible=!1;v.cx.clearRect(0,0,TW,TH);v.drops.length=0;v.acc=0}}
+function update(a,o,g,l,dt,inCockpit){
+  const v=st(o);
+  let rain=0;
+  try{
+    rain=g.wx&&g.wx.precip?g.wx.precip.u.uRain.value:0;
+    const cl=g.sky&&g.sky.M&&g.sky.M.clouds;
+    // rain falls from the cloud deck; above the cloud tops the glass dries off
+    if(cl)rain*=Math.max(0,Math.min(1,(cl.y1+150-l.pos.y)/300));
+  }catch(e){rain=0}
+  if(!inCockpit||!l||!l.alive||!a.ck||(rain<=.02&&!v.drops.length)){hide(v);return}
+  if(v.mesh.parent!==a.ck)a.ck.add(v.mesh);
+  dt=Math.min(.1,dt||.016);
+  // size the sheet to exactly fill the view at distance D (the cockpit group follows the camera)
+  const cam=a.cam,h=2*D*Math.tan(cam.fov*Math.PI/360),w=h*(cam.aspect||1.6);
+  v.mesh.position.set(0,0,-D);v.mesh.scale.set(w,h,1);v.mesh.visible=!0;
+  const sp=Math.max(0,Math.min(1.5,(l.speed||0)/260));
+  if(rain>.02){v.acc+=dt*rain*(45+55*sp);while(v.acc>=1&&v.drops.length<120){v.acc-=1;spawn(v,Math.random()<.22)}}
+  const cx=v.cx,s=TW/700;
+  // fade the previous frame instead of clearing it: moving drops leave water streaks that dry away
+  cx.globalCompositeOperation="destination-out";cx.fillStyle="rgba(0,0,0,"+Math.min(1,dt*(3+4*(1-sp))).toFixed(3)+")";cx.fillRect(0,0,TW,TH);
+  cx.globalCompositeOperation="source-over";
+  // the slipstream flows back and outward from a point low in front of the pilot
+  const fx=.5,fy=1.08;
+  for(let i=v.drops.length-1;i>=0;i--){
+    const d=v.drops[i];d.life+=dt;
+    if(d.life>d.max){v.drops.splice(i,1);continue}
+    d.a=Math.min(1,d.life*6)*Math.min(1,(d.max-d.life)*2);
+    const ox=d.x,oy=d.y,go=d.life>d.stuck?1:0;
+    let dx=d.x-fx,dy=d.y-fy;const L=Math.hypot(dx,dy)||1;dx/=L;dy/=L;
+    const pull=go*sp*sp*(.3+d.r*.07);
+    d.x+=dx*pull*dt*1.5;d.y+=dy*pull*dt*1.5+go*(1-Math.min(1,sp*1.5))*.05*dt*d.r;
+    if(d.x<-.05||d.x>1.05||d.y<-.05||d.y>1.05){v.drops.splice(i,1);continue}
+    const X=d.x*TW,Y=d.y*TH,R=d.r*s,PX=ox*TW,PY=oy*TH;
+    // running drops paint a wet trail (it fades out over the next frames)
+    if(Math.abs(X-PX)+Math.abs(Y-PY)>.15){
+      cx.strokeStyle="rgba(205,220,238,"+(.4*d.a).toFixed(3)+")";cx.lineWidth=Math.max(.8,R*1.1);cx.lineCap="round";
+      cx.beginPath();cx.moveTo(PX,PY);cx.lineTo(X,Y);cx.stroke();
+    }
+    // the bead: dark refracted rim, lighter body and a bright glint
+    cx.globalAlpha=d.a;
+    cx.fillStyle="rgba(12,20,30,.35)";cx.beginPath();cx.arc(X,Y,R,0,6.283);cx.fill();
+    cx.fillStyle="rgba(215,228,242,.45)";cx.beginPath();cx.arc(X,Y+R*.16,R*.74,0,6.283);cx.fill();
+    cx.fillStyle="rgba(255,255,255,.85)";cx.beginPath();cx.arc(X-R*.3,Y-R*.32,Math.max(.6,R*.27),0,6.283);cx.fill();
+    cx.globalAlpha=1;
+  }
+  v.tex.needsUpdate=!0;
+}
+return{update};
+})();
+
 var Jg=new qt().setFromAxisAngle(new O(0,1,0),Math.PI),Zg=new qt,ol=new O,dw=new O(1,0,0),$g=performance.now(),__bQ=new qt,__bQ2=new qt,__bV=new O,__bA=new O,__bP=new O;function __manCam(s,e,t){let n=s.cam,m=e.alive&&e.man,big=m&&/cobra|kulbit|herbst|tailslide|hammer|bell|climb|spin|ispin|cuban/.test(m.k),tg=big&&s.mode!=="cockpit"&&!(s.fly>0)?1:0;s.mvB=(s.mvB||0)+(tg-(s.mvB||0))*Math.min(1,t*1.6);let B=s.mvB*s.mvB*(3-2*s.mvB);if(B>.002){let r=e.J.len;s.mvSide||(s.mvSide=Math.random()<.5?-1:1);m||(s.mvSide=0);__bP.set((s.mvSide||1)*r*.9,r*.25,-r*.6).applyQuaternion(e.q).add(e.pos).sub(n.position).multiplyScalar(B*.55);n.position.add(__bP);__bQ2.copy(n.quaternion),n.up.set(0,1,0),n.lookAt(e.pos),__bQ2.slerp(n.quaternion,B*.6),n.quaternion.copy(__bQ2);n.fov+=6*B,n.updateProjectionMatrix()}let rb=0;m&&(m.cob?rb=.22:m.k==="climb"&&m.ph===1?rb=.3:(m.k==="spin"||m.k==="ispin")&&m.ph===2&&(rb=.16));s.mvR=(s.mvR||0)+(rb-(s.mvR||0))*Math.min(1,t*4);if(s.mvR>.01){let j=s.mvR*(s.mode==="cockpit"?.12:.5);n.position.x+=(Math.random()-.5)*j,n.position.y+=(Math.random()-.5)*j,n.position.z+=(Math.random()-.5)*j;n.rotateZ((Math.random()-.5)*s.mvR*.012)}}function __blastPost(s,e,t){__manCam(s,e,t);if(!e.alive){s.fly=0;return}let n=s.cam,B=__blastCam(s,e,t);if(B>0){let r=e.J.len,q=Math.min(1,Math.max(0,1-s.fly/2.4)),u=q*q*(3-2*q),cz=-r*.62+r*.74*u,cy=r*.27-r*.15*u;__bP.set(0,cy,cz).applyQuaternion(e.q).add(e.pos);n.position.lerp(__bP,B);__bQ2.copy(n.quaternion),n.up.set(0,1,0).applyQuaternion(e.q),n.lookAt(__bV.set(0,cy*.15,cz+r*.6).applyQuaternion(e.q).add(e.pos)),n.up.set(0,1,0),__bQ2.slerp(n.quaternion,B),n.quaternion.copy(__bQ2);n.fov+=(52-14*u-n.fov)*B,n.updateProjectionMatrix()}__blastShake(s,e,n,t)}function __blastCam(s,e,t){let F=tt&&tt.fx&&tt.fx.blasts;if(F){let N=performance.now()/1e3;for(let b of F){if(b.s<1)continue;let a=N-b.at,d=e.pos.distanceTo(b.p),R=95*b.s,C=(16+Math.min(a,4)*8)*b.s;if(a<.7&&d<R&&!b.sk.has(s)){b.sk.add(s);let k=1-d/R;s.shk=Math.max(s.shk||0,.5+k*1);s.shkT=0;try{Di.explosion(Math.min(1,.4+k))}catch{}}if(a<7&&d<C&&!b.fly.has(s)){b.fly.add(s);s.fly=2.4;s.flySide=Math.random()<.5?-1:1;s.shk=Math.max(s.shk||0,.75);try{Di.explosion(.7)}catch{}}}}if(!(s.fly>0))return 0;s.fly-=t;let p=1-Math.max(0,s.fly)/2.4,B=Math.min(1,p/.15,(1-p)/.35);return Math.max(0,B*B*(3-2*B))}function __blastShake(s,e,n,t){if(!(s.shk>0)||!e.alive)return;s.shkT=(s.shkT||0)+t;let A=Math.min(1.2,s.shk),T=s.shkT;let px=(Math.sin(T*21)+Math.sin(T*34.7)*.7)*A*1.5*t,py=(Math.sin(T*17.3)+Math.sin(T*29)*.6)*A*.6*t,pz=(Math.sin(T*25.1)+Math.sin(T*41.3)*.8)*A*2.4*t;e.q.multiply(__bQ.setFromAxisAngle(__bA.set(1,0,0),px)).multiply(__bQ.setFromAxisAngle(__bA.set(0,1,0),py)).multiply(__bQ.setFromAxisAngle(__bA.set(0,0,1),pz)).normalize();let j=A*(s.mode==="cockpit"?.35:1.3);n.position.x+=(Math.random()-.5)*j,n.position.y+=(Math.random()-.5)*j,n.position.z+=(Math.random()-.5)*j;n.rotateZ(Math.sin(T*31)*A*.05);n.rotateX(Math.sin(T*27)*A*.02);s.shk-=t*.5}var __jdflare=(()=>{
 // Physically-motivated camera lens flare: sun glow + veiling glare + anamorphic streak + starburst + aperture ghosts.
 // Pure DOM/CSS (transform+opacity only) so it costs the GPU almost nothing; occluded by terrain via ray samples.
@@ -5783,7 +5854,7 @@ var JDCAM={
  post(){this._ck&&(this._ck.visible=!1)},
  reset(){if(this._ck){this._ck.parent&&this._ck.parent.remove(this._ck)}}
 };
-;window.JDCAM=JDCAM;try{window.addEventListener("wheel",ev=>{if(typeof bi>"u")return;for(const v of bi)v.mode==="orbit"&&(v.orbZ=Math.min(3,Math.max(.5,(v.orbZ||1)*(ev.deltaY>0?1.1:1/1.1))))},{passive:!0})}catch(e){}})();function pw(s,e,t){let n=s.cam;if(!e.alive){s.deathT+=t;let r=s.deathT*.3;n.position.set(e.pos.x+Math.cos(r)*120,e.pos.y+50,e.pos.z+Math.sin(r)*120),n.lookAt(e.pos);return}s.deathT>0&&(s.deathT=0,s.sq.copy(e.q)),(s.sq.lengthSq()<.5||s.sq.angleTo(e.q)>2.5)&&s.sq.copy(e.q);let i=e.boosting?72:58+e.thr*7;if(s.fov+=(i-s.fov)*(1-Math.exp(-t*3)),n.fov=s.fov,n.updateProjectionMatrix(),s.mode==="cockpit")s.sq.copy(e.q),ol.set(0,e.J.H*1.25,e.J.len*.26).applyQuaternion(e.q),n.position.copy(e.pos).add(ol),n.quaternion.copy(e.q).multiply(Jg);else{s.sq.slerp(e.q,1-Math.exp(-t*5));let r=e.J.len;ol.set(0,2.6+r*.16,-(r*.95+8)).applyQuaternion(s.sq),n.position.copy(e.pos).add(ol),(e.shake||0)>.01&&(r=e.shake*1.4,n.position.x+=(Math.random()-.5)*r,n.position.y+=(Math.random()-.5)*r,n.position.z+=(Math.random()-.5)*r,e.shake*=Math.pow(.02,t)),(e.abv||0)>.1&&(r=e.abv*Math.min(1,e.speed/e.S.speed)*.22,n.position.x+=(Math.random()-.5)*r,n.position.y+=(Math.random()-.5)*r,n.position.z+=(Math.random()-.5)*r),Zg.setFromAxisAngle(dw,-.06),n.quaternion.copy(s.sq).multiply(Jg).multiply(Zg)}}function cx(s){requestAnimationFrame(cx);if(JDGFX.skip(s))return;fpsTick(s-$g,sn==="play");let e=Math.min(.05,(s-$g)/1e3);$g=s;let t=window.innerWidth,n=window.innerHeight;if(tt&&(sn==="play"||sn==="pause"||(sn==="victory"||sn==="results")&&tt||sn==="lobby"&&Rt&&Rt.type==="client")){let r=bi.length===2;bi.forEach((a,o)=>{let l=tt.locals[o];if(!l)return;let c=[a.pad.state,sp(r?o:0),rp(o)];r||c.push(sp(1),rp(1));let h=qg(l.input,sn==="play"?c:[],Ie,sn==="play"?a.pad:null);h.cam&&!a.camPrev&&JDCAM.next(a),a.camPrev=h.cam,h.sq&&!a.sqPrev&&tt.teamMode&&(tt.order(l,tp[a.orderIdx%tp.length]),a.orderIdx++),a.sqPrev=h.sq,a.pad.update(l,tt);let u=ti.engine(o);u&&(u.J!==l.J&&u.jet&&u.jet(l.J),u.set(l.alive&&sn==="play"?l.throttle:0))}),hu||(e>.034?(tt.update(e/2),tt.update(e/2)):tt.update(e)),Vn.setScissorTest(!0),bi.forEach((a,o)=>{let l=tt.locals[o];if(!l)return;pw(a,l,e),JDCAM.update(a,l,e,tt),__blastPost(a,l,e),JDFLARE.update(a,o,tt,l,e);let c=a.rect,h=n-c.y-c.h;Vn.setViewport(c.x,h,c.w,c.h),Vn.setScissor(c.x,h,c.w,c.h),tt.fx.setViewHeight(c.h*lu*.75);let u=a.mode==="cockpit"&&l.alive&&!(a.fly>0),f=l.model.visible;__CK.sync(bi,a,l,u,tt.scene);__LOD.update(tt.planes,a.cam,c.h,l);o===0&&__LOD.warm(tt,a.cam);if(u&&(l.model.visible=!1),tt.sky&&tt.sky.update&&tt.sky.update(a.cam,tt.time||0),tt.terrain&&tt.terrain.water&&tt.terrain.water.update(tt.time||0),o===0&&ti.remoteGuns){let v=l,p=[];for(let _ of tt.planes.values()){if(_===v||!_.alive||!_.firing||_.kind==="local")continue;let E=_.pos.distanceTo(a.cam.position);E<4e3&&p.push({id:_.id,jetId:_.J.id,dist:E,o:_,onMe:_.hitMeT!=null&&tt.time-_.hitMeT<1})}p.sort((_,E)=>_.dist-E.dist),p.length=Math.min(p.length,4);let m=ol.set(1,0,0).applyQuaternion(a.cam.quaternion);for(let _ of p)_.pan=m.dot(_.o.pos.clone().sub(a.cam.position).normalize());ti.remoteGuns(p)}o===0&&ti.flybys&&ti.flybys(tt,l,a.cam);if(tt.wx){tt.wx.update(e,a.cam,tt.time||0,o===0);let v=Math.max(0,tt.wx.turbulence-.3)*Math.min(1,l.speed?l.speed/250:1);if(v>.01){let p=tt.time*2.2+o*5;a.cam.position.y+=(Math.sin(p)*.6+Math.sin(p*1.7)*.4)*v*.8,a.cam.rotateZ((Math.sin(p*1.3)*.6+Math.sin(p*2.1)*.4)*v*.004)}}let d=l.alive&&l.S?l.speed/l.S.speed:0,x=Ie.blur===!1?0:Math.min(1,Math.max(0,(d-.97)/.33))**1.3;o===0&&(JDX.cam=a.cam,ti.cockpit=a.mode==="cockpit"),a.blurAmt+=(x-a.blurAmt)*Math.min(1,e*4),a.blur.haze=o===0?JDX.haze(a.blur.mat.uniforms,a.cam,c.w/Math.max(1,c.h)):0,JDCAM.pre(a,tt),a.blur.render(Vn,tt.scene,a.cam,a.blurAmt,{x:c.x,y:h,w:c.w,h:c.h},Vn.getPixelRatio()),JDCAM.post(),l.model.visible=f,a.hud.draw(tt,l,a.cam,e)}),Vn.setScissorTest(!1)}else{rt.t+=e,rt.jet&&rt.jet.userData.cs&&Ch(rt.jet,rw(rt.t),e),rt.jet&&(rt.abv=(rt.abv||0)+(Ir.brake-(rt.abv||0))*Math.min(1,e*4),abAnim(rt.jet,rt.abv)),Vn.setScissorTest(!1),Vn.setViewport(0,0,t,n),rt.cam.aspect=t/n,rt.cam.updateProjectionMatrix(),rt.auto&&(rt.yaw+=e*.12);let r=rt.dist;rt.cam.position.set(Math.sin(rt.yaw)*Math.cos(rt.pitch)*r,Math.sin(rt.pitch)*r+2,Math.cos(rt.yaw)*Math.cos(rt.pitch)*r),rt.cam.lookAt(0,2.5,0),t>n&&(sn==="hangar"||sn==="main")?rt.cam.setViewOffset(t,n,sn==="hangar"?-t*.04:-t*.08,n*.04,t,n):rt.cam.clearViewOffset(),Vn.render(rt.scene,rt.cam)}}requestAnimationFrame(cx);ex();window.__jd={box:s=>new un().setFromObject(s).getSize(new O).toArray().map(e=>+e.toFixed(1)),get game(){return tt},startLocal:uu,prefs:Ie,go:hl,prog:on,showVictory:gp,showScoreboard:xp};})();
+;window.JDCAM=JDCAM;try{window.addEventListener("wheel",ev=>{if(typeof bi>"u")return;for(const v of bi)v.mode==="orbit"&&(v.orbZ=Math.min(3,Math.max(.5,(v.orbZ||1)*(ev.deltaY>0?1.1:1/1.1))))},{passive:!0})}catch(e){}})();function pw(s,e,t){let n=s.cam;if(!e.alive){s.deathT+=t;let r=s.deathT*.3;n.position.set(e.pos.x+Math.cos(r)*120,e.pos.y+50,e.pos.z+Math.sin(r)*120),n.lookAt(e.pos);return}s.deathT>0&&(s.deathT=0,s.sq.copy(e.q)),(s.sq.lengthSq()<.5||s.sq.angleTo(e.q)>2.5)&&s.sq.copy(e.q);let i=e.boosting?72:58+e.thr*7;if(s.fov+=(i-s.fov)*(1-Math.exp(-t*3)),n.fov=s.fov,n.updateProjectionMatrix(),s.mode==="cockpit")s.sq.copy(e.q),ol.set(0,e.J.H*1.25,e.J.len*.26).applyQuaternion(e.q),n.position.copy(e.pos).add(ol),n.quaternion.copy(e.q).multiply(Jg);else{s.sq.slerp(e.q,1-Math.exp(-t*5));let r=e.J.len;ol.set(0,2.6+r*.16,-(r*.95+8)).applyQuaternion(s.sq),n.position.copy(e.pos).add(ol),(e.shake||0)>.01&&(r=e.shake*1.4,n.position.x+=(Math.random()-.5)*r,n.position.y+=(Math.random()-.5)*r,n.position.z+=(Math.random()-.5)*r,e.shake*=Math.pow(.02,t)),(e.abv||0)>.1&&(r=e.abv*Math.min(1,e.speed/e.S.speed)*.22,n.position.x+=(Math.random()-.5)*r,n.position.y+=(Math.random()-.5)*r,n.position.z+=(Math.random()-.5)*r),Zg.setFromAxisAngle(dw,-.06),n.quaternion.copy(s.sq).multiply(Jg).multiply(Zg)}}function cx(s){requestAnimationFrame(cx);if(JDGFX.skip(s))return;fpsTick(s-$g,sn==="play");let e=Math.min(.05,(s-$g)/1e3);$g=s;let t=window.innerWidth,n=window.innerHeight;if(tt&&(sn==="play"||sn==="pause"||(sn==="victory"||sn==="results")&&tt||sn==="lobby"&&Rt&&Rt.type==="client")){let r=bi.length===2;bi.forEach((a,o)=>{let l=tt.locals[o];if(!l)return;let c=[a.pad.state,sp(r?o:0),rp(o)];r||c.push(sp(1),rp(1));let h=qg(l.input,sn==="play"?c:[],Ie,sn==="play"?a.pad:null);h.cam&&!a.camPrev&&JDCAM.next(a),a.camPrev=h.cam,h.sq&&!a.sqPrev&&tt.teamMode&&(tt.order(l,tp[a.orderIdx%tp.length]),a.orderIdx++),a.sqPrev=h.sq,a.pad.update(l,tt);let u=ti.engine(o);u&&(u.J!==l.J&&u.jet&&u.jet(l.J),u.set(l.alive&&sn==="play"?l.throttle:0))}),hu||(e>.034?(tt.update(e/2),tt.update(e/2)):tt.update(e)),Vn.setScissorTest(!0),bi.forEach((a,o)=>{let l=tt.locals[o];if(!l)return;pw(a,l,e),JDCAM.update(a,l,e,tt),__blastPost(a,l,e),JDFLARE.update(a,o,tt,l,e);let c=a.rect,h=n-c.y-c.h;Vn.setViewport(c.x,h,c.w,c.h),Vn.setScissor(c.x,h,c.w,c.h),tt.fx.setViewHeight(c.h*lu*.75);let u=a.mode==="cockpit"&&l.alive&&!(a.fly>0),f=l.model.visible;__CK.sync(bi,a,l,u,tt.scene);JDRAIN.update(a,o,tt,l,e,u);__LOD.update(tt.planes,a.cam,c.h,l);o===0&&__LOD.warm(tt,a.cam);if(u&&(l.model.visible=!1),tt.sky&&tt.sky.update&&tt.sky.update(a.cam,tt.time||0),tt.terrain&&tt.terrain.water&&tt.terrain.water.update(tt.time||0),o===0&&ti.remoteGuns){let v=l,p=[];for(let _ of tt.planes.values()){if(_===v||!_.alive||!_.firing||_.kind==="local")continue;let E=_.pos.distanceTo(a.cam.position);E<4e3&&p.push({id:_.id,jetId:_.J.id,dist:E,o:_,onMe:_.hitMeT!=null&&tt.time-_.hitMeT<1})}p.sort((_,E)=>_.dist-E.dist),p.length=Math.min(p.length,4);let m=ol.set(1,0,0).applyQuaternion(a.cam.quaternion);for(let _ of p)_.pan=m.dot(_.o.pos.clone().sub(a.cam.position).normalize());ti.remoteGuns(p)}o===0&&ti.flybys&&ti.flybys(tt,l,a.cam);if(tt.wx){tt.wx.update(e,a.cam,tt.time||0,o===0);let v=Math.max(0,tt.wx.turbulence-.3)*Math.min(1,l.speed?l.speed/250:1);if(v>.01){let p=tt.time*2.2+o*5;a.cam.position.y+=(Math.sin(p)*.6+Math.sin(p*1.7)*.4)*v*.8,a.cam.rotateZ((Math.sin(p*1.3)*.6+Math.sin(p*2.1)*.4)*v*.004)}}let d=l.alive&&l.S?l.speed/l.S.speed:0,x=Ie.blur===!1?0:Math.min(1,Math.max(0,(d-.97)/.33))**1.3;o===0&&(JDX.cam=a.cam,ti.cockpit=a.mode==="cockpit"),a.blurAmt+=(x-a.blurAmt)*Math.min(1,e*4),a.blur.haze=o===0?JDX.haze(a.blur.mat.uniforms,a.cam,c.w/Math.max(1,c.h)):0,JDCAM.pre(a,tt),a.blur.render(Vn,tt.scene,a.cam,a.blurAmt,{x:c.x,y:h,w:c.w,h:c.h},Vn.getPixelRatio()),JDCAM.post(),l.model.visible=f,a.hud.draw(tt,l,a.cam,e)}),Vn.setScissorTest(!1)}else{rt.t+=e,rt.jet&&rt.jet.userData.cs&&Ch(rt.jet,rw(rt.t),e),rt.jet&&(rt.abv=(rt.abv||0)+(Ir.brake-(rt.abv||0))*Math.min(1,e*4),abAnim(rt.jet,rt.abv)),Vn.setScissorTest(!1),Vn.setViewport(0,0,t,n),rt.cam.aspect=t/n,rt.cam.updateProjectionMatrix(),rt.auto&&(rt.yaw+=e*.12);let r=rt.dist;rt.cam.position.set(Math.sin(rt.yaw)*Math.cos(rt.pitch)*r,Math.sin(rt.pitch)*r+2,Math.cos(rt.yaw)*Math.cos(rt.pitch)*r),rt.cam.lookAt(0,2.5,0),t>n&&(sn==="hangar"||sn==="main")?rt.cam.setViewOffset(t,n,sn==="hangar"?-t*.04:-t*.08,n*.04,t,n):rt.cam.clearViewOffset(),Vn.render(rt.scene,rt.cam)}}requestAnimationFrame(cx);ex();window.__jd={box:s=>new un().setFromObject(s).getSize(new O).toArray().map(e=>+e.toFixed(1)),get game(){return tt},startLocal:uu,prefs:Ie,go:hl,prog:on,showVictory:gp,showScoreboard:xp};})();
 /*! Bundled license information:
 
 three/build/three.core.js:
