@@ -5284,7 +5284,87 @@ const P={st:[],toastT:0,last:0,focus:null,rep:{},used:!1,names:{},
   addEventListener("pointerdown",e=>{e.pointerType==="touch"&&this.used&&(this.used=!1,document.body.classList.remove("gp-on"))},{passive:!0});
   requestAnimationFrame(x=>this.tick(x))}};
 window.JDPAD=P;try{P.init()}catch(e){}return P})();
-function rp(s){return JDPAD.flight(s)}function qg(s,e,t,n){let i=0,r=0,a=0,o=0,l={gun:!1,sr:!1,mr:!1,hv:!1,flare:!1,boost:!1,brake:!1,cam:!1,sq:!1};let _mv=null;for(let u of e)if(u){u.mv&&(_mv=u.mv,u.mv=null),Math.abs(u.x)>Math.abs(i)&&(i=u.x),Math.abs(u.y)>Math.abs(r)&&(r=u.y),u.yaw&&Math.abs(u.yaw)>Math.abs(a)&&(a=u.yaw),u.td&&(o=u.td);for(let f in l)u[f]&&(l[f]=!0)}let c=t.sens||1,h=u=>Math.sign(u)*Math.pow(Math.abs(u),1.4);s.roll=pt(h(i)*c,-1,1),s.pitch=pt(h(t.invert?r:-r)*c,-1,1),s.yaw=a,s.thrDelta=o,s.thrSet=n&&n.state.thr!=null?n.state.thr:null,n&&o&&(n.state.thr=null);for(let u of["gun","sr","mr","hv","flare","boost","brake"])s[u]=l[u];return s.mv=_mv,l}var al=()=>typeof window.Native<"u"&&window.Native&&typeof window.Native.startHost=="function",su=class{constructor(e){this.h=e,window.__netIn=t=>{let n;try{n=typeof t=="string"?JSON.parse(t):t}catch{return}for(let i of n)if(i.type==="join")this.h.join(i.id);else if(i.type==="leave")this.h.leave(i.id);else if(i.type==="msg"){let r;try{r=JSON.parse(i.data)}catch{continue}this.h.msg(i.id,r)}}}start(e){return window.Native.startHost(e||"Jet Duel")}broadcast(e){try{window.Native.broadcast(JSON.stringify(e))}catch{}}sendTo(e,t){try{window.Native.sendTo(e,JSON.stringify(t))}catch{}}send(){}stop(){try{window.Native.stopHost()}catch{}window.__netIn=null}},ru=class{constructor(e,t){this.h=t,this.closed=!1;try{this.ws=new WebSocket(`ws://${e}:47800`)}catch{setTimeout(()=>this.h.close("Bad address"),0);return}let n=setTimeout(()=>{this.ws.readyState!==1&&(this.ws.close(),this.h.close("Could not reach host"),this.closed=!0)},6e3);this.ws.onopen=()=>{clearTimeout(n),this.h.open()},this.ws.onmessage=i=>{let r;try{r=JSON.parse(i.data)}catch{return}this.h.msg(r)},this.ws.onclose=()=>{clearTimeout(n),this.closed||(this.closed=!0,this.h.close("Disconnected from host"))},this.ws.onerror=()=>{}}send(e){this.ws&&this.ws.readyState===1&&this.ws.send(JSON.stringify(e))}broadcast(){}stop(){this.closed=!0;try{this.ws.close()}catch{}}};function Xg(s){if(window.__hosts=e=>{try{s(typeof e=="string"?JSON.parse(e):e)}catch{}},al())try{window.Native.startDiscovery()}catch{}}function ap(){if(window.__hosts=null,al())try{window.Native.stopDiscovery()}catch{}}var au=class{constructor(){this.rt=null,this.mat=new Gt({uniforms:{tScene:{value:null},uAmt:{value:0},uH:{value:[new Xt,new Xt,new Xt,new Xt]},uW:{value:[new Xt,new Xt,new Xt,new Xt]},uAsp:{value:1},uT:{value:0}},depthTest:!1,depthWrite:!1,vertexShader:"varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }",fragmentShader:`uniform sampler2D tScene; uniform float uAmt; uniform vec4 uH[4]; uniform vec4 uW[4]; uniform float uAsp; uniform float uT; varying vec2 vUv;
+function rp(s){return JDPAD.flight(s)}function qg(s,e,t,n){let i=0,r=0,a=0,o=0,l={gun:!1,sr:!1,mr:!1,hv:!1,flare:!1,boost:!1,brake:!1,cam:!1,sq:!1};let _mv=null;for(let u of e)if(u){u.mv&&(_mv=u.mv,u.mv=null),Math.abs(u.x)>Math.abs(i)&&(i=u.x),Math.abs(u.y)>Math.abs(r)&&(r=u.y),u.yaw&&Math.abs(u.yaw)>Math.abs(a)&&(a=u.yaw),u.td&&(o=u.td);for(let f in l)u[f]&&(l[f]=!0)}let c=t.sens||1,h=u=>Math.sign(u)*Math.pow(Math.abs(u),1.4);s.roll=pt(h(i)*c,-1,1),s.pitch=pt(h(t.invert?r:-r)*c,-1,1),s.yaw=a,s.thrDelta=o,s.thrSet=n&&n.state.thr!=null?n.state.thr:null,n&&o&&(n.state.thr=null);for(let u of["gun","sr","mr","hv","flare","boost","brake"])s[u]=l[u];return s.mv=_mv,l}var al=()=>typeof window.Native<"u"&&window.Native&&typeof window.Native.startHost=="function",su=class{constructor(e){this.h=e,window.__netIn=t=>{let n;try{n=typeof t=="string"?JSON.parse(t):t}catch{return}for(let i of n)if(i.type==="join")this.h.join(i.id);else if(i.type==="leave")this.h.leave(i.id);else if(i.type==="msg"){let r;try{r=JSON.parse(i.data)}catch{continue}this.h.msg(i.id,r)}}}start(e){return window.Native.startHost(e||"Jet Duel")}broadcast(e){try{window.Native.broadcast(JSON.stringify(e))}catch{}}sendTo(e,t){try{window.Native.sendTo(e,JSON.stringify(t))}catch{}}send(){}stop(){try{window.Native.stopHost()}catch{}window.__netIn=null}},ru=class{constructor(e,t){this.h=t,this.closed=!1;try{this.ws=new WebSocket(`ws://${e}:47800`)}catch{setTimeout(()=>this.h.close("Bad address"),0);return}let n=setTimeout(()=>{this.ws.readyState!==1&&(this.ws.close(),this.h.close("Could not reach host"),this.closed=!0)},6e3);this.ws.onopen=()=>{clearTimeout(n),this.h.open()},this.ws.onmessage=i=>{let r;try{r=JSON.parse(i.data)}catch{return}this.h.msg(r)},this.ws.onclose=()=>{clearTimeout(n),this.closed||(this.closed=!0,this.h.close("Disconnected from host"))},this.ws.onerror=()=>{}}send(e){this.ws&&this.ws.readyState===1&&this.ws.send(JSON.stringify(e))}broadcast(){}stop(){this.closed=!0;try{this.ws.close()}catch{}}};function Xg(s){if(window.__hosts=e=>{try{s(typeof e=="string"?JSON.parse(e):e)}catch{}},al())try{window.Native.startDiscovery()}catch{}}function ap(){if(window.__hosts=null,al())try{window.Native.stopDiscovery()}catch{}}var au=class{constructor(){this.rt=null,this.mat=new Gt({uniforms:{tScene:{value:null},uAmt:{value:0},uH:{value:[new Xt,new Xt,new Xt,new Xt]},uW:{value:[new Xt,new Xt,new Xt,new Xt]},uAsp:{value:1},uT:{value:0},uRain:{value:0},uRT:{value:0},uSpd:{value:0},tDepth:{value:null},uNear:{value:.1},uFar:{value:1e4}},depthTest:!1,depthWrite:!1,vertexShader:"varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }",fragmentShader:`uniform sampler2D tScene; uniform float uAmt; uniform vec4 uH[4]; uniform vec4 uW[4]; uniform float uAsp; uniform float uT; varying vec2 vUv;
+        uniform float uRain; uniform float uRT; uniform float uSpd; uniform sampler2D tDepth; uniform float uNear; uniform float uFar;
+        // ---- water on the canopy glass (procedural, screen space; the glass moves with the pilot's eye) ----
+        float rh1(vec2 p){ p = fract(p * vec2(233.34, 851.73)); p += dot(p, p + 23.45); return fract(p.x * p.y); }
+        float rLinZ(vec2 q){ float d = texture2D(tDepth, q).x; return uNear * uFar / (uFar - d * (uFar - uNear)); }
+        // static beads: one random drop per cell that appears, sits, then evaporates or is swept off
+        vec3 rBeads(vec2 P, float sc, float t, float dens){
+          vec2 p = P * sc; vec2 id = floor(p); vec2 f = fract(p) - 0.5;
+          float a = rh1(id), b = rh1(id + 11.3), c = rh1(id + 47.9);
+          if (c > dens) return vec3(0.0);
+          float life = fract(t * (0.03 + 0.07 * b) * (1.0 + 3.0 * uSpd) + a);
+          float on = smoothstep(0.0, 0.04, life) * smoothstep(1.0, 0.7, life);
+          vec2 d = f - (vec2(a, b) - 0.5) * 0.55;
+          d.y *= 1.0 + 0.25 * b;                                  // slightly egg-shaped, heavier at the bottom
+          float rad = (0.08 + 0.2 * b * b) * on;
+          float L = length(d); float m = smoothstep(rad, rad * 0.72, L);
+          return vec3(d / max(rad, 1e-4), m) * step(1e-4, rad);
+        }
+        // running drops: a big drop slides along a wiggly path, clears the beads and leaves a wet trail with residue
+        vec4 rRun(vec2 P, float t, out float trail){
+          trail = 0.0;
+          float cols = 7.0; vec2 p = vec2(P.x * cols, P.y);
+          float id = floor(p.x); float r = rh1(vec2(id, 3.1)), r2 = rh1(vec2(id, 9.7));
+          if (r2 > 0.65 + 0.3 * uRain) return vec4(0.0);
+          float sp = (0.06 + 0.1 * r) * (1.0 + 4.0 * uSpd * uSpd);
+          float ph = fract(t * sp + r);
+          float yD = 1.15 - ph * 1.3;                              // drop position: from the top, running down
+          // gravity drops move in stick-slip bursts; slipstream-driven ones move steadily
+          float wig = sin(p.y * (9.0 + 6.0 * r) + r * 20.0) * 0.18 + sin(p.y * 31.0 + r * 7.0) * 0.05;
+          float xc = id + 0.5 + (r - 0.5) * 0.4 + wig;
+          float dx = p.x - xc;
+          float dy = (p.y - yD) * cols;                            // same units as x
+          float R = 0.16 + 0.12 * r;
+          vec2 dd = vec2(dx, dy * (dy > 0.0 ? 0.75 : 1.15));       // rounder head, slightly pointed tail
+          float m = smoothstep(R, R * 0.7, length(dd));
+          // trail above the drop (where it has been): a cleared channel with tiny residue beads
+          float tl = smoothstep(0.0, 0.02, p.y - yD) * smoothstep(0.45 + 0.4 * r, 0.0, p.y - yD);
+          float w = smoothstep(R * 0.55, R * 0.2, abs(dx));
+          trail = tl * w;
+          float bead = 0.0; vec2 bd = vec2(0.0);
+          if (trail > 0.01){
+            float k = p.y * 38.0; float bi = floor(k); float fy = fract(k) - 0.5; float rb = rh1(vec2(id, bi));
+            vec2 q = vec2(dx * 5.0 + (rb - 0.5) * 0.6, fy); float rr = 0.18 + 0.15 * rb;
+            bead = smoothstep(rr, rr * 0.6, length(q)) * step(0.45, rb) * tl;
+            bd = q / rr;
+          }
+          vec2 n = dd / R;
+          if (bead > m) return vec4(bd, bead, 0.35);
+          return vec4(n, m, 1.0);
+        }
+        void rainFx(vec2 uv, out vec2 off, out float mask, out float rim, out float spec){
+          off = vec2(0.0); mask = 0.0; rim = 0.0; spec = 0.0;
+          if (rLinZ(uv) < 3.0) return;                             // cockpit frame / panel in front: no glass there
+          vec2 P = vec2(uv.x * uAsp, uv.y);
+          // fast flight: the slipstream drives water up and back over the canopy instead of down it
+          float fl = smoothstep(0.35, 0.75, uSpd);
+          vec2 Q = vec2(P.x + (uv.x - 0.5) * (1.0 - uv.y) * 0.6 * fl, mix(P.y, 1.0 - P.y, fl));
+          float tr; vec4 run = rRun(Q, uRT, tr);
+          vec3 b1 = rBeads(P, 26.0, uRT, 0.45 + 0.5 * uRain);
+          vec3 b2 = rBeads(P + 0.37, 58.0, uRT * 1.3, 0.4 + 0.55 * uRain);
+          vec3 b3 = rBeads(P + 0.71, 110.0, uRT * 1.7, 0.3 + 0.5 * uRain);
+          float clr = 1.0 - tr;                                    // running drops wipe the beads off their path
+          vec3 bb = b1.z * clr > b2.z * clr ? b1 * vec3(1.0, 1.0, clr) : b2 * vec3(1.0, 1.0, clr);
+          float sz = b1.z * clr > b2.z * clr ? 1.0 / 26.0 : 1.0 / 58.0;
+          if (b3.z * clr > bb.z){ bb = b3 * vec3(1.0, 1.0, clr); sz = 1.0 / 110.0; }
+          vec2 n; float s;
+          if (run.z > bb.z){ n = run.xy; mask = run.z; s = run.w * 0.06; } else { n = bb.xy; mask = bb.z; s = sz * 0.9; }
+          mask *= uRain > 0.0 ? 1.0 : 0.0;
+          if (mask <= 0.0) return;
+          // a drop is a tiny lens: it shows a shrunken, flipped image of the scene behind it
+          float L = clamp(length(n), 0.0, 1.0);
+          off = -n * s * (0.6 + 0.8 * L) * vec2(1.0 / uAsp, 1.0) * mask;
+          rim = smoothstep(0.55, 1.0, L) * mask;
+          spec = smoothstep(0.32, 0.0, length(n - vec2(-0.3, 0.38))) * mask;
+          if (rLinZ(uv + off) < 3.0) off = vec2(0.0);             // never pull the frame into a drop
+        }
+        vec3 rainShade(vec3 col, float mask, float rim, float spec){
+          col = mix(col, col * 1.12 + 0.03, mask * 0.7);           // focused light makes the bead a little brighter
+          col *= 1.0 - rim * 0.55;                                 // dark refracting edge
+          return col + spec * 0.55;
+        }
         void main(){
           vec2 uv = vUv;
           for (int i = 0; i < 4; i++){
@@ -5295,7 +5375,8 @@ function rp(s){return JDPAD.flight(s)}function qg(s,e,t,n){let i=0,r=0,a=0,o=0,l
             if (uW[i].w > 0.0 && uW[i].z > 0.0){ float band = exp(-pow((rw - uW[i].z) / (0.07*uW[i].z + 0.006), 2.0));
               uv -= (dw / max(rw, 1e-4)) * vec2(1.0/uAsp, 1.0) * band * 0.011 * uW[i].w; }
           }
-          if (uAmt < 0.005){ vec4 c0 = texture2D(tScene, uv); gl_FragColor = c0;
+          vec2 rOff; float rM, rRim, rSp; rainFx(vUv, rOff, rM, rRim, rSp); uv += rOff;
+          if (uAmt < 0.005){ vec4 c0 = texture2D(tScene, uv); c0.rgb = rainShade(c0.rgb, rM, rRim, rSp); gl_FragColor = c0;
             
             
             return; }
@@ -5309,10 +5390,11 @@ function rp(s){return JDPAD.flight(s)}function qg(s,e,t,n){let i=0,r=0,a=0,o=0,l
           }
           vec4 col = acc / wsum;
           col.rgb *= 1.0 - uAmt * 0.18 * smoothstep(0.35, 0.85, r);   // slight tunnel darkening at the edges
+          col.rgb = rainShade(col.rgb, rM, rRim, rSp);
           gl_FragColor = col;
           
           
-        }`}),this.quad=new Oe(new Cn(2,2),this.mat),this.quad.frustumCulled=!1,this.scene=new si,this.scene.add(this.quad),this.cam=new vs(-1,1,1,-1,0,1)}render(e,t,n,i,r,a){if(this.on=this.on?i>.01||this.haze>.01:i>.04||this.haze>.01,!this.on){e.render(t,n);return}let o=Math.max(1,Math.round(r.w*a)),l=Math.max(1,Math.round(r.h*a));this.rt?(this.rt.width!==o||this.rt.height!==l)&&this.rt.setSize(o,l):(this.rt=new qn(o,l,{type:fn,samples:0}),this.rt.jdScr=!0);let c=e.getScissorTest();this.rt.viewport.set(0,0,o,l),this.rt.scissor.set(0,0,o,l),this.rt.scissorTest=!1,e.setRenderTarget(this.rt),e.setScissorTest(!1),e.clear(),e.render(t,n),e.setRenderTarget(null),e.setScissorTest(c),e.setViewport(r.x,r.y,r.w,r.h),e.setScissor(r.x,r.y,r.w,r.h),this.mat.uniforms.tScene.value=this.rt.texture,this.mat.uniforms.uAmt.value=i,e.render(this.scene,this.cam)}};var op=[{id:"win",text:"Win {n} battles",n:[2,3],xp:120,ev:(s,e)=>e.won?1:0},{id:"kills",text:"Shoot down {n} enemy jets",n:[8,15],xp:100,ev:s=>s.kills},{id:"msl",text:"Get {n} missile kills",n:[4,8],xp:90,ev:s=>s.mslKills},{id:"gun",text:"Get {n} cannon kills",n:[3,6],xp:110,ev:s=>s.gunKills},{id:"assists",text:"Get {n} assists",n:[4,8],xp:80,ev:s=>s.assists},{id:"ships",text:"Sink {n} ships (Carrier Strike)",n:[2,4],xp:130,ev:s=>s.ships||0},{id:"medals",text:"Earn {n} medals",n:[3,6],xp:90,ev:s=>(s.medals||[]).length},{id:"top3",text:"Finish in the top 3 {n} times",n:[2,3],xp:100,ev:(s,e)=>e.place<=3?1:0},{id:"streak",text:"Get a 3-kill streak",n:[1,1],xp:90,ev:s=>s.streak>=3?1:0},{id:"canyon",text:"Fly {n} battles in the Canyon",n:[2,2],xp:70,ev:(s,e)=>e.map==="canyon"?1:0},{id:"carrier",text:"Fly {n} battles in Carrier Strike",n:[2,2],xp:70,ev:(s,e)=>e.map==="carrier"?1:0},{id:"fortress",text:"Fly {n} battles at the Fortress",n:[2,2],xp:70,ev:(s,e)=>e.map==="fortress"?1:0},{id:"zones",text:"Play {n} Zone Control battles",n:[2,2],xp:80,ev:(s,e)=>e.mode==="zones"?1:0},{id:"knockout",text:"Play {n} Last Squadron battles",n:[2,2],xp:80,ev:(s,e)=>e.mode==="knockout"?1:0},{id:"vip",text:"Play {n} High-Value Target battles",n:[2,2],xp:80,ev:(s,e)=>e.mode==="vip"?1:0},{id:"nodeath",text:"Win a battle without being shot down",n:[1,1],xp:150,ev:(s,e)=>e.won&&s.deaths===0?1:0}];function iw(){let s=new Date;return s.getFullYear()*1e4+(s.getMonth()+1)*100+s.getDate()}function lp(s){let e=iw();if(!s.tasks||s.tasks.day!==e){let t=Mn(e*7+3),n=op.slice(),i=[];for(;i.length<3;){let r=n.splice(Math.floor(t()*n.length),1)[0],a=r.n[0]+Math.floor(t()*(r.n[1]-r.n[0]+1));i.push({id:r.id,n:a,prog:0,done:!1,xp:r.xp})}s.tasks={day:e,list:i}}return s.tasks.list.map(t=>({...t,text:op.find(n=>n.id===t.id).text.replace("{n}",t.n)}))}function jg(s,e,t){lp(s);let n=[];for(let i of s.tasks.list){if(i.done)continue;let r=op.find(a=>a.id===i.id);i.prog=Math.min(i.n,i.prog+(r.ev(e,t)||0)),i.prog>=i.n&&(i.done=!0,n.push({text:r.text.replace("{n}",i.n),xp:i.xp}))}return n}var Ie=Object.assign({name:"Pilot",jet:[0,3],paint:[100,100],invert:!1,assist:!0,sens:1,quality:1,sound:!0,vibe:!0,blur:!0,fps:!1,autoRes:!0,mode:"team",bots:5,diff:"normal",time:5,kills:15,map:"canyon",weather:"auto",wxChange:!0,orbitSpd:1,flare:!0},Ws.get("prefs",{}));Ie.jet=Ie.jet.map(s=>pt(s|0,0,Bt.length-1));Ie.paint=Ie.paint.map(s=>s>=100?s:pt(s|0,0,Xn.length-1));xi[Ie.map]||(Ie.map="canyon");Ie.mode=Ys(Ie.mode);JDGFX.boot();var Cs=()=>Ws.set("prefs",Ie),on=bg(),hp=s=>{let e=Bt[Ie.jet[s]].id;return{jet:Ie.jet[s],paint:Ie.paint[s],lvl:Aa(on,e).lvl,mods:Wh(on,e).slice()}},Qg=document.getElementById("gl"),Vn=new vh({canvas:Qg,antialias:Ie.aa!==!1,powerPreference:"high-performance"});Vn.outputColorSpace=Ot;Vn.toneMapping=Io;Vn.toneMappingExposure=1.05;Dd(Ie.quality);Di.on=Ie.vibe!==!1;var lu=1,luMax=1,FA={d:[],t:0,good:0,cool:0,fps:0,el:null,ft:0};function up(){luMax=Math.min(window.devicePixelRatio||1,Ie.resCap||3),lu=luMax,Vn.setPixelRatio(lu),Vn.setSize(window.innerWidth,window.innerHeight,!1)}
+        }`}),this.quad=new Oe(new Cn(2,2),this.mat),this.quad.frustumCulled=!1,this.scene=new si,this.scene.add(this.quad),this.cam=new vs(-1,1,1,-1,0,1)}render(e,t,n,i,r,a){if(this.on=this.on?i>.01||this.haze>.01||this.rain>.01:i>.04||this.haze>.01||this.rain>.01,!this.on){e.render(t,n);return}let o=Math.max(1,Math.round(r.w*a)),l=Math.max(1,Math.round(r.h*a));this.rt?(this.rt.width!==o||this.rt.height!==l)&&this.rt.setSize(o,l):(this.rt=new qn(o,l,{type:fn,samples:0,depthTexture:new hs(o,l)}),this.rt.jdScr=!0);let c=e.getScissorTest();this.rt.viewport.set(0,0,o,l),this.rt.scissor.set(0,0,o,l),this.rt.scissorTest=!1,e.setRenderTarget(this.rt),e.setScissorTest(!1),e.clear(),e.render(t,n),e.setRenderTarget(null),e.setScissorTest(c),e.setViewport(r.x,r.y,r.w,r.h),e.setScissor(r.x,r.y,r.w,r.h),this.mat.uniforms.tScene.value=this.rt.texture,this.mat.uniforms.uAmt.value=i,this.mat.uniforms.tDepth.value=this.rt.depthTexture,this.mat.uniforms.uNear.value=n.near,this.mat.uniforms.uFar.value=n.far,this.mat.uniforms.uRain.value=this.rain||0,this.mat.uniforms.uRT.value=this.rainT||0,this.mat.uniforms.uSpd.value=this.rainSpd||0,e.render(this.scene,this.cam)}};var op=[{id:"win",text:"Win {n} battles",n:[2,3],xp:120,ev:(s,e)=>e.won?1:0},{id:"kills",text:"Shoot down {n} enemy jets",n:[8,15],xp:100,ev:s=>s.kills},{id:"msl",text:"Get {n} missile kills",n:[4,8],xp:90,ev:s=>s.mslKills},{id:"gun",text:"Get {n} cannon kills",n:[3,6],xp:110,ev:s=>s.gunKills},{id:"assists",text:"Get {n} assists",n:[4,8],xp:80,ev:s=>s.assists},{id:"ships",text:"Sink {n} ships (Carrier Strike)",n:[2,4],xp:130,ev:s=>s.ships||0},{id:"medals",text:"Earn {n} medals",n:[3,6],xp:90,ev:s=>(s.medals||[]).length},{id:"top3",text:"Finish in the top 3 {n} times",n:[2,3],xp:100,ev:(s,e)=>e.place<=3?1:0},{id:"streak",text:"Get a 3-kill streak",n:[1,1],xp:90,ev:s=>s.streak>=3?1:0},{id:"canyon",text:"Fly {n} battles in the Canyon",n:[2,2],xp:70,ev:(s,e)=>e.map==="canyon"?1:0},{id:"carrier",text:"Fly {n} battles in Carrier Strike",n:[2,2],xp:70,ev:(s,e)=>e.map==="carrier"?1:0},{id:"fortress",text:"Fly {n} battles at the Fortress",n:[2,2],xp:70,ev:(s,e)=>e.map==="fortress"?1:0},{id:"zones",text:"Play {n} Zone Control battles",n:[2,2],xp:80,ev:(s,e)=>e.mode==="zones"?1:0},{id:"knockout",text:"Play {n} Last Squadron battles",n:[2,2],xp:80,ev:(s,e)=>e.mode==="knockout"?1:0},{id:"vip",text:"Play {n} High-Value Target battles",n:[2,2],xp:80,ev:(s,e)=>e.mode==="vip"?1:0},{id:"nodeath",text:"Win a battle without being shot down",n:[1,1],xp:150,ev:(s,e)=>e.won&&s.deaths===0?1:0}];function iw(){let s=new Date;return s.getFullYear()*1e4+(s.getMonth()+1)*100+s.getDate()}function lp(s){let e=iw();if(!s.tasks||s.tasks.day!==e){let t=Mn(e*7+3),n=op.slice(),i=[];for(;i.length<3;){let r=n.splice(Math.floor(t()*n.length),1)[0],a=r.n[0]+Math.floor(t()*(r.n[1]-r.n[0]+1));i.push({id:r.id,n:a,prog:0,done:!1,xp:r.xp})}s.tasks={day:e,list:i}}return s.tasks.list.map(t=>({...t,text:op.find(n=>n.id===t.id).text.replace("{n}",t.n)}))}function jg(s,e,t){lp(s);let n=[];for(let i of s.tasks.list){if(i.done)continue;let r=op.find(a=>a.id===i.id);i.prog=Math.min(i.n,i.prog+(r.ev(e,t)||0)),i.prog>=i.n&&(i.done=!0,n.push({text:r.text.replace("{n}",i.n),xp:i.xp}))}return n}var Ie=Object.assign({name:"Pilot",jet:[0,3],paint:[100,100],invert:!1,assist:!0,sens:1,quality:1,sound:!0,vibe:!0,blur:!0,fps:!1,autoRes:!0,mode:"team",bots:5,diff:"normal",time:5,kills:15,map:"canyon",weather:"auto",wxChange:!0,orbitSpd:1,flare:!0},Ws.get("prefs",{}));Ie.jet=Ie.jet.map(s=>pt(s|0,0,Bt.length-1));Ie.paint=Ie.paint.map(s=>s>=100?s:pt(s|0,0,Xn.length-1));xi[Ie.map]||(Ie.map="canyon");Ie.mode=Ys(Ie.mode);JDGFX.boot();var Cs=()=>Ws.set("prefs",Ie),on=bg(),hp=s=>{let e=Bt[Ie.jet[s]].id;return{jet:Ie.jet[s],paint:Ie.paint[s],lvl:Aa(on,e).lvl,mods:Wh(on,e).slice()}},Qg=document.getElementById("gl"),Vn=new vh({canvas:Qg,antialias:Ie.aa!==!1,powerPreference:"high-performance"});Vn.outputColorSpace=Ot;Vn.toneMapping=Io;Vn.toneMappingExposure=1.05;Dd(Ie.quality);Di.on=Ie.vibe!==!1;var lu=1,luMax=1,FA={d:[],t:0,good:0,cool:0,fps:0,el:null,ft:0};function up(){luMax=Math.min(window.devicePixelRatio||1,Ie.resCap||3),lu=luMax,Vn.setPixelRatio(lu),Vn.setSize(window.innerWidth,window.innerHeight,!1)}
 function fpsTick(raw,playing){if(!(raw>0&&raw<1e3))return;let A=FA;A.d.push(raw),A.d.length>300&&A.d.shift(),A.t+=raw,A.ft+=raw;
 if(Ie.fps){A.el||(A.el=document.createElement("div"),A.el.style.cssText="position:fixed;left:50%;top:46px;transform:translateX(-50%);z-index:60;font:600 12px/1 system-ui,sans-serif;color:#9ff;background:rgba(0,0,0,.45);padding:3px 7px;border-radius:6px;pointer-events:none",document.body.appendChild(A.el));if(A.ft>=500){let n=A.d,m=0,mx=0;for(let k=0;k<n.length;k++)m+=n[k],n[k]>mx&&(mx=n[k]);m/=n.length;let sr=(A.sr||(A.sr=[]));sr.length=0;for(let k=0;k<n.length;k++)sr.push(n[k]);sr.sort((x,y)=>x-y);let p99=sr[Math.min(sr.length-1,Math.floor(sr.length*.99))],ri=Vn.info.render,mem=performance.memory?Math.round(performance.memory.usedJSHeapSize/1048576)+" MB":"",cv=Vn.domElement;A.el.style.whiteSpace="pre",A.el.style.textAlign="center",A.el.textContent=Math.round(1e3/m)+" FPS  \u00B7  1% low "+Math.round(1e3/p99)+"  \u00B7  "+m.toFixed(1)+" ms (max "+mx.toFixed(0)+")\n"+cv.width+"\u00D7"+cv.height+" \u00B7 "+ri.calls+" draws \u00B7 "+Math.round(ri.triangles/1e3)+"k tris"+(mem?" \u00B7 "+mem:"")+" \u00B7 "+(Ie.gfx||"").toUpperCase(),A.ft=0}A.el.style.display=""}else A.el&&(A.el.style.display="none");
 return;let P=A.best,avg=(()=>{let n=A.d.slice(-30);return n.reduce((x,y)=>x+y,0)/n.length})(),lo=Math.min(luMax,.75),nl=lu;
@@ -5632,28 +5714,16 @@ return{update,proxy,warm};
 })();
 
 /* ===== Jet Duel canopy rain: water on the OUTSIDE of the cockpit glass (cockpit view only).
-   The drops live on a transparent sheet placed just beyond the canopy frame, in the cockpit group,
-   so the frame, HUD posts and instrument panel (all nearer the eye) hide it naturally.
-   Drops bead up, then the slipstream drags them back across the glass leaving fading streaks;
-   the faster you fly the faster and longer they run. Uses three.js classes from the bundle:
-   Oe=Mesh, Cn=PlaneGeometry, An=MeshBasicMaterial, Rn=CanvasTexture. ===== */
+   Drawn in the existing full-screen post pass (au, the motion-blur/heat-haze pass): every bead is a tiny lens
+   that refracts the real scene behind it (shrunken and flipped), with a dark rim and a glint; a few big drops run
+   along wiggly paths, wiping the beads and leaving a wet trail of residue. The scene depth keeps water off the
+   canopy frame and instrument panel (anything nearer than 3 m). Gravity pulls drops down when slow; in fast
+   flight the slipstream drives them up and back over the canopy. This module only feeds the pass its inputs. ===== */
 var JDRAIN=(()=>{
-const TW=448,TH=288,D=2.6; // texture size; sheet distance in metres (beyond the canopy bow)
-const views=[];
-function st(o){
-  let v=views[o];if(v)return v;
-  const cv=document.createElement("canvas");cv.width=TW;cv.height=TH;
-  const cx=cv.getContext("2d");const tex=new Rn(cv);tex.colorSpace="srgb";tex.generateMipmaps=!1;tex.minFilter=tex.magFilter=1006;
-  const mesh=new Oe(new Cn(1,1),new An({map:tex,transparent:!0,depthWrite:!1,fog:!1,toneMapped:!1}));
-  mesh.frustumCulled=!1;mesh.renderOrder=5;mesh.visible=!1;mesh.name="canopyRain";
-  return views[o]={cv,cx,tex,mesh,drops:[],acc:0};
-}
-function spawn(v,big){
-  v.drops.push({x:Math.random(),y:Math.random()*.95,r:big?3.2+Math.random()*4:1.4+Math.random()*2.4,a:0,life:0,max:1.8+Math.random()*2.8,stuck:.2+Math.random()*.6});
-}
-function hide(v){if(v.mesh.visible){v.mesh.visible=!1;v.cx.clearRect(0,0,TW,TH);v.drops.length=0;v.acc=0}}
+const S=[];
 function update(a,o,g,l,dt,inCockpit){
-  const v=st(o);
+  const b=a.blur;if(!b)return;
+  const s=S[o]||(S[o]={w:0,t:0,sp:0});
   let rain=0;
   try{
     rain=g.wx&&g.wx.precip?g.wx.precip.u.uRain.value:0;
@@ -5661,43 +5731,14 @@ function update(a,o,g,l,dt,inCockpit){
     // rain falls from the cloud deck; above the cloud tops the glass dries off
     if(cl)rain*=Math.max(0,Math.min(1,(cl.y1+150-l.pos.y)/300));
   }catch(e){rain=0}
-  if(!inCockpit||!l||!l.alive||!a.ck||(rain<=.02&&!v.drops.length)){hide(v);return}
-  if(v.mesh.parent!==a.ck)a.ck.add(v.mesh);
   dt=Math.min(.1,dt||.016);
-  // size the sheet to exactly fill the view at distance D (the cockpit group follows the camera)
-  const cam=a.cam,h=2*D*Math.tan(cam.fov*Math.PI/360),w=h*(cam.aspect||1.6);
-  v.mesh.position.set(0,0,-D);v.mesh.scale.set(w,h,1);v.mesh.visible=!0;
-  const sp=Math.max(0,Math.min(1.5,(l.speed||0)/260));
-  if(rain>.02){v.acc+=dt*rain*(45+55*sp);while(v.acc>=1&&v.drops.length<120){v.acc-=1;spawn(v,Math.random()<.22)}}
-  const cx=v.cx,s=TW/700;
-  // fade the previous frame instead of clearing it: moving drops leave water streaks that dry away
-  cx.globalCompositeOperation="destination-out";cx.fillStyle="rgba(0,0,0,"+Math.min(1,dt*(3+4*(1-sp))).toFixed(3)+")";cx.fillRect(0,0,TW,TH);
-  cx.globalCompositeOperation="source-over";
-  // the slipstream flows back and outward from a point low in front of the pilot
-  const fx=.5,fy=1.08;
-  for(let i=v.drops.length-1;i>=0;i--){
-    const d=v.drops[i];d.life+=dt;
-    if(d.life>d.max){v.drops.splice(i,1);continue}
-    d.a=Math.min(1,d.life*6)*Math.min(1,(d.max-d.life)*2);
-    const ox=d.x,oy=d.y,go=d.life>d.stuck?1:0;
-    let dx=d.x-fx,dy=d.y-fy;const L=Math.hypot(dx,dy)||1;dx/=L;dy/=L;
-    const pull=go*sp*sp*(.3+d.r*.07);
-    d.x+=dx*pull*dt*1.5;d.y+=dy*pull*dt*1.5+go*(1-Math.min(1,sp*1.5))*.05*dt*d.r;
-    if(d.x<-.05||d.x>1.05||d.y<-.05||d.y>1.05){v.drops.splice(i,1);continue}
-    const X=d.x*TW,Y=d.y*TH,R=d.r*s,PX=ox*TW,PY=oy*TH;
-    // running drops paint a wet trail (it fades out over the next frames)
-    if(Math.abs(X-PX)+Math.abs(Y-PY)>.15){
-      cx.strokeStyle="rgba(205,220,238,"+(.4*d.a).toFixed(3)+")";cx.lineWidth=Math.max(.8,R*1.1);cx.lineCap="round";
-      cx.beginPath();cx.moveTo(PX,PY);cx.lineTo(X,Y);cx.stroke();
-    }
-    // the bead: dark refracted rim, lighter body and a bright glint
-    cx.globalAlpha=d.a;
-    cx.fillStyle="rgba(12,20,30,.35)";cx.beginPath();cx.arc(X,Y,R,0,6.283);cx.fill();
-    cx.fillStyle="rgba(215,228,242,.45)";cx.beginPath();cx.arc(X,Y+R*.16,R*.74,0,6.283);cx.fill();
-    cx.fillStyle="rgba(255,255,255,.85)";cx.beginPath();cx.arc(X-R*.3,Y-R*.32,Math.max(.6,R*.27),0,6.283);cx.fill();
-    cx.globalAlpha=1;
-  }
-  v.tex.needsUpdate=!0;
+  // the glass wets up over a few seconds and dries more slowly
+  const target=inCockpit&&l&&l.alive?Math.min(1,rain*1.35):0;
+  s.w+=(target-s.w)*Math.min(1,dt*(target>s.w?.6:.35));
+  const sp=l&&l.alive?Math.max(0,Math.min(1,(l.speed||0)/320)):0;
+  s.sp+=(sp-s.sp)*Math.min(1,dt*2);s.t+=dt;
+  // switch off as soon as we leave the cockpit view (no fade on the chase camera)
+  b.rain=inCockpit?s.w:0;b.rainT=s.t;b.rainSpd=s.sp;
 }
 return{update};
 })();
