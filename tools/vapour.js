@@ -1,0 +1,111 @@
+/* ===== Jet Duel vapour: wingtip vortex trails, over-wing vapour and the transonic vapour cone.
+   Driven by the G each jet is actually pulling (from its flight-path turn rate x speed) and by airbrake use
+   at speed; wetter air (rain, low altitude) makes more vapour. All trails share ONE ribbon mesh (one draw call);
+   the over-wing clouds and cone are 3 soft sprites per jet. Bundle aliases: O=Vector3, Oe=Mesh, jt=BufferGeometry,
+   Pt=BufferAttribute, An=MeshBasicMaterial, oo=Sprite, oa=SpriteMaterial, Rn=CanvasTexture. ===== */
+var JDVAPOR=(()=>{
+const LIFE=2.4,MAXP=3200,st=new Map(),geo={};let mesh=null,pos=null,col=null,idx=null,tex=null,lastT=-1,scene=null;
+const A=new O,B=new O,C=new O,D=new O,E=new O,T=new O;
+const ss=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)};
+function softTex(){
+  if(tex)return tex;const c=document.createElement("canvas");c.width=c.height=128;const x=c.getContext("2d");
+  // a puffy, uneven blob rather than a perfect disc
+  for(let i=0;i<14;i++){const r=24+Math.random()*30,px=64+(Math.random()-.5)*44,py=64+(Math.random()-.5)*30,g=x.createRadialGradient(px,py,0,px,py,r);
+    g.addColorStop(0,"rgba(255,255,255,.42)");g.addColorStop(1,"rgba(255,255,255,0)");x.fillStyle=g;x.fillRect(0,0,128,128)}
+  tex=new Rn(c);tex.colorSpace="srgb";return tex;
+}
+function ensureMesh(sc){
+  if(mesh&&scene===sc)return;
+  scene=sc;const g=new jt;pos=new Float32Array(MAXP*2*3);col=new Float32Array(MAXP*2*4);idx=new Uint32Array(MAXP*6);
+  g.setAttribute("position",new Pt(pos,3));g.setAttribute("color",new Pt(col,4));g.setIndex(new Pt(idx,1));
+  g.attributes.position.setUsage(35048);g.attributes.color.setUsage(35048);g.index.setUsage(35048);
+  mesh=new Oe(g,new An({vertexColors:!0,transparent:!0,depthWrite:!1,side:2,fog:!0}));mesh.frustumCulled=!1;mesh.renderOrder=3;mesh.name="vapourTrails";sc.add(mesh);
+}
+// wingtips, wing centre and size in the model's own space (measured once per jet type from its geometry)
+function shape(q){
+  const id=q.J.id;if(geo[id])return geo[id];
+  const m=q.model;m.updateMatrixWorld(!0);const inv=m.matrixWorld.clone().invert(),bx={min:new O(1e9,1e9,1e9),max:new O(-1e9,-1e9,-1e9)};
+  m.traverse(o=>{if(!o.isMesh||!o.geometry||o.userData.isLodProxy||o.isSprite)return;for(let p=o;p&&p!==m;p=p.parent)if(p.userData&&p.userData.isLodProxy)return;
+    o.geometry.boundingBox||o.geometry.computeBoundingBox();const b=o.geometry.boundingBox;if(!b||!isFinite(b.min.x))return;
+    const M=inv.clone().multiply(o.matrixWorld);
+    for(let i=0;i<8;i++){A.set(i&1?b.max.x:b.min.x,i&2?b.max.y:b.min.y,i&4?b.max.z:b.min.z).applyMatrix4(M);bx.min.min(A);bx.max.max(A)}});
+  if(!isFinite(bx.min.x))return null;
+  const span=Math.max(-bx.min.x,bx.max.x),len=bx.max.z-bx.min.z,cz=(bx.max.z+bx.min.z)/2,cy=(bx.max.y+bx.min.y)/2;
+  return geo[id]={span,len,tipZ:cz-len*.17,cy,cz};
+}
+function puff(){const s=new oo(new oa({map:softTex(),transparent:!0,depthWrite:!1,opacity:0,fog:!0}));s.visible=!1;s.userData.isVapour=!0;return s}
+function stateFor(q){
+  let s=st.get(q.id);if(s&&s.model===q.model)return s;
+  if(s)drop(s);
+  const sh=shape(q);if(!sh)return null;
+  s={model:q.model,sh,vp:q.vd?q.vd.clone():new O(0,0,1),g:0,tr:[{pts:[]},{pts:[]}],dead:[],sp:[puff(),puff(),puff()]};
+  const k=sh.span;s.sp[0].position.set(k*.42,sh.cy+k*.07,sh.cz-sh.len*.06);s.sp[1].position.set(-k*.42,sh.cy+k*.07,sh.cz-sh.len*.06);s.sp[2].position.set(0,sh.cy,sh.cz-sh.len*.08);
+  for(const p of s.sp)q.model.add(p);
+  st.set(q.id,s);return s;
+}
+function drop(s){for(const p of s.sp){p.parent&&p.parent.remove(p);p.material.dispose()}}
+function update(g,cam,dtReal){
+  if(!g||!g.scene||!g.planes)return;ensureMesh(g.scene);
+  const now=g.time||0,dt=lastT<0?0:Math.max(0,Math.min(.1,now-lastT));lastT=now;
+  let wet=1;try{wet=1+(g.wx&&g.wx.precip?g.wx.precip.u.uRain.value:0)*.6}catch(e){}
+  for(const [id,s] of [...st]){if(s.orphan)continue;if(!g.planes.has(id)||g.planes.get(id).model!==s.model){drop(s);s.tr.forEach(t=>t.pts.length&&s.dead.push(t));st.delete(id);s.dead.length&&(st.set("dead"+id+now,{dead:s.dead,tr:[],sp:[],orphan:!0}))}}
+  for(const q of g.planes.values()){
+    if(!q.model||!q.J||!q.vd)continue;const s=stateFor(q);if(!s)continue;
+    let I=0,V=0,cone=0;
+    if(q.alive&&dt>0){
+      // G from how fast the flight path is turning at this speed
+      const w=s.vp.angleTo(q.vd)/dt,gl=w*(q.speed||0)/9.81;s.vp.copy(q.vd);
+      s.g+=(gl-s.g)*Math.min(1,dt*6);
+      const S=q.S&&q.S.speed||300,fast=ss(.3,.55,(q.speed||0)/S),low=1+.35*ss(2500,300,q.pos.y);
+      I=Math.min(1,ss(14,26,s.g)*fast*wet*low);   // game turn rates are arcade-scale: a full pull is ~35 G here
+      q.braking&&(I=Math.max(I,.8*(q.brk||1)*fast));
+      V=Math.min(1,ss(22,34,s.g)*fast*wet*low+(q.braking?.35*fast:0));
+      const M=(q.speed||0)/340;cone=Math.max(0,1-Math.abs(M-1)/.06)*(1+.5*V);
+    }
+    // over-wing vapour flickers like the real thing; the cone is a brief ring of mist at the sound barrier
+    const fl=.75+.25*Math.sin(now*29+q.id*1.7)*Math.sin(now*17.3);
+    for(let k=0;k<2;k++){const p=s.sp[k],o=Math.min(.95,V*1.1*fl);p.visible=o>.01;p.material.opacity=o;const z=s.sh.span*(.8+.35*V);p.scale.set(z,z*.6,1)}
+    {const p=s.sp[2],o=Math.min(.7,cone*.6);p.visible=o>.01;p.material.opacity=o;const z=s.sh.span*2.1;p.scale.set(z,z,1)}
+    // wingtip trails: add points while pulling; a pause starts a new streak
+    for(let k=0;k<2;k++){
+      const t=s.tr[k];
+      if(I>.02&&q.alive){
+        A.set(k?-s.sh.span*.98:s.sh.span*.98,s.sh.cy,s.sh.tipZ).applyMatrix4(q.model.matrixWorld);
+        const L=t.pts[t.pts.length-1],L2=t.pts[t.pts.length-2];
+        if(L&&L2&&L.p.distanceToSquared(L2.p)<9)L.p.copy(A),L.a=I;else t.pts.push({p:A.clone(),t:now,a:I});
+      }else if(t.pts.length){s.dead.push(t);s.tr[k]={pts:[]}}
+    }
+  }
+  build(cam,now);
+}
+function build(cam,now){
+  let n=0,m=0;const cp=cam.position;
+  const emit=(pts)=>{
+    // expire old points
+    let k=0;while(k<pts.length&&now-pts[k].t>LIFE)k++;k&&pts.splice(0,k);
+    if(pts.length<2||n+pts.length*2>MAXP*2||m+pts.length*6>MAXP*6)return;
+    const base=n;
+    for(let i=0;i<pts.length;i++){
+      const P=pts[i],age=now-P.t,f=1-age/LIFE;
+      B.copy(pts[Math.min(pts.length-1,i+1)].p).sub(pts[Math.max(0,i-1)].p);C.copy(cp).sub(P.p);D.crossVectors(B,C);
+      const l=D.length();l>1e-6?D.multiplyScalar(1/l):D.set(0,1,0);
+      // the vortex core starts thin and spreads as it ages; the newest bit fades in at the wingtip
+      const w=.32+age*1.5,head=Math.min(1,(pts.length-1-i)/3+.3);
+      const a=Math.min(1,P.a)*Math.pow(f,1.6)*head*.95;
+      const j=n*3;E.copy(P.p).addScaledVector(D,w);pos[j]=E.x;pos[j+1]=E.y;pos[j+2]=E.z;E.copy(P.p).addScaledVector(D,-w);pos[j+3]=E.x;pos[j+4]=E.y;pos[j+5]=E.z;
+      const c=n*4;col[c]=col[c+4]=.93;col[c+1]=col[c+5]=.95;col[c+2]=col[c+6]=.98;col[c+3]=col[c+7]=a;
+      n+=2;
+      if(i>0){const v=base+(i-1)*2;idx[m++]=v;idx[m++]=v+1;idx[m++]=v+2;idx[m++]=v+1;idx[m++]=v+3;idx[m++]=v+2}
+    }
+    n=base+pts.length*2;
+  };
+  // n counts vertices here
+  for(const [id,s] of st){for(const t of s.tr)emit(t.pts);for(let i=s.dead.length-1;i>=0;i--){emit(s.dead[i].pts);s.dead[i].pts.length<2&&s.dead.splice(i,1)}
+    if(s.orphan&&!s.dead.length)st.delete(id)}
+  const g=mesh.geometry;g.setDrawRange(0,m);mesh.visible=m>0;
+  if(m>0){g.attributes.position.needsUpdate=!0;g.attributes.color.needsUpdate=!0;g.index.needsUpdate=!0;
+    g.attributes.position.updateRanges&&(g.attributes.position.clearUpdateRanges(),g.attributes.position.addUpdateRange(0,n*3),g.attributes.color.clearUpdateRanges(),g.attributes.color.addUpdateRange(0,n*4),g.index.clearUpdateRanges(),g.index.addUpdateRange(0,m))}
+}
+return{update};
+})();
+
