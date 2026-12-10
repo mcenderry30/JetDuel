@@ -5305,9 +5305,9 @@ function rp(s){return JDPAD.flight(s)}function qg(s,e,t,n){let i=0,r=0,a=0,o=0,l
         // running drops: a big drop slides along a wiggly path, clears the beads and leaves a wet trail with residue
         vec4 rRun(vec2 P, float t, out float trail){
           trail = 0.0;
-          float cols = 7.0; vec2 p = vec2(P.x * cols, P.y);
+          float cols = 140.0; vec2 p = vec2(P.x * cols, P.y);      // 20x smaller running drops
           float id = floor(p.x); float r = rh1(vec2(id, 3.1)), r2 = rh1(vec2(id, 9.7));
-          if (r2 > 0.65 + 0.3 * uRain) return vec4(0.0);
+          if (r2 > 0.14 + 0.1 * uRain) return vec4(0.0);
           float sp = (0.06 + 0.1 * r) * (1.0 + 4.0 * uSpd * uSpd);
           float ph = fract(t * sp + r);
           float yD = 1.15 - ph * 1.3;                              // drop position: from the top, running down
@@ -5350,7 +5350,7 @@ function rp(s){return JDPAD.flight(s)}function qg(s,e,t,n){let i=0,r=0,a=0,o=0,l
           float sz = b1.z * clr > b2.z * clr ? 1.0 / 26.0 : 1.0 / 58.0;
           if (b3.z * clr > bb.z){ bb = b3 * vec3(1.0, 1.0, clr); sz = 1.0 / 110.0; }
           vec2 n; float s;
-          if (run.z > bb.z){ n = run.xy; mask = run.z; s = run.w * 0.06; } else { n = bb.xy; mask = bb.z; s = sz * 0.9; }
+          if (run.z > bb.z){ n = run.xy; mask = run.z; s = run.w * 0.003; } else { n = bb.xy; mask = bb.z; s = sz * 0.9; }
           mask *= uRain > 0.0 ? 1.0 : 0.0;
           if (mask <= 0.0) return;
           // a drop is a tiny lens: it shows a shrunken, flipped image of the scene behind it
