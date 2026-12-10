@@ -203,7 +203,8 @@ function quad(cv,w,h,x,y,z,ro){const m=new Oe(new Cn(w,h),new An({map:tex(cv),tr
 // real 3D cockpit models (pilot eye at origin, metres, facing -Z); drawn cockpit shows until they load
 // real 3D cockpits: only the two clean ones are kept (F-14 scan, Gripen); every jet alternates between them
 const F14=["f14_scan","f14_parts"],GRI=["gripen"];
-const realFor=id=>id==="f14"?F14:id==="gripen"?GRI:(Math.max(0,Bt.findIndex(j=>j.id===id))%2?GRI:F14);
+// every jet uses the glass cockpit seen in the F/A-18 Super Hornet (the Gripen scan); the F-14 scan is kept on disk but unused
+const realFor=id=>GRI;
 const CREDIT={f14:'"F-14 Front Cockpit Photogrammetry" by VTX (sketchfab.com/VTX_car), CC BY-NC-SA 4.0, simplified and repositioned; used for alternate jets',
  gripen:'"SAAB Jas 39A Gripen (Detailed Cockpit)" by ngkoret (sketchfab.com/ngkoret), CC BY 4.0, cockpit section only, simplified; used for alternate jets'};
 // seat/eye adjustment per cockpit (x,y,z): eye raised and moved closer to the windscreen for a bigger, clearer view

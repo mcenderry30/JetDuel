@@ -2,9 +2,9 @@
    Driven by the G each jet is actually pulling (from its flight-path turn rate x speed) and by airbrake use
    at speed; wetter air (rain, low altitude) makes more vapour. All trails share ONE ribbon mesh (one draw call);
    the over-wing clouds and cone are 3 soft sprites per jet. Bundle aliases: O=Vector3, Oe=Mesh, jt=BufferGeometry,
-   Pt=BufferAttribute, An=MeshBasicMaterial, oo=Sprite, oa=SpriteMaterial, Rn=CanvasTexture. ===== */
+   Pt=BufferAttribute, An=MeshBasicMaterial, oo=Sprite, oa=SpriteMaterial, Rn=CanvasTexture, Gt=ShaderMaterial. ===== */
 var JDVAPOR=(()=>{
-const LIFE=3.6,MAXP=3200,st=new Map(),geo={};let mesh=null,pos=null,col=null,idx=null,tex=null,lastT=-1,scene=null;
+const LIFE=3.6,MAXP=3200,st=new Map(),geo={};let mesh=null,pos=null,alp=null,idx=null,tex=null,lastT=-1,scene=null;
 const A=new O,B=new O,C=new O,D=new O,E=new O,T=new O;
 const ss=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)};
 function softTex(){
@@ -16,10 +16,14 @@ function softTex(){
 }
 function ensureMesh(sc){
   if(mesh&&scene===sc)return;
-  scene=sc;const g=new jt;pos=new Float32Array(MAXP*2*3);col=new Float32Array(MAXP*2*4);idx=new Uint32Array(MAXP*6);
-  g.setAttribute("position",new Pt(pos,3));g.setAttribute("color",new Pt(col,4));g.setIndex(new Pt(idx,1));
-  g.attributes.position.setUsage(35048);g.attributes.color.setUsage(35048);g.index.setUsage(35048);
-  mesh=new Oe(g,new An({vertexColors:!0,transparent:!0,depthWrite:!1,side:2,fog:!0}));mesh.frustumCulled=!1;mesh.renderOrder=3;mesh.name="vapourTrails";sc.add(mesh);
+  scene=sc;const g=new jt;pos=new Float32Array(MAXP*2*3);alp=new Float32Array(MAXP*2);idx=new Uint32Array(MAXP*6);
+  const sd=new Float32Array(MAXP*2);for(let i=0;i<MAXP*2;i++)sd[i]=i&1?-1:1;
+  g.setAttribute("position",new Pt(pos,3));g.setAttribute("aA",new Pt(alp,1));g.setAttribute("aS",new Pt(sd,1));g.setIndex(new Pt(idx,1));
+  g.attributes.position.setUsage(35048);g.attributes.aA.setUsage(35048);g.index.setUsage(35048);
+  // own tiny shader with an explicit alpha attribute (some mobile GPUs ignored per-vertex colour alpha, drawing the trails solid white)
+  mesh=new Oe(g,new Gt({transparent:!0,depthWrite:!1,side:2,
+    vertexShader:"attribute float aA; attribute float aS; varying float vA; varying float vS; void main(){ vA = aA; vS = aS; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
+    fragmentShader:"varying float vA; varying float vS; void main(){ float e = 1.0 - vS * vS; gl_FragColor = vec4(0.93, 0.95, 0.98, clamp(vA, 0.0, 1.0) * e * e); }"}));mesh.frustumCulled=!1;mesh.renderOrder=3;mesh.name="vapourTrails";sc.add(mesh);
 }
 // wingtips, wing centre and size in the model's own space (measured once per jet type from its geometry)
 function shape(q){
@@ -92,12 +96,12 @@ function build(cam,now){
       B.copy(pts[Math.min(pts.length-1,i+1)].p).sub(pts[Math.max(0,i-1)].p);C.copy(cp).sub(P.p);D.crossVectors(B,C);
       const l=D.length();l>1e-6?D.multiplyScalar(1/l):D.set(0,1,0);
       // the vortex core starts thin and spreads as it ages; the newest bit fades in at the wingtip
-      const w=.45+age*1.9,head=Math.min(1,(pts.length-1-i)/3+.3);
+      const w=Math.min(4,.45+age*1.9),head=Math.min(1,(pts.length-1-i)/3+.3);
       // fade out near the camera: the chase camera flies right through its own jet's wake, and up close a
       // trail would fill the screen as a flat white sheet
-      const dc=Math.sqrt(C.x*C.x+C.y*C.y+C.z*C.z),a=Math.min(1,P.a)*Math.pow(f,1.3)*head*ss(7,30,dc);
+      const dc=Math.sqrt(C.x*C.x+C.y*C.y+C.z*C.z),a=Math.min(1,P.a)*Math.pow(f,1.3)*head*ss(7,30,dc)*(1-ss(2500,4500,dc))*.85;
       const j=n*3;E.copy(P.p).addScaledVector(D,w);pos[j]=E.x;pos[j+1]=E.y;pos[j+2]=E.z;E.copy(P.p).addScaledVector(D,-w);pos[j+3]=E.x;pos[j+4]=E.y;pos[j+5]=E.z;
-      const c=n*4;col[c]=col[c+4]=.93;col[c+1]=col[c+5]=.95;col[c+2]=col[c+6]=.98;col[c+3]=col[c+7]=a;
+      alp[n]=alp[n+1]=a;
       n+=2;
       if(i>0){const v=base+(i-1)*2;idx[m++]=v;idx[m++]=v+1;idx[m++]=v+2;idx[m++]=v+1;idx[m++]=v+3;idx[m++]=v+2}
     }
@@ -107,8 +111,8 @@ function build(cam,now){
   for(const [id,s] of st){for(const t of s.tr)emit(t.pts);for(let i=s.dead.length-1;i>=0;i--){emit(s.dead[i].pts);s.dead[i].pts.length<2&&s.dead.splice(i,1)}
     if(s.orphan&&!s.dead.length)st.delete(id)}
   const g=mesh.geometry;g.setDrawRange(0,m);mesh.visible=m>0;
-  if(m>0){g.attributes.position.needsUpdate=!0;g.attributes.color.needsUpdate=!0;g.index.needsUpdate=!0;
-    g.attributes.position.updateRanges&&(g.attributes.position.clearUpdateRanges(),g.attributes.position.addUpdateRange(0,n*3),g.attributes.color.clearUpdateRanges(),g.attributes.color.addUpdateRange(0,n*4),g.index.clearUpdateRanges(),g.index.addUpdateRange(0,m))}
+  if(m>0){g.attributes.position.needsUpdate=!0;g.attributes.aA.needsUpdate=!0;g.index.needsUpdate=!0;
+    g.attributes.position.updateRanges&&(g.attributes.position.clearUpdateRanges(),g.attributes.position.addUpdateRange(0,n*3),g.attributes.aA.clearUpdateRanges(),g.attributes.aA.addUpdateRange(0,n),g.index.clearUpdateRanges(),g.index.addUpdateRange(0,m))}
 }
 return{update};
 })();

@@ -5290,15 +5290,20 @@ function rp(s){return JDPAD.flight(s)}function qg(s,e,t,n){let i=0,r=0,a=0,o=0,l
         float rh1(vec2 p){ p = fract(p * vec2(233.34, 851.73)); p += dot(p, p + 23.45); return fract(p.x * p.y); }
         float rLinZ(vec2 q){ float d = texture2D(tDepth, q).x; return uNear * uFar / (uFar - d * (uFar - uNear)); }
         // static beads: one random drop per cell that appears, sits, then evaporates or is swept off
-        vec3 rBeads(vec2 P, float sc, float t, float dens){
-          vec2 p = P * sc; vec2 id = floor(p); vec2 f = fract(p) - 0.5;
+        // F = airflow direction over the glass (up and outward); fl = how much the slipstream is driving the water
+        vec3 rBeads(vec2 P, float sc, float t, float dens, vec2 F, float fl){
+          // at speed the beads keep their size but slide along the airflow, stretched into streaks
+          vec2 p = (P - F * t * fl * 0.55) * sc; vec2 id = floor(p); vec2 f = fract(p) - 0.5;
           float a = rh1(id), b = rh1(id + 11.3), c = rh1(id + 47.9);
           if (c > dens) return vec3(0.0);
           float life = fract(t * (0.03 + 0.07 * b) * (1.0 + 3.0 * uSpd) + a);
           float on = smoothstep(0.0, 0.04, life) * smoothstep(1.0, 0.7, life);
           vec2 d = f - (vec2(a, b) - 0.5) * 0.55;
-          d.y *= 1.0 + 0.25 * b;                                  // slightly egg-shaped, heavier at the bottom
+          d.y *= 1.0 + 0.25 * b * (1.0 - fl);                     // slightly egg-shaped, heavier at the bottom
           float rad = (0.08 + 0.2 * b * b) * on;
+          vec2 Fp = vec2(-F.y, F.x); float al = dot(d, F), pe = dot(d, Fp);
+          al = al > 0.0 ? al / (1.0 + 0.6 * fl) : al / (1.0 + 5.0 * fl);   // round head, long tail trailing behind
+          d = al * F + pe * Fp;
           float L = length(d); float m = smoothstep(rad, rad * 0.72, L);
           return vec3(d / max(rad, 1e-4), m) * step(1e-4, rad);
         }
@@ -5336,15 +5341,16 @@ function rp(s){return JDPAD.flight(s)}function qg(s,e,t,n){let i=0,r=0,a=0,o=0,l
         }
         void rainFx(vec2 uv, out vec2 off, out float mask, out float rim, out float spec){
           off = vec2(0.0); mask = 0.0; rim = 0.0; spec = 0.0;
-          if (rLinZ(uv) < 3.0) return;                             // cockpit frame / panel in front: no glass there
+          if (rLinZ(uv) < 10.0) return;                            // cockpit (frame, panel, seat; the scans are scaled up) in front: no glass there
           vec2 P = vec2(uv.x * uAsp, uv.y);
           // fast flight: the slipstream drives water up and back over the canopy instead of down it
-          float fl = smoothstep(0.35, 0.75, uSpd);
+          float fl = smoothstep(0.6, 1.05, uSpd);
           vec2 Q = vec2(P.x + (uv.x - 0.5) * (1.0 - uv.y) * 0.6 * fl, mix(P.y, 1.0 - P.y, fl));
           float tr; vec4 run = rRun(Q, uRT, tr);
-          vec3 b1 = rBeads(P, 26.0, uRT, 0.45 + 0.5 * uRain);
-          vec3 b2 = rBeads(P + 0.37, 58.0, uRT * 1.3, 0.4 + 0.55 * uRain);
-          vec3 b3 = rBeads(P + 0.71, 110.0, uRT * 1.7, 0.3 + 0.5 * uRain);
+          vec2 F = normalize(vec2((uv.x - 0.5) * 0.9, 1.0));
+          vec3 b1 = rBeads(P, 26.0, uRT, 0.45 + 0.5 * uRain, F, fl);
+          vec3 b2 = rBeads(P + 0.37, 58.0, uRT * 1.3, 0.4 + 0.55 * uRain, F, fl);
+          vec3 b3 = rBeads(P + 0.71, 110.0, uRT * 1.7, 0.3 + 0.5 * uRain, F, fl);
           float clr = 1.0 - tr;                                    // running drops wipe the beads off their path
           vec3 bb = b1.z * clr > b2.z * clr ? b1 * vec3(1.0, 1.0, clr) : b2 * vec3(1.0, 1.0, clr);
           float sz = b1.z * clr > b2.z * clr ? 1.0 / 26.0 : 1.0 / 58.0;
@@ -5358,7 +5364,7 @@ function rp(s){return JDPAD.flight(s)}function qg(s,e,t,n){let i=0,r=0,a=0,o=0,l
           off = -n * s * (0.6 + 0.8 * L) * vec2(1.0 / uAsp, 1.0) * mask;
           rim = smoothstep(0.55, 1.0, L) * mask;
           spec = smoothstep(0.32, 0.0, length(n - vec2(-0.3, 0.38))) * mask;
-          if (rLinZ(uv + off) < 3.0) off = vec2(0.0);             // never pull the frame into a drop
+          if (rLinZ(uv + off) < 10.0) off = vec2(0.0);            // never pull the frame into a drop
         }
         vec3 rainShade(vec3 col, float mask, float rim, float spec){
           col = mix(col, col * 1.12 + 0.03, mask * 0.7);           // focused light makes the bead a little brighter
@@ -5606,7 +5612,8 @@ function quad(cv,w,h,x,y,z,ro){const m=new Oe(new Cn(w,h),new An({map:tex(cv),tr
 // real 3D cockpit models (pilot eye at origin, metres, facing -Z); drawn cockpit shows until they load
 // real 3D cockpits: only the two clean ones are kept (F-14 scan, Gripen); every jet alternates between them
 const F14=["f14_scan","f14_parts"],GRI=["gripen"];
-const realFor=id=>id==="f14"?F14:id==="gripen"?GRI:(Math.max(0,Bt.findIndex(j=>j.id===id))%2?GRI:F14);
+// every jet uses the glass cockpit seen in the F/A-18 Super Hornet (the Gripen scan); the F-14 scan is kept on disk but unused
+const realFor=id=>GRI;
 const CREDIT={f14:'"F-14 Front Cockpit Photogrammetry" by VTX (sketchfab.com/VTX_car), CC BY-NC-SA 4.0, simplified and repositioned; used for alternate jets',
  gripen:'"SAAB Jas 39A Gripen (Detailed Cockpit)" by ngkoret (sketchfab.com/ngkoret), CC BY 4.0, cockpit section only, simplified; used for alternate jets'};
 // seat/eye adjustment per cockpit (x,y,z): eye raised and moved closer to the windscreen for a bigger, clearer view
@@ -5747,9 +5754,9 @@ return{update};
    Driven by the G each jet is actually pulling (from its flight-path turn rate x speed) and by airbrake use
    at speed; wetter air (rain, low altitude) makes more vapour. All trails share ONE ribbon mesh (one draw call);
    the over-wing clouds and cone are 3 soft sprites per jet. Bundle aliases: O=Vector3, Oe=Mesh, jt=BufferGeometry,
-   Pt=BufferAttribute, An=MeshBasicMaterial, oo=Sprite, oa=SpriteMaterial, Rn=CanvasTexture. ===== */
+   Pt=BufferAttribute, An=MeshBasicMaterial, oo=Sprite, oa=SpriteMaterial, Rn=CanvasTexture, Gt=ShaderMaterial. ===== */
 var JDVAPOR=(()=>{
-const LIFE=3.6,MAXP=3200,st=new Map(),geo={};let mesh=null,pos=null,col=null,idx=null,tex=null,lastT=-1,scene=null;
+const LIFE=3.6,MAXP=3200,st=new Map(),geo={};let mesh=null,pos=null,alp=null,idx=null,tex=null,lastT=-1,scene=null;
 const A=new O,B=new O,C=new O,D=new O,E=new O,T=new O;
 const ss=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)};
 function softTex(){
@@ -5761,10 +5768,14 @@ function softTex(){
 }
 function ensureMesh(sc){
   if(mesh&&scene===sc)return;
-  scene=sc;const g=new jt;pos=new Float32Array(MAXP*2*3);col=new Float32Array(MAXP*2*4);idx=new Uint32Array(MAXP*6);
-  g.setAttribute("position",new Pt(pos,3));g.setAttribute("color",new Pt(col,4));g.setIndex(new Pt(idx,1));
-  g.attributes.position.setUsage(35048);g.attributes.color.setUsage(35048);g.index.setUsage(35048);
-  mesh=new Oe(g,new An({vertexColors:!0,transparent:!0,depthWrite:!1,side:2,fog:!0}));mesh.frustumCulled=!1;mesh.renderOrder=3;mesh.name="vapourTrails";sc.add(mesh);
+  scene=sc;const g=new jt;pos=new Float32Array(MAXP*2*3);alp=new Float32Array(MAXP*2);idx=new Uint32Array(MAXP*6);
+  const sd=new Float32Array(MAXP*2);for(let i=0;i<MAXP*2;i++)sd[i]=i&1?-1:1;
+  g.setAttribute("position",new Pt(pos,3));g.setAttribute("aA",new Pt(alp,1));g.setAttribute("aS",new Pt(sd,1));g.setIndex(new Pt(idx,1));
+  g.attributes.position.setUsage(35048);g.attributes.aA.setUsage(35048);g.index.setUsage(35048);
+  // own tiny shader with an explicit alpha attribute (some mobile GPUs ignored per-vertex colour alpha, drawing the trails solid white)
+  mesh=new Oe(g,new Gt({transparent:!0,depthWrite:!1,side:2,
+    vertexShader:"attribute float aA; attribute float aS; varying float vA; varying float vS; void main(){ vA = aA; vS = aS; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
+    fragmentShader:"varying float vA; varying float vS; void main(){ float e = 1.0 - vS * vS; gl_FragColor = vec4(0.93, 0.95, 0.98, clamp(vA, 0.0, 1.0) * e * e); }"}));mesh.frustumCulled=!1;mesh.renderOrder=3;mesh.name="vapourTrails";sc.add(mesh);
 }
 // wingtips, wing centre and size in the model's own space (measured once per jet type from its geometry)
 function shape(q){
@@ -5837,12 +5848,12 @@ function build(cam,now){
       B.copy(pts[Math.min(pts.length-1,i+1)].p).sub(pts[Math.max(0,i-1)].p);C.copy(cp).sub(P.p);D.crossVectors(B,C);
       const l=D.length();l>1e-6?D.multiplyScalar(1/l):D.set(0,1,0);
       // the vortex core starts thin and spreads as it ages; the newest bit fades in at the wingtip
-      const w=.45+age*1.9,head=Math.min(1,(pts.length-1-i)/3+.3);
+      const w=Math.min(4,.45+age*1.9),head=Math.min(1,(pts.length-1-i)/3+.3);
       // fade out near the camera: the chase camera flies right through its own jet's wake, and up close a
       // trail would fill the screen as a flat white sheet
-      const dc=Math.sqrt(C.x*C.x+C.y*C.y+C.z*C.z),a=Math.min(1,P.a)*Math.pow(f,1.3)*head*ss(7,30,dc);
+      const dc=Math.sqrt(C.x*C.x+C.y*C.y+C.z*C.z),a=Math.min(1,P.a)*Math.pow(f,1.3)*head*ss(7,30,dc)*(1-ss(2500,4500,dc))*.85;
       const j=n*3;E.copy(P.p).addScaledVector(D,w);pos[j]=E.x;pos[j+1]=E.y;pos[j+2]=E.z;E.copy(P.p).addScaledVector(D,-w);pos[j+3]=E.x;pos[j+4]=E.y;pos[j+5]=E.z;
-      const c=n*4;col[c]=col[c+4]=.93;col[c+1]=col[c+5]=.95;col[c+2]=col[c+6]=.98;col[c+3]=col[c+7]=a;
+      alp[n]=alp[n+1]=a;
       n+=2;
       if(i>0){const v=base+(i-1)*2;idx[m++]=v;idx[m++]=v+1;idx[m++]=v+2;idx[m++]=v+1;idx[m++]=v+3;idx[m++]=v+2}
     }
@@ -5852,8 +5863,8 @@ function build(cam,now){
   for(const [id,s] of st){for(const t of s.tr)emit(t.pts);for(let i=s.dead.length-1;i>=0;i--){emit(s.dead[i].pts);s.dead[i].pts.length<2&&s.dead.splice(i,1)}
     if(s.orphan&&!s.dead.length)st.delete(id)}
   const g=mesh.geometry;g.setDrawRange(0,m);mesh.visible=m>0;
-  if(m>0){g.attributes.position.needsUpdate=!0;g.attributes.color.needsUpdate=!0;g.index.needsUpdate=!0;
-    g.attributes.position.updateRanges&&(g.attributes.position.clearUpdateRanges(),g.attributes.position.addUpdateRange(0,n*3),g.attributes.color.clearUpdateRanges(),g.attributes.color.addUpdateRange(0,n*4),g.index.clearUpdateRanges(),g.index.addUpdateRange(0,m))}
+  if(m>0){g.attributes.position.needsUpdate=!0;g.attributes.aA.needsUpdate=!0;g.index.needsUpdate=!0;
+    g.attributes.position.updateRanges&&(g.attributes.position.clearUpdateRanges(),g.attributes.position.addUpdateRange(0,n*3),g.attributes.aA.clearUpdateRanges(),g.attributes.aA.addUpdateRange(0,n),g.index.clearUpdateRanges(),g.index.addUpdateRange(0,m))}
 }
 return{update};
 })();
