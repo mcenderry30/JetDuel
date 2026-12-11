@@ -58,3 +58,18 @@ In cockpit view every jet uses one of these two cockpits, alternating down the j
 Ground, water and cloud textures in `tex/` were made for this project.
 
 Models marked **CC BY-NC-SA 4.0** may only be used non-commercially, and changed versions must keep the same licence. Remove or replace them before selling Jet Duel or showing ads in it.
+
+## Added in version 3.8
+
+### Nature
+- Trees and bushes generated with EZ-Tree by Daniel Greenheck (MIT licence).
+- Animals, fish and whales: Quaternius Ultimate Animated Animals and Animated Fish packs (CC0).
+
+### Engine sound (`jet/`)
+- Real F-16 (GE F110) engine recordings from the FlightGear F-16 project (github.com/NikolaiVChr/f16, GPL-2.0), recorded and edited by Carsten "GEED" Brueggmann, Timi "MrChillStorm" and FGUK, cut into seamless loops.
+
+### Real-world maps (`maps/`)
+- Elevation: Terrain Tiles on AWS Open Data (Mapzen; includes SRTM, USGS 3DEP, ETOPO1 and other public sources).
+- Satellite imagery: Sentinel-2 cloudless, https://s2maps.eu by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016), CC BY 4.0.
+
+The aircraft credits for every model in `models3d/` are listed in `models/models.json`, and the game shows all of these credits in Settings.

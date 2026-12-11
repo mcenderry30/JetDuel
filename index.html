@@ -187,6 +187,9 @@
   .map-fortress { background: linear-gradient(160deg,#6d7f92,#3b4d36); }
   .map-carrier { background: linear-gradient(160deg,#1f6fb8,#0c3157); }
   .map-highlands { background: linear-gradient(160deg,#9cc0e0,#4a6a4a); }
+.map-grandcanyon { background: linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.65)), url(maps/grandcanyon_t.jpg) center/cover; }
+.map-alps { background: linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.65)), url(maps/alps_t.jpg) center/cover; }
+.map-fjords { background: linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.65)), url(maps/fjords_t.jpg) center/cover; }
 
   /* ---------- main menu ---------- */
   #s-main { display: none; padding: 0; }
@@ -336,6 +339,7 @@
   <div class="maps" id="maps"></div>
   <div class="row"><label>Weather</label><div class="seg wx" data-k="weather"><button data-v="auto">Auto</button><button data-v="clear">Clear</button><button data-v="cloudy">Cloudy</button><button data-v="overcast">Overcast</button><button data-v="rain">Rain</button><button data-v="storm">Storm</button><button data-v="fog">Fog</button></div></div>
   <div class="row"><label>Weather changes</label><div class="seg" data-k="wxChange"><button data-v="true">On</button><button data-v="false">Off</button></div></div>
+  <div class="row"><label>Time of day</label><div class="seg" data-k="tod"><button data-v="auto">Morning → Evening</button><button data-v="morning">Morning</button><button data-v="noon">Noon</button><button data-v="evening">Evening</button><button data-v="night">Night</button></div></div>
   <div class="row"><label>Bots: <b id="bots-n"></b></label><input type="range" id="bots" min="0" max="15" step="1"></div>
   <div class="row"><label>Bot skill</label><div class="seg" data-k="diff"><button data-v="easy">Easy</button><button data-v="normal">Normal</button><button data-v="ace">Ace</button></div></div>
   <div class="row"><label>Time limit</label><div class="seg" data-k="time"><button data-v="3">3m</button><button data-v="5">5m</button><button data-v="8">8m</button><button data-v="12">12m</button></div></div>
@@ -435,7 +439,11 @@
   <div class="sb-btns"><button class="mbtn" id="res-menu">MENU</button><button class="mbtn primary" id="res-again">BATTLE</button></div>
 </div>
 
-<script>window.JD_ENV_ZIP = "tex/env.zip";</script>
-<script src="game.js"></script>
+<script>window.JD_ENV_ZIP = "models3d/f3d762607bace0889d0cb13ca70c1764.zip";window.JD_SND = {flyby: "models3d/e36b7312a6d1d5efc8c984602a2d220b.webm", roar: "models3d/d94f7fb14e26cac1f0f51fd209493068.webm"};</script>
+<script>window.JD_JET={rumble:"jet/rumble.webm",idle:"jet/idle.webm",roar:"jet/roar.webm",mil:"jet/mil.webm",whine:"jet/whine.webm",exhaust:"jet/exhaust.webm",ab:"jet/ab.webm",cIdle:"jet/cIdle.webm",cMil:"jet/cMil.webm",cAb:"jet/cAb.webm",cLow:"jet/cLow.webm",start:"jet/start.webm"};</script>
+<script src="jetaudio.js"></script><script src="daynight.js"></script>
+<script src="strike.js"></script>
+<script src="vapor.js"></script><script src="game.js"></script>
+<script src="extras.js"></script>
 </body>
 </html>

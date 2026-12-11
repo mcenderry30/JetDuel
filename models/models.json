@@ -1,7 +1,7 @@
 {
  "fa18": {
   "jet": "fa18",
-  "file": "fa18.glb",
+  "file": "../models3d/b9f440fac0af5c5448defa2a4bab2194.glb",
   "rot": [
    0,
    -90,
@@ -12,7 +12,7 @@
  },
  "f35_andertan": {
   "jet": "f35",
-  "file": "f35_andertan.glb",
+  "file": "../models3d/6970a4061ef851aeaa8ad6cdd744e5f3.glb",
   "rot": [
    0,
    0,
@@ -24,7 +24,7 @@
  },
  "su35": {
   "jet": "su35",
-  "file": "su35.glb",
+  "file": "../models3d/c2f04ad44aafcceca9464688bf9c7de2.glb",
   "rot": [
    0,
    -90,
@@ -35,7 +35,7 @@
  },
  "gripen": {
   "jet": "gripen",
-  "file": "gripen.glb",
+  "file": "../models3d/55897b5ac80a6d366abb4628fd6f7528.glb",
   "rot": [
    0,
    90,
@@ -47,7 +47,7 @@
  },
  "gripen_ukraine": {
   "jet": "gripen",
-  "file": "gripen_ukraine.glb",
+  "file": "../models3d/d5d4e54f7d9fe9859c4f0c3b51aa0ec3.glb",
   "rot": [
    0,
    180,
@@ -58,7 +58,7 @@
  },
  "j10": {
   "jet": "j10",
-  "file": "j10.glb",
+  "file": "../models3d/6d8833c1b6ff7053463bcb3c57666c0d.glb",
   "rot": [
    0,
    -90,
@@ -70,7 +70,7 @@
  },
  "j15": {
   "jet": "j15",
-  "file": "j15.glb",
+  "file": "../models3d/7134e5ffbee87e67b847d51333b61dbc.glb",
   "rot": [
    0,
    180,
@@ -82,7 +82,7 @@
  },
  "j35": {
   "jet": "j35",
-  "file": "j35.glb",
+  "file": "../models3d/530cc6e39cbf6c9a2258d21f087594e7.glb",
   "rot": [
    0,
    0,
@@ -94,7 +94,7 @@
  },
  "mig25": {
   "jet": "mig25",
-  "file": "mig25.glb",
+  "file": "../models3d/b5868140b00a2c76565a50766c54a627.glb",
   "rot": [
    0,
    -90,
@@ -106,7 +106,7 @@
  },
  "mig31": {
   "jet": "mig31",
-  "file": "mig31.glb",
+  "file": "../models3d/ad866113b21cb5509af478b72a4ef333.glb",
   "rot": [
    0,
    0,
@@ -117,7 +117,7 @@
  },
  "b2": {
   "jet": "b2",
-  "file": "b2.glb",
+  "file": "../models3d/f4591b793f88e252cde364c48e694e0c.glb",
   "rot": [
    0,
    -90,
@@ -129,7 +129,7 @@
  },
  "f22_raptor": {
   "jet": "f22",
-  "file": "f22_raptor.glb",
+  "file": "../models3d/31626d5106d05193d52e9a021104410e.glb",
   "rot": [
    0,
    -90,
@@ -156,7 +156,7 @@
  },
  "su27_j11": {
   "jet": "su27",
-  "file": "su27_j11.glb",
+  "file": "../models3d/28921c55f58b1d61e0d83ef650e456d3.glb",
   "rot": [
    0,
    -90,
@@ -167,7 +167,7 @@
  },
  "f14_navy": {
   "jet": "f14",
-  "file": "f14_navy.glb",
+  "file": "../models3d/0fc3ab0cb6205c94758083b749764704.glb",
   "rot": [
    0,
    -90,
@@ -178,7 +178,7 @@
  },
  "f15_strike": {
   "jet": "f15",
-  "file": "f15_strike.glb",
+  "file": "../models3d/3fde0515e713dac3ff42aae019a60fe7.glb",
   "rot": [
    0,
    -90,
@@ -189,7 +189,7 @@
  },
  "su57_felon": {
   "jet": "su57",
-  "file": "su57_felon.glb",
+  "file": "../models3d/6234ed7d3c394dcbff6bc2af0d93df9d.glb",
   "rot": [
    0,
    -90,
@@ -200,7 +200,7 @@
  },
  "mig29_hd": {
   "jet": "mig29",
-  "file": "mig29_hd.glb",
+  "file": "../models3d/8685dd599d62d87afe7b398ce146bd3d.glb",
   "rot": [
    0,
    -90,
@@ -211,7 +211,7 @@
  },
  "rafale_m": {
   "jet": "rafale",
-  "file": "rafale_m.glb",
+  "file": "../models3d/7abd8795a8be44118f91853eff42ba3b.glb",
   "rot": [
    0,
    -90,
@@ -222,7 +222,7 @@
  },
  "m2000_fr": {
   "jet": "m2000",
-  "file": "m2000_fr.glb",
+  "file": "../models3d/2f4acdb88cec0daf2ef190c348811f1b.glb",
   "rot": [
    0,
    -90,
@@ -233,7 +233,7 @@
  },
  "f16_block60": {
   "jet": "f16",
-  "file": "f16_block60.glb",
+  "file": "../models3d/2f0fd09aa0287aad4a6039f2875d0ded.glb",
   "rot": [
    0,
    -90,
@@ -244,7 +244,7 @@
  },
  "fa18_jeyhun": {
   "jet": "fa18",
-  "file": "fa18_jeyhun.glb",
+  "file": "../models3d/3409e42417288e4b6c02665dc66f2553.glb",
   "rot": [
    0,
    -90,
@@ -255,7 +255,7 @@
  },
  "gripen_bm": {
   "jet": "gripen",
-  "file": "gripen_bm.glb",
+  "file": "../models3d/4b17867f116a08d6b8b2f3838ab2b3bd.glb",
   "rot": [
    0,
    -90,
@@ -266,7 +266,7 @@
  },
  "su35_bm": {
   "jet": "su35",
-  "file": "su35_bm.glb",
+  "file": "../models3d/d82ea3b8bf055f7801f2d14caf856fa8.glb",
   "rot": [
    0,
    -90,
@@ -277,7 +277,7 @@
  },
  "a10": {
   "jet": "a10",
-  "file": "a10.glb",
+  "file": "../models3d/9b054468c6350096804ef22b73526cb0.glb",
   "rot": [
    0,
    -90,
@@ -289,7 +289,7 @@
  },
  "f117": {
   "jet": "f117",
-  "file": "f117.glb",
+  "file": "../models3d/c66c3bb0ca6204557ec74def4d5abf85.glb",
   "rot": [
    0,
    -90,
@@ -301,7 +301,7 @@
  },
  "su30": {
   "jet": "su30",
-  "file": "su30.glb",
+  "file": "../models3d/cdac71315b9f8ac1d2c25e1e70d55165.glb",
   "rot": [
    0,
    -90,
@@ -312,7 +312,7 @@
  },
  "su25": {
   "jet": "su25",
-  "file": "su25.glb",
+  "file": "../models3d/27bbf368f8928bc997d8a77feff376bc.glb",
   "rot": [
    0,
    -90,
@@ -324,7 +324,7 @@
  },
  "f4e": {
   "jet": "f4e",
-  "file": "f4e.glb",
+  "file": "../models3d/95c016367e3c206b374b221d6466c006.glb",
   "rot": [
    0,
    -90,
@@ -335,7 +335,7 @@
  },
  "su34": {
   "jet": "su34",
-  "file": "su34.glb",
+  "file": "../models3d/ebce324ce8a29875445a823d1af17e9d.glb",
   "rot": [
    0,
    -90,
@@ -346,7 +346,7 @@
  },
  "f5": {
   "jet": "f5",
-  "file": "f5.glb",
+  "file": "../models3d/ef77b1c2d830821b79db5db9a587a15c.glb",
   "rot": [
    0,
    58.7,
@@ -358,7 +358,7 @@
  },
  "mig21": {
   "jet": "mig21",
-  "file": "mig21.glb",
+  "file": "../models3d/486fd08316e726fc99bba8c92751c085.glb",
   "rot": [
    0,
    180,
@@ -370,7 +370,7 @@
  },
  "mig23": {
   "jet": "mig23",
-  "file": "mig23.glb",
+  "file": "../models3d/28855e900e0035d8e5afc7c67201eeda.glb",
   "rot": [
    0,
    180,
@@ -382,7 +382,7 @@
  },
  "typhoon": {
   "jet": "typhoon",
-  "file": "typhoon.glb",
+  "file": "../models3d/e7279fe81681d9456e643b539c8318e3.glb",
   "rot": [
    0,
    180,
@@ -394,7 +394,7 @@
  },
  "su57d_twin": {
   "jet": "su57",
-  "file": "su57d_twin.glb",
+  "file": "../models3d/3df2840fcf7a361e69b9fda018c914ba.glb",
   "rot": [
    0,
    0,

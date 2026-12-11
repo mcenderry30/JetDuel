@@ -1,3 +1,5 @@
+**Current APK: Jet Duel 3.8 (build 29, package `com.jetduel.app`).** It was built with Android Studio/Gradle in a separate session; the wrapper source in this folder is the older 2.8 build (`com.mcenderry.jetduel`). Installing 3.8 adds a separate app rather than replacing 2.8.
+
 # Jet Duel for Android
 
 **Download:** [JetDuel.apk](JetDuel.apk) (version 2.8). Open it on your phone and allow installing from unknown sources when Android asks.
