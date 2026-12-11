@@ -5791,8 +5791,8 @@ function shape(q){
   const span=Math.max(-bx.min.x,bx.max.x),len=bx.max.z-bx.min.z,cz=(bx.max.z+bx.min.z)/2,cy=(bx.max.y+bx.min.y)/2;
   return geo[id]={span,len,tipZ:cz-len*.17,cy,cz};
 }
-// vapour envelope (the cloud that wraps a jet pulling hard in humid air): two nested, squashed domes over the
-// wings and fuselage. A dome is visible from any angle; denser towards its silhouette so it reads as a volume of mist,
+// vapour envelope over the wings (the cloud that forms on top of the wings of a jet pulling hard in humid air):
+// one squashed dome per wing. A dome is visible from any angle; denser towards its silhouette so it reads as a volume of mist,
 // with wisps that stream backwards, open at the nose and thinning out behind the tail.
 const ENV_VS="varying vec3 vP; varying vec3 vN; varying vec3 vV; void main(){ vP = position; vec4 mv = modelViewMatrix * vec4(position, 1.0); vV = -mv.xyz; vN = normalMatrix * normal; gl_Position = projectionMatrix * mv; }";
 const ENV_FS="uniform float uI; uniform float uT; uniform float uL; uniform float uSeed; varying vec3 vP; varying vec3 vN; varying vec3 vV;"+
@@ -5813,9 +5813,9 @@ function envelope(sh,id){
   for(let i=0;i<2;i++){
     const m=new Gt({uniforms:{uI:{value:0},uT:{value:0},uL:{value:i},uSeed:{value:(id*.137+i*.31)%1}},vertexShader:ENV_VS,fragmentShader:ENV_FS,transparent:!0,depthWrite:!1});
     const me=new Oe(envGeo,m);me.frustumCulled=!1;me.userData.isVapour=!0;me.renderOrder=4+i;
-    const k=i?.78:1;
-    me.position.set(0,sh.cy+sh.span*.1,sh.cz-sh.len*.14);
-    me.scale.set(sh.span*1.12*k,sh.span*.42*k,sh.len*.62*k);
+    // one dome over each wing (i=0 right, i=1 left); the fuselage, canopy and nose stay clear
+    me.position.set((i?-1:1)*sh.span*.52,sh.cy+sh.span*.07,sh.cz-sh.len*.13);
+    me.scale.set(sh.span*.46,sh.span*.17,sh.len*.36);
     g.add(me);mats.push(m);
   }
   g.userData.mats=mats;return g;
@@ -5847,10 +5847,7 @@ function update(g,cam,dtReal){
       const S=q.S&&q.S.speed||300,fast=ss(.3,.55,(q.speed||0)/S),low=1+.35*ss(2500,300,q.pos.y);
       I=Math.min(1,ss(7,16,s.g)*fast*wet*low*2.2);   // game turn rates are arcade-scale: a full pull is ~35 G here
       q.braking&&(I=Math.max(I,.9*(q.brk||1)*fast));
-      // speed boost: the afterburner sprint pulls vapour off the wings too (strongest on the double-tap dash)
-      const bo=q.dash?1:q.boosting?1:0;bo&&(I=Math.max(I,bo*ss(.4,.7,(q.speed||0)/S)));
-      // flying flat out: the wings leave vapour trails even in a straight line
-      I=Math.max(I,ss(.82,.98,(q.speed||0)/S));
+      const bo=0;   // vapour comes only from sharp turns and the airbrake (not from boost or top speed)
       V=Math.min(1,ss(11,24,s.g)*fast*wet*low*3+(q.braking?1:0)*fast+bo*ss(.45,.8,(q.speed||0)/S));
       // the full envelope: sharp turns and the airbrake at speed
       E=Math.min(1,ss(10,24,s.g)*fast*wet*low*1.25+(q.braking?.75*fast:0)+bo*.25*ss(.5,.85,(q.speed||0)/S));
@@ -5861,7 +5858,8 @@ function update(g,cam,dtReal){
     for(let k=0;k<2;k++){const p=s.sp[k],o=Math.min(.6,V*1.25*fl);p.visible=o>.01;p.material.opacity=o;const z=s.sh.span*(.6+.3*V);p.scale.set(z,z*.55,1)}
     if(s.env){s.e=(s.e||0)+(E-(s.e||0))*Math.min(1,(dt||.016)*(E>(s.e||0)?5:2.5));s.env.visible=s.e>.02;
       if(s.env.visible)for(const m of s.env.userData.mats){m.uniforms.uI.value=s.e*(.85+.15*fl);m.uniforms.uT.value=now}}
-    {const p=s.sp[2],o=Math.min(.7,cone*.6);p.visible=o>.01;p.material.opacity=o;const z=s.sh.span*2.1;p.scale.set(z,z,1)}
+    {const p=s.sp[2],o=0;   // vapour stays over the wings only: no body-wrapping cone
+     p.visible=o>.01;p.material.opacity=o;const z=s.sh.span*2.1;p.scale.set(z,z,1)}
     // wingtip trails: add points while pulling; a pause starts a new streak
     for(let k=0;k<2;k++){
       const t=s.tr[k];
