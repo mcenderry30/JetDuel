@@ -6,7 +6,7 @@ uniform float uRain; uniform float uRT; uniform float uSpd; uniform sampler2D tD
         // F = airflow direction over the glass (up and outward); fl = how much the slipstream is driving the water
         vec3 rBeads(vec2 P, float sc, float t, float dens, vec2 F, float fl){
           // at speed the beads keep their size but slide along the airflow, stretched into streaks
-          vec2 p = (P - F * t * fl * 0.55) * sc; vec2 id = floor(p); vec2 f = fract(p) - 0.5;
+          vec2 p = (P - F * t * fl * 0.18) * sc; vec2 id = floor(p); vec2 f = fract(p) - 0.5;
           float a = rh1(id), b = rh1(id + 11.3), c = rh1(id + 47.9);
           if (c > dens) return vec3(0.0);
           float life = fract(t * (0.03 + 0.07 * b) * (1.0 + 3.0 * uSpd) + a);
@@ -26,7 +26,7 @@ uniform float uRain; uniform float uRT; uniform float uSpd; uniform sampler2D tD
           float cols = 140.0; vec2 p = vec2(P.x * cols, P.y);      // 20x smaller running drops
           float id = floor(p.x); float r = rh1(vec2(id, 3.1)), r2 = rh1(vec2(id, 9.7));
           if (r2 > 0.14 + 0.1 * uRain) return vec4(0.0);
-          float sp = (0.06 + 0.1 * r) * (1.0 + 4.0 * uSpd * uSpd);
+          float sp = (0.06 + 0.1 * r) * (1.0 + 1.3 * uSpd * uSpd);
           float ph = fract(t * sp + r);
           float yD = 1.15 - ph * 1.3;                              // drop position: from the top, running down
           // gravity drops move in stick-slip bursts; slipstream-driven ones move steadily
@@ -61,13 +61,15 @@ uniform float uRain; uniform float uRT; uniform float uSpd; uniform sampler2D tD
           vec2 Q = vec2(P.x + (uv.x - 0.5) * (1.0 - uv.y) * 0.6 * fl, mix(P.y, 1.0 - P.y, fl));
           float tr; vec4 run = rRun(Q, uRT, tr);
           vec2 F = normalize(vec2((uv.x - 0.5) * 0.9, 1.0));
-          vec3 b1 = rBeads(P, 26.0, uRT, 0.45 + 0.5 * uRain, F, fl);
-          vec3 b2 = rBeads(P + 0.37, 58.0, uRT * 1.3, 0.4 + 0.55 * uRain, F, fl);
-          vec3 b3 = rBeads(P + 0.71, 110.0, uRT * 1.7, 0.3 + 0.5 * uRain, F, fl);
+          // drops that are moving in the slipstream shrink, down to 1/20 of their size at full speed
+          float kk = mix(1.0, 20.0, fl);
+          vec3 b1 = rBeads(P, 26.0 * kk, uRT, 0.45 + 0.5 * uRain, F, fl);
+          vec3 b2 = rBeads(P + 0.37, 58.0 * kk, uRT * 1.3, 0.4 + 0.55 * uRain, F, fl);
+          vec3 b3 = rBeads(P + 0.71, 110.0 * kk, uRT * 1.7, 0.3 + 0.5 * uRain, F, fl);
           float clr = 1.0 - tr;                                    // running drops wipe the beads off their path
           vec3 bb = b1.z * clr > b2.z * clr ? b1 * vec3(1.0, 1.0, clr) : b2 * vec3(1.0, 1.0, clr);
-          float sz = b1.z * clr > b2.z * clr ? 1.0 / 26.0 : 1.0 / 58.0;
-          if (b3.z * clr > bb.z){ bb = b3 * vec3(1.0, 1.0, clr); sz = 1.0 / 110.0; }
+          float sz = (b1.z * clr > b2.z * clr ? 1.0 / 26.0 : 1.0 / 58.0) / kk;
+          if (b3.z * clr > bb.z){ bb = b3 * vec3(1.0, 1.0, clr); sz = 1.0 / (110.0 * kk); }
           vec2 n; float s;
           if (run.z > bb.z){ n = run.xy; mask = run.z; s = run.w * 0.003; } else { n = bb.xy; mask = bb.z; s = sz * 0.9; }
           mask *= uRain > 0.0 ? 1.0 : 0.0;
