@@ -5293,7 +5293,7 @@ function rp(s){return JDPAD.flight(s)}function qg(s,e,t,n){let i=0,r=0,a=0,o=0,l
         // F = airflow direction over the glass (up and outward); fl = how much the slipstream is driving the water
         vec3 rBeads(vec2 P, float sc, float t, float dens, vec2 F, float fl){
           // at speed the beads keep their size but slide along the airflow, stretched into streaks
-          vec2 p = (P - F * t * fl * 0.55) * sc; vec2 id = floor(p); vec2 f = fract(p) - 0.5;
+          vec2 p = (P - F * t * fl * 0.18) * sc; vec2 id = floor(p); vec2 f = fract(p) - 0.5;
           float a = rh1(id), b = rh1(id + 11.3), c = rh1(id + 47.9);
           if (c > dens) return vec3(0.0);
           float life = fract(t * (0.03 + 0.07 * b) * (1.0 + 3.0 * uSpd) + a);
@@ -5313,7 +5313,7 @@ function rp(s){return JDPAD.flight(s)}function qg(s,e,t,n){let i=0,r=0,a=0,o=0,l
           float cols = 140.0; vec2 p = vec2(P.x * cols, P.y);      // 20x smaller running drops
           float id = floor(p.x); float r = rh1(vec2(id, 3.1)), r2 = rh1(vec2(id, 9.7));
           if (r2 > 0.14 + 0.1 * uRain) return vec4(0.0);
-          float sp = (0.06 + 0.1 * r) * (1.0 + 4.0 * uSpd * uSpd);
+          float sp = (0.06 + 0.1 * r) * (1.0 + 1.3 * uSpd * uSpd);
           float ph = fract(t * sp + r);
           float yD = 1.15 - ph * 1.3;                              // drop position: from the top, running down
           // gravity drops move in stick-slip bursts; slipstream-driven ones move steadily
@@ -5795,7 +5795,7 @@ function stateFor(q){
   if(s)drop(s);
   const sh=shape(q);if(!sh)return null;
   s={model:q.model,sh,vp:q.vd?q.vd.clone():new O(0,0,1),g:0,tr:[{pts:[]},{pts:[]}],dead:[],sp:[puff(),puff(),puff()]};
-  const k=sh.span;s.sp[0].position.set(k*.42,sh.cy+k*.07,sh.cz-sh.len*.06);s.sp[1].position.set(-k*.42,sh.cy+k*.07,sh.cz-sh.len*.06);s.sp[2].position.set(0,sh.cy,sh.cz-sh.len*.08);
+  const k=sh.span;s.sp[0].position.set(k*.55,sh.cy+k*.05,sh.cz-sh.len*.1);s.sp[1].position.set(-k*.55,sh.cy+k*.05,sh.cz-sh.len*.1);s.sp[2].position.set(0,sh.cy,sh.cz-sh.len*.08);
   for(const p of s.sp)q.model.add(p);
   st.set(q.id,s);return s;
 }
@@ -5822,7 +5822,7 @@ function update(g,cam,dtReal){
     }
     // over-wing vapour flickers like the real thing; the cone is a brief ring of mist at the sound barrier
     const fl=.75+.25*Math.sin(now*29+q.id*1.7)*Math.sin(now*17.3);
-    for(let k=0;k<2;k++){const p=s.sp[k],o=Math.min(1,V*1.4*fl);p.visible=o>.01;p.material.opacity=o;const z=s.sh.span*(1+.55*V);p.scale.set(z,z*.62,1)}
+    for(let k=0;k<2;k++){const p=s.sp[k],o=Math.min(.42,V*.6*fl);p.visible=o>.01;p.material.opacity=o;const z=s.sh.span*(.5+.25*V);p.scale.set(z,z*.5,1)}
     {const p=s.sp[2],o=Math.min(.7,cone*.6);p.visible=o>.01;p.material.opacity=o;const z=s.sh.span*2.1;p.scale.set(z,z,1)}
     // wingtip trails: add points while pulling; a pause starts a new streak
     for(let k=0;k<2;k++){
@@ -5848,10 +5848,11 @@ function build(cam,now){
       B.copy(pts[Math.min(pts.length-1,i+1)].p).sub(pts[Math.max(0,i-1)].p);C.copy(cp).sub(P.p);D.crossVectors(B,C);
       const l=D.length();l>1e-6?D.multiplyScalar(1/l):D.set(0,1,0);
       // the vortex core starts thin and spreads as it ages; the newest bit fades in at the wingtip
-      const w=Math.min(4,.45+age*1.9),head=Math.min(1,(pts.length-1-i)/3+.3);
+      // real wingtip vortices are thin lines
+      const w=Math.min(1.1,.12+age*.35),head=Math.min(1,(pts.length-1-i)/3+.3);
       // fade out near the camera: the chase camera flies right through its own jet's wake, and up close a
       // trail would fill the screen as a flat white sheet
-      const dc=Math.sqrt(C.x*C.x+C.y*C.y+C.z*C.z),a=Math.min(1,P.a)*Math.pow(f,1.3)*head*ss(7,30,dc)*(1-ss(2500,4500,dc))*.85;
+      const dc=Math.sqrt(C.x*C.x+C.y*C.y+C.z*C.z),a=Math.min(1,P.a)*Math.pow(f,1.3)*head*ss(30,90,dc)*(1-ss(2500,4500,dc))*.75;
       const j=n*3;E.copy(P.p).addScaledVector(D,w);pos[j]=E.x;pos[j+1]=E.y;pos[j+2]=E.z;E.copy(P.p).addScaledVector(D,-w);pos[j+3]=E.x;pos[j+4]=E.y;pos[j+5]=E.z;
       alp[n]=alp[n+1]=a;
       n+=2;
