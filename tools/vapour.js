@@ -51,7 +51,7 @@ const ENV_FS="uniform float uI; uniform float uT; uniform float uL; uniform floa
  " vec2 q = vec2(atan(vP.x, max(0.05, y + 0.3)) * 2.2, z * 4.0 + uT * 3.0 + uL * 2.3);"+  // wisps streaming back
  " float f = n(q) * 0.55 + n(q * 2.2 + 3.7) * 0.3 + n(q * 4.6 - 1.3) * 0.15;"+
  " float a = uI * m * vol * smoothstep(0.2, 0.75, f);"+
- " gl_FragColor = vec4(vec3(0.95, 0.96, 0.985), clamp(a * 1.15, 0.0, 0.82)); }";
+ " gl_FragColor = vec4(vec3(0.95, 0.96, 0.985), clamp(a * 0.85, 0.0, 0.6)); }";
 let envGeo=null;
 function envelope(sh,id){
   envGeo||(envGeo=new pi(1,24,12));
@@ -91,7 +91,7 @@ function update(g,cam,dtReal){
       const w=s.vp.angleTo(q.vd)/dt,gl=w*(q.speed||0)/9.81;s.vp.copy(q.vd);
       s.g+=(gl-s.g)*Math.min(1,dt*6);
       const S=q.S&&q.S.speed||300,fast=ss(.3,.55,(q.speed||0)/S),low=1+.35*ss(2500,300,q.pos.y);
-      I=Math.min(1,ss(6,15,s.g)*fast*wet*low*3);   // game turn rates are arcade-scale: a full pull is ~35 G here
+      I=Math.min(1,ss(7,16,s.g)*fast*wet*low*2.2);   // game turn rates are arcade-scale: a full pull is ~35 G here
       q.braking&&(I=Math.max(I,.9*(q.brk||1)*fast));
       // speed boost: the afterburner sprint pulls vapour off the wings too (strongest on the double-tap dash)
       const bo=q.dash?1:q.boosting?1:0;bo&&(I=Math.max(I,bo*ss(.4,.7,(q.speed||0)/S)));
@@ -99,12 +99,12 @@ function update(g,cam,dtReal){
       I=Math.max(I,ss(.82,.98,(q.speed||0)/S));
       V=Math.min(1,ss(11,24,s.g)*fast*wet*low*3+(q.braking?1:0)*fast+bo*ss(.45,.8,(q.speed||0)/S));
       // the full envelope: sharp turns and the airbrake at speed
-      E=Math.min(1,ss(9,22,s.g)*fast*wet*low*1.6+(q.braking?.9*fast:0)+bo*.35*ss(.5,.85,(q.speed||0)/S));
+      E=Math.min(1,ss(10,24,s.g)*fast*wet*low*1.25+(q.braking?.75*fast:0)+bo*.25*ss(.5,.85,(q.speed||0)/S));
       const M=(q.speed||0)/340;cone=Math.max(0,1-Math.abs(M-1)/.06)*(1+.5*V);
     }
     // over-wing vapour flickers like the real thing; the cone is a brief ring of mist at the sound barrier
     const fl=.75+.25*Math.sin(now*29+q.id*1.7)*Math.sin(now*17.3);
-    for(let k=0;k<2;k++){const p=s.sp[k],o=Math.min(.85,V*1.8*fl);p.visible=o>.01;p.material.opacity=o;const z=s.sh.span*(.75+.45*V);p.scale.set(z,z*.55,1)}
+    for(let k=0;k<2;k++){const p=s.sp[k],o=Math.min(.6,V*1.25*fl);p.visible=o>.01;p.material.opacity=o;const z=s.sh.span*(.6+.3*V);p.scale.set(z,z*.55,1)}
     if(s.env){s.e=(s.e||0)+(E-(s.e||0))*Math.min(1,(dt||.016)*(E>(s.e||0)?5:2.5));s.env.visible=s.e>.02;
       if(s.env.visible)for(const m of s.env.userData.mats){m.uniforms.uI.value=s.e*(.85+.15*fl);m.uniforms.uT.value=now}}
     {const p=s.sp[2],o=Math.min(.7,cone*.6);p.visible=o>.01;p.material.opacity=o;const z=s.sh.span*2.1;p.scale.set(z,z,1)}
@@ -133,10 +133,10 @@ function build(cam,now){
       const l=D.length();l>1e-6?D.multiplyScalar(1/l):D.set(0,1,0);
       // the vortex core starts thin and spreads as it ages; the newest bit fades in at the wingtip
       // real wingtip vortices are thin lines
-      const w=Math.min(3.2,.36+age*1.05),head=Math.min(1,(pts.length-1-i)/3+.3);
+      const w=Math.min(1.7,.22+age*.6),head=Math.min(1,(pts.length-1-i)/3+.3);
       // fade out near the camera: the chase camera flies right through its own jet's wake, and up close a
       // trail would fill the screen as a flat white sheet
-      const dc=Math.sqrt(C.x*C.x+C.y*C.y+C.z*C.z),a=Math.min(1,P.a)*Math.pow(f,1.3)*head*ss(30,90,dc)*(1-ss(2500,4500,dc))*2.25;
+      const dc=Math.sqrt(C.x*C.x+C.y*C.y+C.z*C.z),a=Math.min(1,P.a)*Math.pow(f,1.3)*head*ss(30,90,dc)*(1-ss(2500,4500,dc))*1.6;
       const j=n*3;E.copy(P.p).addScaledVector(D,w);pos[j]=E.x;pos[j+1]=E.y;pos[j+2]=E.z;E.copy(P.p).addScaledVector(D,-w);pos[j+3]=E.x;pos[j+4]=E.y;pos[j+5]=E.z;
       alp[n]=alp[n+1]=a;
       n+=2;
